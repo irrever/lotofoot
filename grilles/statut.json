@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-11-28T15:43:40Z",
+ "verifie_le": "2026-11-28T23:49:48Z",
  "formats": {
   "7": {
    "ok": true,
@@ -19,10 +19,12 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    165,
-    166
+    166,
+    167
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Leeds Utd"
+   ],
    "erreur": null
   },
   "12": {
@@ -40,7 +42,6 @@
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    98,
     99
    ],
    "equipes_inconnues": [
