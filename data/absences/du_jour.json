@@ -1,5 +1,5 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "source": "foot-actu.com",
  "regles": {
   "buteur": -10,
@@ -11,13 +11,13 @@
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 4,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -8
+    "malus": -6
    },
    "Aston Villa": {
     "absents": 2,
@@ -38,7 +38,7 @@
     "malus": -10
    },
    "Brentford": {
-    "absents": 6,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -47,7 +47,7 @@
     "malus": -10
    },
    "Brighton": {
-    "absents": 7,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -65,15 +65,6 @@
     "malus": -18
    },
    "Coventry": {
-    "absents": 5,
-    "buteur": false,
-    "passeur": false,
-    "meme_joueur": false,
-    "buteurs_cles": 0,
-    "passeurs_cles": 0,
-    "malus": -10
-   },
-   "Crystal Palace": {
     "absents": 6,
     "buteur": false,
     "passeur": false,
@@ -82,23 +73,32 @@
     "passeurs_cles": 0,
     "malus": -10
    },
-   "Everton": {
-    "absents": 3,
+   "Crystal Palace": {
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -6
+    "malus": -10
+   },
+   "Everton": {
+    "absents": 1,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -2
    },
    "Fulham": {
-    "absents": 3,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -6
+    "malus": -8
    },
    "Hull": {
     "absents": 8,
@@ -128,7 +128,7 @@
     "malus": -2
    },
    "Liverpool": {
-    "absents": 7,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -137,13 +137,13 @@
     "malus": -10
    },
    "Man City": {
-    "absents": 3,
+    "absents": 1,
     "buteur": false,
     "passeur": true,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 1,
-    "malus": -9
+    "malus": -5
    },
    "Man United": {
     "absents": 7,
@@ -173,7 +173,7 @@
     "malus": -4
    },
    "Sunderland": {
-    "absents": 7,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -182,7 +182,7 @@
     "malus": -10
    },
    "Tottenham": {
-    "absents": 8,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -202,7 +202,7 @@
     "malus": -4
    },
    "Auxerre": {
-    "absents": 6,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -265,7 +265,7 @@
     "malus": -11
    },
    "Lyon": {
-    "absents": 7,
+    "absents": 8,
     "buteur": false,
     "passeur": true,
     "meme_joueur": false,
@@ -283,7 +283,7 @@
     "malus": -6
    },
    "Monaco": {
-    "absents": 9,
+    "absents": 8,
     "buteur": true,
     "passeur": true,
     "meme_joueur": false,
@@ -319,12 +319,12 @@
     "malus": -8
    },
    "Rennes": {
-    "absents": 6,
+    "absents": 5,
     "buteur": false,
     "passeur": true,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 2,
+    "passeurs_cles": 1,
     "malus": -13
    },
    "Strasbourg": {
@@ -337,13 +337,13 @@
     "malus": -10
    },
    "Toulouse": {
-    "absents": 2,
+    "absents": 1,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 1,
-    "malus": -4
+    "passeurs_cles": 0,
+    "malus": -2
    },
    "Troyes": {
     "absents": 4,
@@ -359,15 +359,15 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 93,
+   "blessures_joueurs": 94,
    "buteurs": 20,
    "passeurs": 20
   },
   "F1": {
    "blessures_clubs": 18,
-   "blessures_joueurs": 75,
-   "buteurs": 136,
-   "passeurs": 121
+   "blessures_joueurs": 72,
+   "buteurs": 137,
+   "passeurs": 129
   }
  }
 }
