@@ -45,6 +45,51 @@
      "libelle": "Stuttgart – Dynamo Dresden"
     }
    ]
+  },
+  {
+   "numero": 151,
+   "nom": "Loto Foot 7 · grille N°151",
+   "cloture": "2026-12-06T14:55:00+01:00",
+   "validite": "dimanche 6 décembre 2026 à 14 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-7/numero-7-151-2026.html",
+   "matchs": [
+    {
+     "domicile": "Marseille",
+     "exterieur": "Nice",
+     "libelle": "Marseille – Nice"
+    },
+    {
+     "domicile": "Rennes",
+     "exterieur": "Brest",
+     "libelle": "Rennes – Brest"
+    },
+    {
+     "domicile": "Troyes",
+     "exterieur": "Lyon",
+     "libelle": "Troyes – Lyon"
+    },
+    {
+     "domicile": "Milan",
+     "exterieur": "Parme",
+     "libelle": "Milan AC – Parme"
+    },
+    {
+     "domicile": "Ath Bilbao",
+     "exterieur": "Real Madrid",
+     "libelle": "Ath. Bilbao – Real Madrid"
+    },
+    {
+     "domicile": "Ath Madrid",
+     "exterieur": "Betis",
+     "libelle": "Atl. Madrid – Betis Séville"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Arsenal",
+     "libelle": "Tottenham – Arsenal"
+    }
+   ]
   }
  ]
 }
