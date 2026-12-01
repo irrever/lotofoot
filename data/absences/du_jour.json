@@ -1,5 +1,5 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "source": "foot-actu.com",
  "regles": {
   "buteur": -10,
@@ -11,13 +11,13 @@
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 3,
+    "absents": 4,
     "buteur": false,
-    "passeur": false,
+    "passeur": true,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 0,
-    "malus": -6
+    "passeurs_cles": 1,
+    "malus": -11
    },
    "Aston Villa": {
     "absents": 2,
@@ -29,7 +29,7 @@
     "malus": -4
    },
    "Bournemouth": {
-    "absents": 5,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -38,7 +38,7 @@
     "malus": -10
    },
    "Brentford": {
-    "absents": 7,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -47,7 +47,7 @@
     "malus": -10
    },
    "Brighton": {
-    "absents": 9,
+    "absents": 11,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -101,7 +101,7 @@
     "malus": -8
    },
    "Hull": {
-    "absents": 8,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -119,16 +119,16 @@
     "malus": -4
    },
    "Leeds": {
-    "absents": 1,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -2
+    "malus": -4
    },
    "Liverpool": {
-    "absents": 8,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -139,11 +139,11 @@
    "Man City": {
     "absents": 1,
     "buteur": false,
-    "passeur": true,
+    "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 1,
-    "malus": -5
+    "malus": -2
    },
    "Man United": {
     "absents": 7,
@@ -155,13 +155,13 @@
     "malus": -20
    },
    "Newcastle": {
-    "absents": 2,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -4
+    "malus": -10
    },
    "Nott'm Forest": {
     "absents": 2,
@@ -173,7 +173,7 @@
     "malus": -4
    },
    "Sunderland": {
-    "absents": 9,
+    "absents": 10,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -359,7 +359,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 94,
+   "blessures_joueurs": 105,
    "buteurs": 20,
    "passeurs": 20
   },
