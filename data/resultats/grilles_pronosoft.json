@@ -2845,6 +2845,60 @@
      "issue": "2"
     }
    ]
+  },
+  "8-166": {
+   "libelle": "Loto Foot 8 n166",
+   "maj": "2026-12-01",
+   "matchs": [
+    {
+     "domicile": "Cagliari",
+     "exterieur": "Milan AC",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Lecce",
+     "exterieur": "Atalanta",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "US Catanzaro",
+     "exterieur": "Avellino",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Benfica",
+     "exterieur": "Famalicao",
+     "score": "4-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Casa Pia",
+     "exterieur": "Braga",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Besiktas",
+     "exterieur": "Galatasaray",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Real Oviedo",
+     "exterieur": "Celta Fortuna",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Espanyol",
+     "exterieur": "Getafe",
+     "score": "0-0",
+     "issue": "N"
+    }
+   ]
   }
  }
 }

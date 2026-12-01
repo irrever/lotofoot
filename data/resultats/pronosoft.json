@@ -2617,6 +2617,78 @@
     "Loto Foot 12 n104",
     "Loto Foot 15 n98"
    ]
+  },
+  {
+   "domicile": "Benfica",
+   "exterieur": "Famalicao",
+   "score": "4-0",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "Besiktas",
+   "exterieur": "Galatasaray",
+   "score": "1-1",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "Cagliari",
+   "exterieur": "Milan AC",
+   "score": "0-1",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "Casa Pia",
+   "exterieur": "Braga",
+   "score": "1-1",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "Espanyol",
+   "exterieur": "Getafe",
+   "score": "0-0",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "Lecce",
+   "exterieur": "Atalanta",
+   "score": "1-2",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "Real Oviedo",
+   "exterieur": "Celta Fortuna",
+   "score": "2-2",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
+  },
+  {
+   "domicile": "US Catanzaro",
+   "exterieur": "Avellino",
+   "score": "2-1",
+   "vu": "2026-12-01",
+   "grilles": [
+    "Loto Foot 8 n166"
+   ]
   }
  ]
 }
