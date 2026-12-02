@@ -1,18 +1,12 @@
 {
- "verifie_le": "2026-12-01T02:49:15Z",
+ "verifie_le": "2026-12-02T03:16:04Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    150,
     151
    ],
    "equipes_inconnues": [
-    "Boca Juniors",
-    "Ca Platense",
-    "Hertha Berlin",
-    "Sv Darmstadt",
-    "Dynamo Dresden",
     "Parme"
    ],
    "erreur": null
@@ -52,17 +46,9 @@
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    99,
     100
    ],
-   "equipes_inconnues": [
-    "Boca Juniors",
-    "Ca Platense",
-    "Hertha Berlin",
-    "Sv Darmstadt",
-    "Dynamo Dresden",
-    "Leeds Utd"
-   ],
+   "equipes_inconnues": [],
    "erreur": null
   }
  }
