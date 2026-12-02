@@ -1,6 +1,6 @@
 {
  "saison": "2627",
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "par_championnat": {
   "E0": [
    {
@@ -387,17 +387,17 @@
    },
    {
     "rang": 11,
+    "equipe": "Espanol",
+    "points": 16,
+    "matchs": 14,
+    "diff": 0
+   },
+   {
+    "rang": 12,
     "equipe": "Osasuna",
     "points": 16,
     "matchs": 14,
     "diff": -10
-   },
-   {
-    "rang": 12,
-    "equipe": "Espanol",
-    "points": 15,
-    "matchs": 13,
-    "diff": 0
    },
    {
     "rang": 13,
@@ -429,17 +429,17 @@
    },
    {
     "rang": 17,
+    "equipe": "Getafe",
+    "points": 13,
+    "matchs": 14,
+    "diff": -13
+   },
+   {
+    "rang": 18,
     "equipe": "Levante",
     "points": 12,
     "matchs": 14,
     "diff": -7
-   },
-   {
-    "rang": 18,
-    "equipe": "Getafe",
-    "points": 12,
-    "matchs": 13,
-    "diff": -13
    },
    {
     "rang": 19,
@@ -537,8 +537,8 @@
    {
     "rang": 12,
     "equipe": "Oviedo",
-    "points": 21,
-    "matchs": 15,
+    "points": 22,
+    "matchs": 16,
     "diff": -1
    },
    {
@@ -578,17 +578,17 @@
    },
    {
     "rang": 18,
+    "equipe": "Celta B",
+    "points": 15,
+    "matchs": 16,
+    "diff": -7
+   },
+   {
+    "rang": 19,
     "equipe": "Cadiz",
     "points": 14,
     "matchs": 16,
     "diff": -1
-   },
-   {
-    "rang": 19,
-    "equipe": "Celta B",
-    "points": 14,
-    "matchs": 15,
-    "diff": -7
    },
    {
     "rang": 20,
@@ -636,17 +636,17 @@
    },
    {
     "rang": 4,
+    "equipe": "Milan",
+    "points": 30,
+    "matchs": 13,
+    "diff": 15
+   },
+   {
+    "rang": 5,
     "equipe": "Como",
     "points": 29,
     "matchs": 13,
     "diff": 13
-   },
-   {
-    "rang": 5,
-    "equipe": "Milan",
-    "points": 27,
-    "matchs": 12,
-    "diff": 14
    },
    {
     "rang": 6,
@@ -678,24 +678,24 @@
    },
    {
     "rang": 10,
+    "equipe": "Atalanta",
+    "points": 18,
+    "matchs": 13,
+    "diff": -2
+   },
+   {
+    "rang": 11,
     "equipe": "Genoa",
     "points": 16,
     "matchs": 13,
     "diff": -7
    },
    {
-    "rang": 11,
+    "rang": 12,
     "equipe": "Cagliari",
     "points": 16,
-    "matchs": 12,
-    "diff": -7
-   },
-   {
-    "rang": 12,
-    "equipe": "Atalanta",
-    "points": 15,
-    "matchs": 12,
-    "diff": -3
+    "matchs": 13,
+    "diff": -8
    },
    {
     "rang": 13,
@@ -715,8 +715,8 @@
     "rang": 15,
     "equipe": "Lecce",
     "points": 10,
-    "matchs": 12,
-    "diff": -13
+    "matchs": 13,
+    "diff": -14
    },
    {
     "rang": 16,
@@ -787,8 +787,8 @@
     "rang": 5,
     "equipe": "Avellino",
     "points": 22,
-    "matchs": 13,
-    "diff": 9
+    "matchs": 14,
+    "diff": 8
    },
    {
     "rang": 6,
@@ -862,24 +862,24 @@
    },
    {
     "rang": 16,
+    "equipe": "Catanzaro",
+    "points": 15,
+    "matchs": 14,
+    "diff": -7
+   },
+   {
+    "rang": 17,
     "equipe": "Arezzo",
     "points": 15,
     "matchs": 14,
     "diff": -13
    },
    {
-    "rang": 17,
+    "rang": 18,
     "equipe": "Virtus Entella",
     "points": 13,
     "matchs": 14,
     "diff": -5
-   },
-   {
-    "rang": 18,
-    "equipe": "Catanzaro",
-    "points": 12,
-    "matchs": 13,
-    "diff": -8
    },
    {
     "rang": 19,
@@ -1547,9 +1547,9 @@
    {
     "rang": 2,
     "equipe": "Benfica",
-    "points": 28,
-    "matchs": 11,
-    "diff": 20
+    "points": 31,
+    "matchs": 12,
+    "diff": 24
    },
    {
     "rang": 3,
@@ -1589,8 +1589,8 @@
    {
     "rang": 8,
     "equipe": "Sp Braga",
-    "points": 17,
-    "matchs": 11,
+    "points": 18,
+    "matchs": 12,
     "diff": 2
    },
    {
@@ -1611,8 +1611,8 @@
     "rang": 11,
     "equipe": "Famalicao",
     "points": 13,
-    "matchs": 11,
-    "diff": 1
+    "matchs": 12,
+    "diff": -3
    },
    {
     "rang": 12,
@@ -1637,17 +1637,17 @@
    },
    {
     "rang": 15,
+    "equipe": "Casa Pia",
+    "points": 9,
+    "matchs": 12,
+    "diff": -14
+   },
+   {
+    "rang": 16,
     "equipe": "Maritimo",
     "points": 8,
     "matchs": 11,
     "diff": -13
-   },
-   {
-    "rang": 16,
-    "equipe": "Casa Pia",
-    "points": 8,
-    "matchs": 11,
-    "diff": -14
    },
    {
     "rang": 17,
@@ -1796,30 +1796,30 @@
    {
     "rang": 1,
     "equipe": "Galatasaray",
-    "points": 31,
-    "matchs": 12,
+    "points": 32,
+    "matchs": 13,
     "diff": 13
    },
    {
     "rang": 2,
     "equipe": "Trabzonspor",
-    "points": 28,
-    "matchs": 12,
-    "diff": 19
+    "points": 31,
+    "matchs": 13,
+    "diff": 20
    },
    {
     "rang": 3,
+    "equipe": "Besiktas",
+    "points": 26,
+    "matchs": 13,
+    "diff": 13
+   },
+   {
+    "rang": 4,
     "equipe": "Amedspor",
     "points": 26,
     "matchs": 13,
     "diff": 12
-   },
-   {
-    "rang": 4,
-    "equipe": "Besiktas",
-    "points": 25,
-    "matchs": 12,
-    "diff": 13
    },
    {
     "rang": 5,
@@ -1860,8 +1860,8 @@
     "rang": 10,
     "equipe": "Goztep",
     "points": 18,
-    "matchs": 12,
-    "diff": 4
+    "matchs": 13,
+    "diff": 3
    },
    {
     "rang": 11,
