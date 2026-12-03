@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-02T03:16:04Z",
+ "verifie_le": "2026-12-03T07:58:24Z",
  "formats": {
   "7": {
    "ok": true,
@@ -14,23 +14,19 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    167,
-    168
+    168,
+    169
    ],
-   "equipes_inconnues": [
-    "Leeds Utd"
-   ],
+   "equipes_inconnues": [],
    "erreur": null
   },
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    105,
-    106
+    106,
+    107
    ],
    "equipes_inconnues": [
-    "Leeds Utd",
-    "US Cremonese",
     "Neom SC",
     "Al Kholood",
     "Al Khaleej",
@@ -39,7 +35,8 @@
     "Al Faisaly",
     "Al Nassr",
     "Al Qadisiya",
-    "AC Pisa 1909"
+    "AC Pisa 1909",
+    "Parme"
    ],
    "erreur": null
   },
