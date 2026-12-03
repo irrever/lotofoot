@@ -6,114 +6,114 @@
    {
     "rang": 1,
     "equipe": "Arsenal",
-    "points": 29,
-    "matchs": 12,
+    "points": 30,
+    "matchs": 13,
     "diff": 10
    },
    {
     "rang": 2,
     "equipe": "Man City",
-    "points": 23,
-    "matchs": 12,
-    "diff": 8
+    "points": 26,
+    "matchs": 13,
+    "diff": 10
    },
    {
     "rang": 3,
-    "equipe": "Brighton",
-    "points": 22,
-    "matchs": 12,
-    "diff": 16
+    "equipe": "Liverpool",
+    "points": 25,
+    "matchs": 13,
+    "diff": 9
    },
    {
     "rang": 4,
-    "equipe": "Liverpool",
-    "points": 22,
-    "matchs": 12,
-    "diff": 8
+    "equipe": "Brighton",
+    "points": 23,
+    "matchs": 13,
+    "diff": 16
    },
    {
     "rang": 5,
     "equipe": "Bournemouth",
-    "points": 21,
-    "matchs": 12,
+    "points": 22,
+    "matchs": 13,
     "diff": 5
    },
    {
     "rang": 6,
     "equipe": "Brentford",
-    "points": 20,
-    "matchs": 12,
+    "points": 21,
+    "matchs": 13,
     "diff": 13
    },
    {
     "rang": 7,
     "equipe": "Leeds",
     "points": 20,
-    "matchs": 12,
-    "diff": 8
+    "matchs": 13,
+    "diff": 6
    },
    {
     "rang": 8,
+    "equipe": "Chelsea",
+    "points": 19,
+    "matchs": 13,
+    "diff": 0
+   },
+   {
+    "rang": 9,
+    "equipe": "Newcastle",
+    "points": 19,
+    "matchs": 13,
+    "diff": -1
+   },
+   {
+    "rang": 10,
+    "equipe": "Hull",
+    "points": 18,
+    "matchs": 13,
+    "diff": 3
+   },
+   {
+    "rang": 11,
     "equipe": "Tottenham",
     "points": 18,
     "matchs": 12,
     "diff": 3
    },
    {
-    "rang": 9,
-    "equipe": "Hull",
-    "points": 17,
-    "matchs": 12,
-    "diff": 3
-   },
-   {
-    "rang": 10,
-    "equipe": "Everton",
-    "points": 17,
-    "matchs": 12,
-    "diff": -2
-   },
-   {
-    "rang": 11,
-    "equipe": "Chelsea",
-    "points": 16,
-    "matchs": 12,
-    "diff": -1
-   },
-   {
     "rang": 12,
-    "equipe": "Newcastle",
-    "points": 16,
-    "matchs": 12,
+    "equipe": "Aston Villa",
+    "points": 18,
+    "matchs": 13,
     "diff": -2
    },
    {
     "rang": 13,
-    "equipe": "Aston Villa",
-    "points": 15,
-    "matchs": 12,
+    "equipe": "Everton",
+    "points": 17,
+    "matchs": 13,
     "diff": -3
    },
    {
     "rang": 14,
-    "equipe": "Nott'm Forest",
-    "points": 12,
-    "matchs": 12,
-    "diff": -5
+    "equipe": "Coventry",
+    "points": 15,
+    "matchs": 13,
+    "diff": -9
    },
    {
     "rang": 15,
-    "equipe": "Ipswich",
-    "points": 12,
-    "matchs": 12,
-    "diff": -7
+    "equipe": "Nott'm Forest",
+    "points": 13,
+    "matchs": 13,
+    "diff": -5
    },
    {
     "rang": 16,
-    "equipe": "Coventry",
+    "equipe": "Ipswich",
     "points": 12,
-    "matchs": 12,
-    "diff": -11
+    "matchs": 13,
+    "diff": -9
    },
    {
     "rang": 17,
@@ -126,22 +126,22 @@
     "rang": 18,
     "equipe": "Sunderland",
     "points": 9,
-    "matchs": 12,
-    "diff": -11
+    "matchs": 13,
+    "diff": -12
    },
    {
     "rang": 19,
     "equipe": "Man United",
     "points": 8,
-    "matchs": 12,
-    "diff": -13
+    "matchs": 13,
+    "diff": -14
    },
    {
     "rang": 20,
     "equipe": "Crystal Palace",
     "points": 7,
-    "matchs": 12,
-    "diff": -16
+    "matchs": 13,
+    "diff": -17
    }
   ],
   "E1": [
@@ -318,23 +318,23 @@
    {
     "rang": 1,
     "equipe": "Barcelona",
-    "points": 39,
-    "matchs": 14,
-    "diff": 40
+    "points": 42,
+    "matchs": 15,
+    "diff": 41
    },
    {
     "rang": 2,
-    "equipe": "Ath Madrid",
-    "points": 34,
-    "matchs": 14,
-    "diff": 17
+    "equipe": "Real Madrid",
+    "points": 36,
+    "matchs": 15,
+    "diff": 25
    },
    {
     "rang": 3,
-    "equipe": "Real Madrid",
-    "points": 33,
-    "matchs": 14,
-    "diff": 21
+    "equipe": "Ath Madrid",
+    "points": 34,
+    "matchs": 15,
+    "diff": 16
    },
    {
     "rang": 4,
@@ -354,8 +354,8 @@
     "rang": 6,
     "equipe": "Sociedad",
     "points": 22,
-    "matchs": 14,
-    "diff": -2
+    "matchs": 15,
+    "diff": -6
    },
    {
     "rang": 7,
@@ -1924,86 +1924,86 @@
    {
     "rang": 1,
     "equipe": "Rangers",
-    "points": 36,
-    "matchs": 15,
-    "diff": 15
+    "points": 39,
+    "matchs": 16,
+    "diff": 18
    },
    {
     "rang": 2,
     "equipe": "Celtic",
-    "points": 34,
-    "matchs": 15,
-    "diff": 19
+    "points": 37,
+    "matchs": 16,
+    "diff": 21
    },
    {
     "rang": 3,
     "equipe": "Hearts",
-    "points": 26,
-    "matchs": 14,
-    "diff": 14
+    "points": 29,
+    "matchs": 15,
+    "diff": 17
    },
    {
     "rang": 4,
     "equipe": "Falkirk",
-    "points": 24,
-    "matchs": 15,
+    "points": 25,
+    "matchs": 16,
     "diff": 6
    },
    {
     "rang": 5,
     "equipe": "St Johnstone",
     "points": 20,
-    "matchs": 15,
-    "diff": 1
+    "matchs": 16,
+    "diff": -2
    },
    {
     "rang": 6,
     "equipe": "Dundee United",
     "points": 20,
-    "matchs": 14,
-    "diff": -1
-   },
-   {
-    "rang": 7,
-    "equipe": "Aberdeen",
-    "points": 17,
-    "matchs": 15,
-    "diff": -3
-   },
-   {
-    "rang": 8,
-    "equipe": "Dundee",
-    "points": 17,
-    "matchs": 15,
-    "diff": -8
-   },
-   {
-    "rang": 9,
-    "equipe": "Motherwell",
-    "points": 16,
     "matchs": 15,
     "diff": -4
    },
    {
-    "rang": 10,
+    "rang": 7,
+    "equipe": "Motherwell",
+    "points": 17,
+    "matchs": 16,
+    "diff": -4
+   },
+   {
+    "rang": 8,
+    "equipe": "Aberdeen",
+    "points": 17,
+    "matchs": 16,
+    "diff": -6
+   },
+   {
+    "rang": 9,
     "equipe": "Hibernian",
-    "points": 14,
-    "matchs": 15,
-    "diff": -8
+    "points": 17,
+    "matchs": 16,
+    "diff": -7
+   },
+   {
+    "rang": 10,
+    "equipe": "Dundee",
+    "points": 17,
+    "matchs": 16,
+    "diff": -10
    },
    {
     "rang": 11,
     "equipe": "St Mirren",
-    "points": 14,
-    "matchs": 15,
-    "diff": -16
+    "points": 17,
+    "matchs": 16,
+    "diff": -13
    },
    {
     "rang": 12,
     "equipe": "Kilmarnock",
     "points": 12,
-    "matchs": 15,
-    "diff": -15
+    "matchs": 16,
+    "diff": -16
    }
   ],
   "G1": [
