@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -2848,7 +2848,7 @@
   },
   "8-166": {
    "libelle": "Loto Foot 8 n166",
-   "maj": "2026-12-02",
+   "maj": "2026-12-03",
    "matchs": [
     {
      "domicile": "Cagliari",
@@ -2897,6 +2897,282 @@
      "exterieur": "Getafe",
      "score": "0-0",
      "issue": "N"
+    }
+   ]
+  },
+  "8-167": {
+   "libelle": "Loto Foot 8 n167",
+   "maj": "2026-12-03",
+   "matchs": [
+    {
+     "domicile": "FC Barcelone",
+     "exterieur": "Atl. Madrid",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Brentford",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Man. United",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Sunderland",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Man. City",
+     "exterieur": "Leeds Utd",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Chelsea",
+     "exterieur": "Crystal Palace",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bournemouth",
+     "exterieur": "Brighton Hove",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Ein.Francfort",
+     "exterieur": "Dortmund",
+     "score": "5-2",
+     "issue": "1"
+    }
+   ]
+  },
+  "12-105": {
+   "libelle": "Loto Foot 12 n105",
+   "maj": "2026-12-03",
+   "matchs": [
+    {
+     "domicile": "FC Barcelone",
+     "exterieur": "Atl. Madrid",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Brentford",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Man. United",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Sunderland",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Man. City",
+     "exterieur": "Leeds Utd",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Chelsea",
+     "exterieur": "Crystal Palace",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bournemouth",
+     "exterieur": "Brighton Hove",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Ein.Francfort",
+     "exterieur": "Dortmund",
+     "score": "5-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Nottingham F.",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Aston Villa",
+     "exterieur": "Everton",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Como 1907",
+     "exterieur": "US Cremonese",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Real Sociedad",
+     "exterieur": "Real Madrid",
+     "score": "0-4",
+     "issue": "2"
+    }
+   ]
+  },
+  "15-99": {
+   "libelle": "Loto Foot 15 n99",
+   "maj": "2026-12-03",
+   "matchs": [
+    {
+     "domicile": "Inter Milan",
+     "exterieur": "Genoa",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Ipswich",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bucaramanga",
+     "exterieur": "Deportivo Cali",
+     "score": "4-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bayern Munich",
+     "exterieur": "Hertha Berlin",
+     "score": "6-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "M'Gladbach",
+     "exterieur": "SV Darmstadt",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Holstein Kiel",
+     "exterieur": "Cologne",
+     "score": "5-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "Stuttgart",
+     "exterieur": "Dynamo Dresden",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Ein.Francfort",
+     "exterieur": "Dortmund",
+     "score": "5-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "Leverkusen",
+     "exterieur": "RB Leipzig",
+     "score": "3-3",
+     "issue": "N"
+    },
+    {
+     "domicile": "Kaiserslautern",
+     "exterieur": "Fribourg",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Man. City",
+     "exterieur": "Leeds Utd",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Sunderland",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Brentford",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Real Sociedad",
+     "exterieur": "Real Madrid",
+     "score": "0-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "FC Barcelone",
+     "exterieur": "Atl. Madrid",
+     "score": "2-1",
+     "issue": "1"
+    }
+   ]
+  },
+  "7-150": {
+   "libelle": "Loto Foot 7 n150",
+   "maj": "2026-12-03",
+   "matchs": [
+    {
+     "domicile": "Inter Milan",
+     "exterieur": "Genoa",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Ipswich",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bucaramanga",
+     "exterieur": "Deportivo Cali",
+     "score": "4-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bayern Munich",
+     "exterieur": "Hertha Berlin",
+     "score": "6-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "M'Gladbach",
+     "exterieur": "SV Darmstadt",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Holstein Kiel",
+     "exterieur": "Cologne",
+     "score": "5-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "Stuttgart",
+     "exterieur": "Dynamo Dresden",
+     "score": "2-1",
+     "issue": "1"
     }
    ]
   }

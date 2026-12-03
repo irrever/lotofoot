@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "source": "foot-actu.com",
  "regles": {
   "buteur": -10,
@@ -11,13 +11,13 @@
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 4,
+    "absents": 3,
     "buteur": false,
     "passeur": true,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 1,
-    "malus": -11
+    "malus": -9
    },
    "Aston Villa": {
     "absents": 2,
@@ -29,7 +29,7 @@
     "malus": -4
    },
    "Bournemouth": {
-    "absents": 6,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -38,7 +38,7 @@
     "malus": -10
    },
    "Brentford": {
-    "absents": 8,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -74,13 +74,13 @@
     "malus": -10
    },
    "Crystal Palace": {
-    "absents": 6,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -10
+    "malus": -8
    },
    "Everton": {
     "absents": 2,
@@ -101,7 +101,7 @@
     "malus": -8
    },
    "Hull": {
-    "absents": 8,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -128,40 +128,40 @@
     "malus": -4
    },
    "Liverpool": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 1,
+    "passeurs_cles": 0,
     "malus": -10
    },
    "Man City": {
-    "absents": 2,
+    "absents": 1,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
-    "buteurs_cles": 1,
+    "buteurs_cles": 0,
     "passeurs_cles": 1,
-    "malus": -4
+    "malus": -2
    },
    "Man United": {
-    "absents": 8,
-    "buteur": true,
-    "passeur": false,
-    "meme_joueur": false,
-    "buteurs_cles": 1,
-    "passeurs_cles": 0,
-    "malus": -20
-   },
-   "Newcastle": {
-    "absents": 4,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -8
+    "malus": -10
+   },
+   "Newcastle": {
+    "absents": 3,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -6
    },
    "Nott'm Forest": {
     "absents": 2,
@@ -173,7 +173,7 @@
     "malus": -4
    },
    "Sunderland": {
-    "absents": 10,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -337,13 +337,13 @@
     "malus": -10
    },
    "Toulouse": {
-    "absents": 1,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 0,
-    "malus": -2
+    "passeurs_cles": 1,
+    "malus": -4
    },
    "Troyes": {
     "absents": 4,
@@ -359,13 +359,13 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 106,
+   "blessures_joueurs": 93,
    "buteurs": 20,
    "passeurs": 20
   },
   "F1": {
    "blessures_clubs": 18,
-   "blessures_joueurs": 72,
+   "blessures_joueurs": 73,
    "buteurs": 137,
    "passeurs": 129
   }
