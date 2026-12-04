@@ -1,6 +1,6 @@
 {
  "saison": "2627",
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "par_championnat": {
   "E0": [
    {
@@ -54,30 +54,30 @@
    },
    {
     "rang": 8,
+    "equipe": "Tottenham",
+    "points": 19,
+    "matchs": 13,
+    "diff": 3
+   },
+   {
+    "rang": 9,
     "equipe": "Chelsea",
     "points": 19,
     "matchs": 13,
     "diff": 0
    },
    {
-    "rang": 9,
+    "rang": 10,
     "equipe": "Newcastle",
     "points": 19,
     "matchs": 13,
     "diff": -1
    },
    {
-    "rang": 10,
+    "rang": 11,
     "equipe": "Hull",
     "points": 18,
     "matchs": 13,
-    "diff": 3
-   },
-   {
-    "rang": 11,
-    "equipe": "Tottenham",
-    "points": 18,
-    "matchs": 12,
     "diff": 3
    },
    {
@@ -110,17 +110,17 @@
    },
    {
     "rang": 16,
+    "equipe": "Fulham",
+    "points": 12,
+    "matchs": 13,
+    "diff": -3
+   },
+   {
+    "rang": 17,
     "equipe": "Ipswich",
     "points": 12,
     "matchs": 13,
     "diff": -9
-   },
-   {
-    "rang": 17,
-    "equipe": "Fulham",
-    "points": 11,
-    "matchs": 12,
-    "diff": -3
    },
    {
     "rang": 18,
