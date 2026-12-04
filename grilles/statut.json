@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-03T07:58:24Z",
+ "verifie_le": "2026-12-04T08:05:42Z",
  "formats": {
   "7": {
    "ok": true,
@@ -23,19 +23,9 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    106,
     107
    ],
    "equipes_inconnues": [
-    "Neom SC",
-    "Al Kholood",
-    "Al Khaleej",
-    "Al Ittihad FC",
-    "Al Ahli SC",
-    "Al Faisaly",
-    "Al Nassr",
-    "Al Qadisiya",
-    "AC Pisa 1909",
     "Parme"
    ],
    "erreur": null
