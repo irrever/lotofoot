@@ -1,41 +1,62 @@
 {
- "verifie_le": "2026-12-04T08:05:42Z",
+ "verifie_le": "2026-12-04T21:03:46Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    151
+    151,
+    152
    ],
    "equipes_inconnues": [
-    "Parme"
+    "Parme",
+    "Slavia Prague"
    ],
    "erreur": null
   },
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    168,
-    169
+    169,
+    170
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Alverca FC",
+    "Viborg Ff",
+    "Sønderjyske",
+    "Venezia FC"
+   ],
    "erreur": null
   },
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    107
+    107,
+    108
    ],
    "equipes_inconnues": [
-    "Parme"
+    "Parme",
+    "Salzbourg",
+    "Sparta Prague",
+    "Levski Sofia",
+    "Lillestrøm",
+    "St Trond",
+    "Jagiellonia",
+    "Hap.Beer Sheva",
+    "Dinamo Zagreb"
    ],
    "erreur": null
   },
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    100
+    100,
+    101
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Slavia Prague",
+    "LASK Linz",
+    "Bodø/Glimt"
+   ],
    "erreur": null
   }
  }

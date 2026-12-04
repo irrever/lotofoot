@@ -85,6 +85,91 @@
      "libelle": "FC Barcelone – Celta Vigo"
     }
    ]
+  },
+  {
+   "numero": 101,
+   "nom": "Loto Foot 15 · grille N°101",
+   "cloture": "2026-12-08T20:55:00+01:00",
+   "validite": "mardi 8 décembre 2026 à 20 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-15/numero-15-101-2026.html",
+   "matchs": [
+    {
+     "domicile": "Aston Villa",
+     "exterieur": "Paris SG",
+     "libelle": "Aston Villa – Paris SG"
+    },
+    {
+     "domicile": "Barcelona",
+     "exterieur": "Man City",
+     "libelle": "FC Barcelone – Man. City"
+    },
+    {
+     "domicile": "Man United",
+     "exterieur": "RB Leipzig",
+     "libelle": "Man. United – RB Leipzig"
+    },
+    {
+     "domicile": "Roma",
+     "exterieur": "Sp Lisbon",
+     "libelle": "AS Rome – Sporting"
+    },
+    {
+     "domicile": "Napoli",
+     "exterieur": "Club Brugge",
+     "libelle": "Naples – Club Bruges"
+    },
+    {
+     "domicile": "AEK",
+     "exterieur": "Galatasaray",
+     "libelle": "AEK Athènes – Galatasaray"
+    },
+    {
+     "domicile": "Bayern Munich",
+     "exterieur": "Slavia Prague",
+     "libelle": "Bayern Munich – Slavia Prague"
+    },
+    {
+     "domicile": "Betis",
+     "exterieur": "Como",
+     "libelle": "Betis Séville – Como 1907"
+    },
+    {
+     "domicile": "Dortmund",
+     "exterieur": "Inter",
+     "libelle": "Dortmund – Inter Milan"
+    },
+    {
+     "domicile": "LASK Linz",
+     "exterieur": "Fenerbahce",
+     "libelle": "LASK Linz – Fenerbahce"
+    },
+    {
+     "domicile": "PSV Eindhoven",
+     "exterieur": "Ath Madrid",
+     "libelle": "PSV Eindhoven – Atl. Madrid"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Porto",
+     "libelle": "Liverpool – FC Porto"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Real Madrid",
+     "libelle": "Arsenal – Real Madrid"
+    },
+    {
+     "domicile": "Stuttgart",
+     "exterieur": "Lille",
+     "libelle": "Stuttgart – Lille"
+    },
+    {
+     "domicile": "Lens",
+     "exterieur": "Bodø/Glimt",
+     "libelle": "Lens – Bodø/Glimt"
+    }
+   ]
   }
  ]
 }
