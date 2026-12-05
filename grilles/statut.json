@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-05T08:11:15Z",
+ "verifie_le": "2026-12-05T20:45:55Z",
  "formats": {
   "7": {
    "ok": true,
@@ -16,14 +16,17 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    169,
-    170
+    170,
+    171
    ],
    "equipes_inconnues": [
     "Alverca FC",
     "Viborg Ff",
     "Sønderjyske",
-    "Venezia FC"
+    "Venezia FC",
+    "Bodø/Glimt",
+    "Slovan Bratislava",
+    "Shakht.Donetsk"
    ],
    "erreur": null
   },
@@ -47,17 +50,8 @@
    "erreur": null
   },
   "15": {
-   "ok": true,
-   "grilles_ouvertes": [
-    100,
-    101
-   ],
-   "equipes_inconnues": [
-    "Slavia Prague",
-    "LASK Linz",
-    "Bodø/Glimt"
-   ],
-   "erreur": null
+   "ok": false,
+   "erreur": "grille 101 : 16 matchs trouvés pour un format de 15"
   }
  }
 }

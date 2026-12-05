@@ -2,56 +2,6 @@
  "format": 8,
  "grilles": [
   {
-   "numero": 169,
-   "nom": "Loto Foot 8 · grille N°169",
-   "cloture": "2026-12-05T17:10:00+01:00",
-   "validite": "samedi 5 décembre 2026 à 17 h 10",
-   "source": "ruedesjoueurs.com",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-169-2026.html",
-   "matchs": [
-    {
-     "domicile": "Lille",
-     "exterieur": "Auxerre",
-     "libelle": "Lille – Auxerre"
-    },
-    {
-     "domicile": "Paris FC",
-     "exterieur": "Le Mans",
-     "libelle": "Paris FC – Le Mans"
-    },
-    {
-     "domicile": "Monaco",
-     "exterieur": "Angers",
-     "libelle": "Monaco – Angers"
-    },
-    {
-     "domicile": "Lens",
-     "exterieur": "Le Havre",
-     "libelle": "Lens – Le Havre"
-    },
-    {
-     "domicile": "Strasbourg",
-     "exterieur": "Lorient",
-     "libelle": "Strasbourg – Lorient"
-    },
-    {
-     "domicile": "St Etienne",
-     "exterieur": "Nancy",
-     "libelle": "St Etienne – Nancy"
-    },
-    {
-     "domicile": "Villarreal",
-     "exterieur": "Sociedad",
-     "libelle": "Villarreal – Real Sociedad"
-    },
-    {
-     "domicile": "Brentford",
-     "exterieur": "Man City",
-     "libelle": "Brentford – Man. City"
-    }
-   ]
-  },
-  {
    "numero": 170,
    "nom": "Loto Foot 8 · grille N°170",
    "cloture": "2026-12-07T18:25:00+01:00",
@@ -98,6 +48,56 @@
      "domicile": "Fiorentina",
      "exterieur": "Cagliari",
      "libelle": "Fiorentina – Cagliari"
+    }
+   ]
+  },
+  {
+   "numero": 171,
+   "nom": "Loto Foot 8 · grille N°171",
+   "cloture": "2026-12-09T18:40:00+01:00",
+   "validite": "mercredi 9 décembre 2026 à 18 h 40",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-171-2026.html",
+   "matchs": [
+    {
+     "domicile": "Lens",
+     "exterieur": "Bodø/Glimt",
+     "libelle": "Lens – Bodø/Glimt"
+    },
+    {
+     "domicile": "Stuttgart",
+     "exterieur": "Lille",
+     "libelle": "Stuttgart – Lille"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Porto",
+     "libelle": "Liverpool – FC Porto"
+    },
+    {
+     "domicile": "Betis",
+     "exterieur": "Como",
+     "libelle": "Betis Séville – Como 1907"
+    },
+    {
+     "domicile": "Slovan Bratislava",
+     "exterieur": "Shakht.Donetsk",
+     "libelle": "Slo.Bratislava – Shakht.Donetsk"
+    },
+    {
+     "domicile": "Dortmund",
+     "exterieur": "Inter",
+     "libelle": "Dortmund – Inter Milan"
+    },
+    {
+     "domicile": "PSV Eindhoven",
+     "exterieur": "Ath Madrid",
+     "libelle": "PSV Eindhoven – Atl. Madrid"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Real Madrid",
+     "libelle": "Arsenal – Real Madrid"
     }
    ]
   }
