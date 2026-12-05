@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-04",
+ "maj": "2026-12-05",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -2902,7 +2902,7 @@
   },
   "8-167": {
    "libelle": "Loto Foot 8 n167",
-   "maj": "2026-12-04",
+   "maj": "2026-12-05",
    "matchs": [
     {
      "domicile": "FC Barcelone",
@@ -2956,7 +2956,7 @@
   },
   "12-105": {
    "libelle": "Loto Foot 12 n105",
-   "maj": "2026-12-04",
+   "maj": "2026-12-05",
    "matchs": [
     {
      "domicile": "FC Barcelone",
@@ -3034,7 +3034,7 @@
   },
   "15-99": {
    "libelle": "Loto Foot 15 n99",
-   "maj": "2026-12-04",
+   "maj": "2026-12-05",
    "matchs": [
     {
      "domicile": "Inter Milan",
@@ -3173,6 +3173,138 @@
      "exterieur": "Dynamo Dresden",
      "score": "2-1",
      "issue": "1"
+    }
+   ]
+  },
+  "8-168": {
+   "libelle": "Loto Foot 8 n168",
+   "maj": "2026-12-05",
+   "matchs": [
+    {
+     "domicile": "Toulouse",
+     "exterieur": "Paris SG",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Grenoble",
+     "exterieur": "Guingamp",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Clermont",
+     "exterieur": "Metz",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Annecy FC",
+     "exterieur": "Laval",
+     "score": "3-3",
+     "issue": "N"
+    },
+    {
+     "domicile": "Boulogne",
+     "exterieur": "Pau",
+     "score": "4-3",
+     "issue": "1"
+    },
+    {
+     "domicile": "Dijon",
+     "exterieur": "Sochaux",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Alaves",
+     "exterieur": "Espanyol",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Bologne",
+     "exterieur": "AS Rome",
+     "score": "1-0",
+     "issue": "1"
+    }
+   ]
+  },
+  "12-106": {
+   "libelle": "Loto Foot 12 n106",
+   "maj": "2026-12-05",
+   "matchs": [
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Fulham",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Juventus Turin",
+     "exterieur": "Sassuolo",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Neom SC",
+     "exterieur": "Al Kholood",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Al Khaleej",
+     "exterieur": "Al Ittihad FC",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Al Ahli SC",
+     "exterieur": "Al Faisaly",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Al Nassr",
+     "exterieur": "Al Qadisiya",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Galatasaray",
+     "exterieur": "Rizespor",
+     "score": "3-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "AC Pisa 1909",
+     "exterieur": "Sampdoria",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bologne",
+     "exterieur": "AS Rome",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Alaves",
+     "exterieur": "Espanyol",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Bayern Munich",
+     "exterieur": "Paderborn",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Toulouse",
+     "exterieur": "Paris SG",
+     "score": "0-2",
+     "issue": "2"
     }
    ]
   }
