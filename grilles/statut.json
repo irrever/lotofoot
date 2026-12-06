@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-05T20:45:55Z",
+ "verifie_le": "2026-12-06T07:55:34Z",
  "formats": {
   "7": {
    "ok": true,
@@ -50,8 +50,16 @@
    "erreur": null
   },
   "15": {
-   "ok": false,
-   "erreur": "grille 101 : 16 matchs trouvés pour un format de 15"
+   "ok": true,
+   "grilles_ouvertes": [
+    101
+   ],
+   "equipes_inconnues": [
+    "Slavia Prague",
+    "LASK Linz",
+    "Bodø/Glimt"
+   ],
+   "erreur": null
   }
  }
 }
