@@ -3307,6 +3307,60 @@
      "issue": "2"
     }
    ]
+  },
+  "8-169": {
+   "libelle": "Loto Foot 8 n169",
+   "maj": "2026-12-06",
+   "matchs": [
+    {
+     "domicile": "Lille",
+     "exterieur": "Auxerre",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Paris FC",
+     "exterieur": "Le Mans",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Monaco",
+     "exterieur": "Angers",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Lens",
+     "exterieur": "Le Havre",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Strasbourg",
+     "exterieur": "Lorient",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "St Etienne",
+     "exterieur": "Nancy",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Villarreal",
+     "exterieur": "Real Sociedad",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Brentford",
+     "exterieur": "Man. City",
+     "score": "1-1",
+     "issue": "N"
+    }
+   ]
   }
  }
 }
