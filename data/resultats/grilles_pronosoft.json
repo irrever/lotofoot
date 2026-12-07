@@ -3361,6 +3361,228 @@
      "issue": "N"
     }
    ]
+  },
+  "12-107": {
+   "libelle": "Loto Foot 12 n107",
+   "maj": "2026-12-07",
+   "matchs": [
+    {
+     "domicile": "Marseille",
+     "exterieur": "Nice",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Rennes",
+     "exterieur": "Brest",
+     "score": "4-3",
+     "issue": "1"
+    },
+    {
+     "domicile": "Troyes",
+     "exterieur": "Lyon",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Milan AC",
+     "exterieur": "Parme",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Ath. Bilbao",
+     "exterieur": "Real Madrid",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Atl. Madrid",
+     "exterieur": "Betis Sville",
+     "score": "5-6",
+     "issue": "2"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Sunderland",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Everton",
+     "exterieur": "Fulham",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Schalke 04",
+     "exterieur": "Dortmund",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Juventus Turin",
+     "exterieur": "Udinese",
+     "score": "4-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Lazio Rome",
+     "exterieur": "Atalanta",
+     "score": "2-2",
+     "issue": "N"
+    }
+   ]
+  },
+  "7-151": {
+   "libelle": "Loto Foot 7 n151",
+   "maj": "2026-12-07",
+   "matchs": [
+    {
+     "domicile": "Marseille",
+     "exterieur": "Nice",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Rennes",
+     "exterieur": "Brest",
+     "score": "4-3",
+     "issue": "1"
+    },
+    {
+     "domicile": "Troyes",
+     "exterieur": "Lyon",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Milan AC",
+     "exterieur": "Parme",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Ath. Bilbao",
+     "exterieur": "Real Madrid",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Atl. Madrid",
+     "exterieur": "Betis Sville",
+     "score": "5-6",
+     "issue": "2"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    }
+   ]
+  },
+  "15-100": {
+   "libelle": "Loto Foot 15 n100",
+   "maj": "2026-12-07",
+   "matchs": [
+    {
+     "domicile": "Marseille",
+     "exterieur": "Nice",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Paris FC",
+     "exterieur": "Le Mans",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Monaco",
+     "exterieur": "Angers",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Lens",
+     "exterieur": "Le Havre",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Strasbourg",
+     "exterieur": "Lorient",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Troyes",
+     "exterieur": "Lyon",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Rennes",
+     "exterieur": "Brest",
+     "score": "4-3",
+     "issue": "1"
+    },
+    {
+     "domicile": "St Etienne",
+     "exterieur": "Nancy",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Brentford",
+     "exterieur": "Man. City",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Everton",
+     "exterieur": "Fulham",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Lazio Rome",
+     "exterieur": "Atalanta",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Atl. Madrid",
+     "exterieur": "Betis Sville",
+     "score": "5-6",
+     "issue": "2"
+    },
+    {
+     "domicile": "Ath. Bilbao",
+     "exterieur": "Real Madrid",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "FC Barcelone",
+     "exterieur": "Celta Vigo",
+     "score": "4-1",
+     "issue": "1"
+    }
+   ]
   }
  }
 }
