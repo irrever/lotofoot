@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-06",
+ "maj": "2026-12-07",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -2902,7 +2902,7 @@
   },
   "8-167": {
    "libelle": "Loto Foot 8 n167",
-   "maj": "2026-12-06",
+   "maj": "2026-12-07",
    "matchs": [
     {
      "domicile": "FC Barcelone",
@@ -2956,7 +2956,7 @@
   },
   "12-105": {
    "libelle": "Loto Foot 12 n105",
-   "maj": "2026-12-06",
+   "maj": "2026-12-07",
    "matchs": [
     {
      "domicile": "FC Barcelone",
@@ -3178,7 +3178,7 @@
   },
   "8-168": {
    "libelle": "Loto Foot 8 n168",
-   "maj": "2026-12-06",
+   "maj": "2026-12-07",
    "matchs": [
     {
      "domicile": "Toulouse",
@@ -3232,7 +3232,7 @@
   },
   "12-106": {
    "libelle": "Loto Foot 12 n106",
-   "maj": "2026-12-06",
+   "maj": "2026-12-07",
    "matchs": [
     {
      "domicile": "Tottenham",
@@ -3310,7 +3310,7 @@
   },
   "8-169": {
    "libelle": "Loto Foot 8 n169",
-   "maj": "2026-12-06",
+   "maj": "2026-12-07",
    "matchs": [
     {
      "domicile": "Lille",
