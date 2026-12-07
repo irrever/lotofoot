@@ -70,6 +70,76 @@
      "libelle": "Marseille – Celta Vigo"
     }
    ]
+  },
+  {
+   "numero": 109,
+   "nom": "Loto Foot 12 · grille N°109",
+   "cloture": "2026-12-13T14:55:00+01:00",
+   "validite": "dimanche 13 décembre 2026 à 14 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-12/numero-12-109-2026.html",
+   "matchs": [
+    {
+     "domicile": "Lyon",
+     "exterieur": "Marseille",
+     "libelle": "Lyon – Marseille"
+    },
+    {
+     "domicile": "Rennes",
+     "exterieur": "Monaco",
+     "libelle": "Rennes – Monaco"
+    },
+    {
+     "domicile": "Lorient",
+     "exterieur": "Lille",
+     "libelle": "Lorient – Lille"
+    },
+    {
+     "domicile": "Napoli",
+     "exterieur": "Milan",
+     "libelle": "Naples – Milan AC"
+    },
+    {
+     "domicile": "Real Madrid",
+     "exterieur": "Osasuna",
+     "libelle": "Real Madrid – Osasuna"
+    },
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Man United",
+     "libelle": "Crystal Palace – Man. United"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Bournemouth",
+     "libelle": "Arsenal – Bournemouth"
+    },
+    {
+     "domicile": "Brighton",
+     "exterieur": "Everton",
+     "libelle": "Brighton Hove – Everton"
+    },
+    {
+     "domicile": "Werder Bremen",
+     "exterieur": "Leverkusen",
+     "libelle": "Werder Brême – Leverkusen"
+    },
+    {
+     "domicile": "Hoffenheim",
+     "exterieur": "Bayern Munich",
+     "libelle": "Hoffenheim – Bayern Munich"
+    },
+    {
+     "domicile": "Parme",
+     "exterieur": "Fiorentina",
+     "libelle": "Parme – Fiorentina"
+    },
+    {
+     "domicile": "La Coruna",
+     "exterieur": "Ath Bilbao",
+     "libelle": "La Corogne – Ath. Bilbao"
+    }
+   ]
   }
  ]
 }

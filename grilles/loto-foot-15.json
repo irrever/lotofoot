@@ -85,6 +85,91 @@
      "libelle": "Lens – Bodø/Glimt"
     }
    ]
+  },
+  {
+   "numero": 102,
+   "nom": "Loto Foot 15 · grille N°102",
+   "cloture": "2026-12-12T19:55:00+01:00",
+   "validite": "samedi 12 décembre 2026 à 19 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-15/numero-15-102-2026.html",
+   "matchs": [
+    {
+     "domicile": "Lyon",
+     "exterieur": "Marseille",
+     "libelle": "Lyon – Marseille"
+    },
+    {
+     "domicile": "Nice",
+     "exterieur": "Lens",
+     "libelle": "Nice – Lens"
+    },
+    {
+     "domicile": "Brest",
+     "exterieur": "Troyes",
+     "libelle": "Brest – Troyes"
+    },
+    {
+     "domicile": "Le Havre",
+     "exterieur": "Le Mans",
+     "libelle": "Le Havre – Le Mans"
+    },
+    {
+     "domicile": "Angers",
+     "exterieur": "Strasbourg",
+     "libelle": "Angers – Strasbourg"
+    },
+    {
+     "domicile": "Rennes",
+     "exterieur": "Monaco",
+     "libelle": "Rennes – Monaco"
+    },
+    {
+     "domicile": "Lorient",
+     "exterieur": "Lille",
+     "libelle": "Lorient – Lille"
+    },
+    {
+     "domicile": "Metz",
+     "exterieur": "Reims",
+     "libelle": "Metz – Reims"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Bournemouth",
+     "libelle": "Arsenal – Bournemouth"
+    },
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Man United",
+     "libelle": "Crystal Palace – Man. United"
+    },
+    {
+     "domicile": "Lazio",
+     "exterieur": "Roma",
+     "libelle": "Lazio Rome – AS Rome"
+    },
+    {
+     "domicile": "Como",
+     "exterieur": "Bologna",
+     "libelle": "Como 1907 – Bologne"
+    },
+    {
+     "domicile": "Napoli",
+     "exterieur": "Milan",
+     "libelle": "Naples – Milan AC"
+    },
+    {
+     "domicile": "Ath Madrid",
+     "exterieur": "Valencia",
+     "libelle": "Atl. Madrid – CF Valence"
+    },
+    {
+     "domicile": "Real Madrid",
+     "exterieur": "Osasuna",
+     "libelle": "Real Madrid – Osasuna"
+    }
+   ]
   }
  ]
 }

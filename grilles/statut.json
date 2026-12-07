@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-06T20:46:09Z",
+ "verifie_le": "2026-12-07T08:42:46Z",
  "formats": {
   "7": {
    "ok": true,
@@ -37,7 +37,8 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    108
+    108,
+    109
    ],
    "equipes_inconnues": [
     "Salzbourg",
@@ -47,14 +48,16 @@
     "St Trond",
     "Jagiellonia",
     "Hap.Beer Sheva",
-    "Dinamo Zagreb"
+    "Dinamo Zagreb",
+    "Parme"
    ],
    "erreur": null
   },
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    101
+    101,
+    102
    ],
    "equipes_inconnues": [
     "Slavia Prague",
