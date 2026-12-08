@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07",
+ "maj": "2026-12-08",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -3264,6 +3264,78 @@
     "Loto Foot 12 n107",
     "Loto Foot 7 n151",
     "Loto Foot 15 n100"
+   ]
+  },
+  {
+   "domicile": "Alverca FC",
+   "exterieur": "Moreirense",
+   "score": "4-2",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "Cordoba",
+   "exterieur": "Las Palmas",
+   "score": "4-1",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "FC Sville",
+   "exterieur": "Malaga",
+   "score": "6-1",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "Fiorentina",
+   "exterieur": "Cagliari",
+   "score": "3-1",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "Hibernian",
+   "exterieur": "Rangers",
+   "score": "1-2",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "Rodez",
+   "exterieur": "Reims",
+   "score": "0-1",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "Venezia FC",
+   "exterieur": "Sassuolo",
+   "score": "2-1",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "Viborg FF",
+   "exterieur": "Snderjyske",
+   "score": "2-0",
+   "vu": "2026-12-08",
+   "grilles": [
+    "Loto Foot 8 n170"
    ]
   }
  ]
