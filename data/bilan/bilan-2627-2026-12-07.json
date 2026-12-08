@@ -1281,9 +1281,9 @@
   }
  ],
  "journal": {
-  "enregistrees": 627,
+  "enregistrees": 652,
   "evaluees": 623,
-  "en_attente": 4,
+  "en_attente": 29,
   "precision": 0.5248796147672552,
   "log_loss": 0.9803731075133404,
   "brier": 0.5830302671580482,
@@ -10692,6 +10692,381 @@
     "pronostic": "1",
     "reel": "N",
     "juste": false
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Birmingham",
+    "exterieur": "Watford",
+    "proba": {
+     "1": 0.634599,
+     "N": 0.230669,
+     "2": 0.134732
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Blackburn",
+    "exterieur": "Norwich",
+    "proba": {
+     "1": 0.298365,
+     "N": 0.275149,
+     "2": 0.426486
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Millwall",
+    "exterieur": "Sheffield United",
+    "proba": {
+     "1": 0.395431,
+     "N": 0.268959,
+     "2": 0.33561
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "QPR",
+    "exterieur": "Wolves",
+    "proba": {
+     "1": 0.24262,
+     "N": 0.256877,
+     "2": 0.500503
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Swansea",
+    "exterieur": "Bolton",
+    "proba": {
+     "1": 0.597547,
+     "N": 0.239517,
+     "2": 0.162936
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "West Brom",
+    "exterieur": "Cardiff",
+    "proba": {
+     "1": 0.659628,
+     "N": 0.213878,
+     "2": 0.126494
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "West Ham",
+    "exterieur": "Middlesbrough",
+    "proba": {
+     "1": 0.438295,
+     "N": 0.241535,
+     "2": 0.320171
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Wrexham",
+    "exterieur": "Charlton",
+    "proba": {
+     "1": 0.530488,
+     "N": 0.282862,
+     "2": 0.18665
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Ascoli",
+    "exterieur": "Juve Stabia",
+    "proba": {
+     "1": 0.468364,
+     "N": 0.290997,
+     "2": 0.24064
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Benevento",
+    "exterieur": "Padova",
+    "proba": {
+     "1": 0.574066,
+     "N": 0.246253,
+     "2": 0.179682
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Carrarese",
+    "exterieur": "Pisa",
+    "proba": {
+     "1": 0.294568,
+     "N": 0.283552,
+     "2": 0.421879
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Sampdoria",
+    "exterieur": "Modena",
+    "proba": {
+     "1": 0.293566,
+     "N": 0.286485,
+     "2": 0.419949
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-08",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Vicenza",
+    "exterieur": "Mantova",
+    "proba": {
+     "1": 0.2451,
+     "N": 0.296492,
+     "2": 0.458408
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Derby",
+    "exterieur": "Bristol City",
+    "proba": {
+     "1": 0.34686,
+     "N": 0.291845,
+     "2": 0.361296
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Lincoln",
+    "exterieur": "Stoke",
+    "proba": {
+     "1": 0.276291,
+     "N": 0.296759,
+     "2": 0.426951
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Preston",
+    "exterieur": "Portsmouth",
+    "proba": {
+     "1": 0.311199,
+     "N": 0.284552,
+     "2": 0.404249
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Southampton",
+    "exterieur": "Burnley",
+    "proba": {
+     "1": 0.542841,
+     "N": 0.248522,
+     "2": 0.208637
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Arezzo",
+    "exterieur": "Cesena",
+    "proba": {
+     "1": 0.344945,
+     "N": 0.33316,
+     "2": 0.321895
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Catanzaro",
+    "exterieur": "Virtus Entella",
+    "proba": {
+     "1": 0.536597,
+     "N": 0.281539,
+     "2": 0.181864
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Empoli",
+    "exterieur": "Sudtirol",
+    "proba": {
+     "1": 0.428064,
+     "N": 0.309737,
+     "2": 0.262199
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Palermo",
+    "exterieur": "Cremonese",
+    "proba": {
+     "1": 0.625522,
+     "N": 0.224995,
+     "2": 0.149482
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Verona",
+    "exterieur": "Avellino",
+    "proba": {
+     "1": 0.466732,
+     "N": 0.27329,
+     "2": 0.259978
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Andorra",
+    "exterieur": "Mallorca",
+    "proba": {
+     "1": 0.288084,
+     "N": 0.303298,
+     "2": 0.408618
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Castellon",
+    "exterieur": "Eibar",
+    "proba": {
+     "1": 0.568829,
+     "N": 0.257215,
+     "2": 0.173955
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2026-12-09",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Granada",
+    "exterieur": "Tenerife",
+    "proba": {
+     "1": 0.489253,
+     "N": 0.296558,
+     "2": 0.214189
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
    }
   ]
  },
