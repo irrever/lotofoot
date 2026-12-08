@@ -2,56 +2,6 @@
  "format": 8,
  "grilles": [
   {
-   "numero": 170,
-   "nom": "Loto Foot 8 · grille N°170",
-   "cloture": "2026-12-07T18:25:00+01:00",
-   "validite": "lundi 7 décembre 2026 à 18 h 25",
-   "source": "ruedesjoueurs.com",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-170-2026.html",
-   "matchs": [
-    {
-     "domicile": "Rodez",
-     "exterieur": "Reims",
-     "libelle": "Rodez – Reims"
-    },
-    {
-     "domicile": "Sevilla",
-     "exterieur": "Malaga",
-     "libelle": "FC Séville – Malaga"
-    },
-    {
-     "domicile": "Cordoba",
-     "exterieur": "Las Palmas",
-     "libelle": "Cordoba – Las Palmas"
-    },
-    {
-     "domicile": "Alverca FC",
-     "exterieur": "Moreirense",
-     "libelle": "Alverca FC – Moreirense"
-    },
-    {
-     "domicile": "Hibernian",
-     "exterieur": "Rangers",
-     "libelle": "Hibernian – Rangers"
-    },
-    {
-     "domicile": "Viborg Ff",
-     "exterieur": "Sønderjyske",
-     "libelle": "Viborg Ff – Sønderjyske"
-    },
-    {
-     "domicile": "Venezia FC",
-     "exterieur": "Sassuolo",
-     "libelle": "Venezia FC – Sassuolo"
-    },
-    {
-     "domicile": "Fiorentina",
-     "exterieur": "Cagliari",
-     "libelle": "Fiorentina – Cagliari"
-    }
-   ]
-  },
-  {
    "numero": 171,
    "nom": "Loto Foot 8 · grille N°171",
    "cloture": "2026-12-09T18:40:00+01:00",
@@ -98,6 +48,56 @@
      "domicile": "Arsenal",
      "exterieur": "Real Madrid",
      "libelle": "Arsenal – Real Madrid"
+    }
+   ]
+  },
+  {
+   "numero": 172,
+   "nom": "Loto Foot 8 · grille N°172",
+   "cloture": "2026-12-11T19:55:00+01:00",
+   "validite": "vendredi 11 décembre 2026 à 19 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-172-2026.html",
+   "matchs": [
+    {
+     "domicile": "Paris SG",
+     "exterieur": "Paris FC",
+     "libelle": "Paris SG – Paris FC"
+    },
+    {
+     "domicile": "Nice",
+     "exterieur": "Lens",
+     "libelle": "Nice – Lens"
+    },
+    {
+     "domicile": "Brest",
+     "exterieur": "Troyes",
+     "libelle": "Brest – Troyes"
+    },
+    {
+     "domicile": "Le Havre",
+     "exterieur": "Le Mans",
+     "libelle": "Le Havre – Le Mans"
+    },
+    {
+     "domicile": "Angers",
+     "exterieur": "Strasbourg",
+     "libelle": "Angers – Strasbourg"
+    },
+    {
+     "domicile": "Metz",
+     "exterieur": "Reims",
+     "libelle": "Metz – Reims"
+    },
+    {
+     "domicile": "Malaga",
+     "exterieur": "Barcelona",
+     "libelle": "Malaga – FC Barcelone"
+    },
+    {
+     "domicile": "Man City",
+     "exterieur": "Chelsea",
+     "libelle": "Man. City – Chelsea"
     }
    ]
   }

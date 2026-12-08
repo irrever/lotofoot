@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-07T08:42:46Z",
+ "verifie_le": "2026-12-08T02:25:15Z",
  "formats": {
   "7": {
    "ok": true,
@@ -20,14 +20,10 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    170,
-    171
+    171,
+    172
    ],
    "equipes_inconnues": [
-    "Alverca FC",
-    "Viborg Ff",
-    "Sønderjyske",
-    "Venezia FC",
     "Bodø/Glimt",
     "Slovan Bratislava",
     "Shakht.Donetsk"
