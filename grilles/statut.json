@@ -1,14 +1,13 @@
 {
- "verifie_le": "2026-12-08T18:53:30Z",
+ "verifie_le": "2026-12-09T11:48:11Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    152,
-    153
+    153,
+    154
    ],
    "equipes_inconnues": [
-    "Slavia Prague",
     "Salzbourg",
     "Sparta Prague",
     "Levski Sofia",
@@ -52,14 +51,9 @@
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    101,
     102
    ],
-   "equipes_inconnues": [
-    "Slavia Prague",
-    "LASK Linz",
-    "Bodø/Glimt"
-   ],
+   "equipes_inconnues": [],
    "erreur": null
   }
  }
