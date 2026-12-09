@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-08",
+ "maj": "2026-12-09",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -3336,6 +3336,69 @@
    "vu": "2026-12-08",
    "grilles": [
     "Loto Foot 8 n170"
+   ]
+  },
+  {
+   "domicile": "AEK Athnes",
+   "exterieur": "Galatasaray",
+   "score": "3-3",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
+   ]
+  },
+  {
+   "domicile": "AS Rome",
+   "exterieur": "Sporting",
+   "score": "0-0",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
+   ]
+  },
+  {
+   "domicile": "Aston Villa",
+   "exterieur": "Paris SG",
+   "score": "1-1",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
+   ]
+  },
+  {
+   "domicile": "Bayern Munich",
+   "exterieur": "Slavia Prague",
+   "score": "3-5",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
+   ]
+  },
+  {
+   "domicile": "FC Barcelone",
+   "exterieur": "Man. City",
+   "score": "2-1",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
+   ]
+  },
+  {
+   "domicile": "Man. United",
+   "exterieur": "RB Leipzig",
+   "score": "1-1",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
+   ]
+  },
+  {
+   "domicile": "Naples",
+   "exterieur": "Club Bruges",
+   "score": "2-1",
+   "vu": "2026-12-09",
+   "grilles": [
+    "Loto Foot 7 n152"
    ]
   }
  ]

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "source": "foot-actu.com",
  "regles": {
   "buteur": -10,
@@ -337,13 +337,13 @@
     "malus": -10
    },
    "Toulouse": {
-    "absents": 4,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 1,
-    "malus": -8
+    "malus": -10
    },
    "Troyes": {
     "absents": 5,
@@ -365,7 +365,7 @@
   },
   "F1": {
    "blessures_clubs": 18,
-   "blessures_joueurs": 79,
+   "blessures_joueurs": 80,
    "buteurs": 140,
    "passeurs": 134
   }
