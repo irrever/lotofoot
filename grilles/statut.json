@@ -1,19 +1,13 @@
 {
- "verifie_le": "2026-12-10T03:25:54Z",
+ "verifie_le": "2026-12-10T23:15:58Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    153,
-    154
+    154,
+    155
    ],
-   "equipes_inconnues": [
-    "Salzbourg",
-    "Sparta Prague",
-    "Levski Sofia",
-    "Lillestrøm",
-    "St Trond"
-   ],
+   "equipes_inconnues": [],
    "erreur": null
   },
   "8": {
@@ -28,20 +22,9 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    108,
     109
    ],
-   "equipes_inconnues": [
-    "Salzbourg",
-    "Sparta Prague",
-    "Levski Sofia",
-    "Lillestrøm",
-    "St Trond",
-    "Jagiellonia",
-    "Hap.Beer Sheva",
-    "Dinamo Zagreb",
-    "Parme"
-   ],
+   "equipes_inconnues": [],
    "erreur": null
   },
   "15": {
