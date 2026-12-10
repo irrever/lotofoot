@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-09T11:48:11Z",
+ "verifie_le": "2026-12-10T03:25:54Z",
  "formats": {
   "7": {
    "ok": true,
@@ -19,14 +19,10 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    171,
-    172
+    172,
+    173
    ],
-   "equipes_inconnues": [
-    "Bodø/Glimt",
-    "Slovan Bratislava",
-    "Shakht.Donetsk"
-   ],
+   "equipes_inconnues": [],
    "erreur": null
   },
   "12": {

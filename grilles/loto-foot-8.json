@@ -2,62 +2,62 @@
  "format": 8,
  "grilles": [
   {
-   "numero": 171,
-   "nom": "Loto Foot 8 · grille N°171",
-   "cloture": "2026-12-09T18:40:00+01:00",
-   "validite": "mercredi 9 décembre 2026 à 18 h 40",
-   "source": "ruedesjoueurs.com",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-171-2026.html",
-   "matchs": [
-    {
-     "domicile": "Lens",
-     "exterieur": "Bodø/Glimt",
-     "libelle": "Lens – Bodø/Glimt"
-    },
-    {
-     "domicile": "Stuttgart",
-     "exterieur": "Lille",
-     "libelle": "Stuttgart – Lille"
-    },
-    {
-     "domicile": "Liverpool",
-     "exterieur": "Porto",
-     "libelle": "Liverpool – FC Porto"
-    },
-    {
-     "domicile": "Betis",
-     "exterieur": "Como",
-     "libelle": "Betis Séville – Como 1907"
-    },
-    {
-     "domicile": "Slovan Bratislava",
-     "exterieur": "Shakht.Donetsk",
-     "libelle": "Slo.Bratislava – Shakht.Donetsk"
-    },
-    {
-     "domicile": "Dortmund",
-     "exterieur": "Inter",
-     "libelle": "Dortmund – Inter Milan"
-    },
-    {
-     "domicile": "PSV Eindhoven",
-     "exterieur": "Ath Madrid",
-     "libelle": "PSV Eindhoven – Atl. Madrid"
-    },
-    {
-     "domicile": "Arsenal",
-     "exterieur": "Real Madrid",
-     "libelle": "Arsenal – Real Madrid"
-    }
-   ]
-  },
-  {
    "numero": 172,
    "nom": "Loto Foot 8 · grille N°172",
    "cloture": "2026-12-11T19:55:00+01:00",
    "validite": "vendredi 11 décembre 2026 à 19 h 55",
    "source": "ruedesjoueurs.com",
    "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-172-2026.html",
+   "matchs": [
+    {
+     "domicile": "Paris SG",
+     "exterieur": "Paris FC",
+     "libelle": "Paris SG – Paris FC"
+    },
+    {
+     "domicile": "Nice",
+     "exterieur": "Lens",
+     "libelle": "Nice – Lens"
+    },
+    {
+     "domicile": "Brest",
+     "exterieur": "Troyes",
+     "libelle": "Brest – Troyes"
+    },
+    {
+     "domicile": "Le Havre",
+     "exterieur": "Le Mans",
+     "libelle": "Le Havre – Le Mans"
+    },
+    {
+     "domicile": "Angers",
+     "exterieur": "Strasbourg",
+     "libelle": "Angers – Strasbourg"
+    },
+    {
+     "domicile": "Metz",
+     "exterieur": "Reims",
+     "libelle": "Metz – Reims"
+    },
+    {
+     "domicile": "Malaga",
+     "exterieur": "Barcelona",
+     "libelle": "Malaga – FC Barcelone"
+    },
+    {
+     "domicile": "Man City",
+     "exterieur": "Chelsea",
+     "libelle": "Man. City – Chelsea"
+    }
+   ]
+  },
+  {
+   "numero": 173,
+   "nom": "Loto Foot 8 · grille N°173",
+   "cloture": "2026-12-12T17:10:00+01:00",
+   "validite": "samedi 12 décembre 2026 à 17 h 10",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-173-2026.html",
    "matchs": [
     {
      "domicile": "Paris SG",
