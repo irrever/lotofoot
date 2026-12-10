@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "source": "foot-actu.com",
  "regles": {
   "buteur": -10,
@@ -38,7 +38,7 @@
     "malus": -6
    },
    "Brentford": {
-    "absents": 6,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -92,13 +92,13 @@
     "malus": -2
    },
    "Fulham": {
-    "absents": 4,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -8
+    "malus": -10
    },
    "Hull": {
     "absents": 14,
@@ -119,21 +119,21 @@
     "malus": -4
    },
    "Leeds": {
-    "absents": 3,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -6
+    "malus": -8
    },
    "Liverpool": {
-    "absents": 6,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 0,
+    "passeurs_cles": 1,
     "malus": -10
    },
    "Man City": {
@@ -155,13 +155,13 @@
     "malus": -10
    },
    "Newcastle": {
-    "absents": 3,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -6
+    "malus": -10
    },
    "Nott'm Forest": {
     "absents": 4,
@@ -211,25 +211,25 @@
     "malus": -15
    },
    "Brest": {
-    "absents": 2,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -4
+    "malus": -6
    },
    "Le Havre": {
-    "absents": 10,
+    "absents": 11,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 1,
-    "passeurs_cles": 1,
+    "passeurs_cles": 2,
     "malus": -10
    },
    "Le Mans": {
-    "absents": 6,
+    "absents": 7,
     "buteur": false,
     "passeur": true,
     "meme_joueur": false,
@@ -238,13 +238,13 @@
     "malus": -15
    },
    "Lens": {
-    "absents": 4,
-    "buteur": true,
+    "absents": 3,
+    "buteur": false,
     "passeur": false,
     "meme_joueur": false,
-    "buteurs_cles": 1,
-    "passeurs_cles": 1,
-    "malus": -16
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -6
    },
    "Lille": {
     "absents": 3,
@@ -292,13 +292,13 @@
     "malus": -19
    },
    "Nice": {
-    "absents": 4,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 0,
-    "malus": -8
+    "malus": -10
    },
    "Paris FC": {
     "absents": 1,
@@ -310,13 +310,13 @@
     "malus": -2
    },
    "Paris SG": {
-    "absents": 4,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
-    "buteurs_cles": 0,
+    "buteurs_cles": 1,
     "passeurs_cles": 0,
-    "malus": -8
+    "malus": -10
    },
    "Rennes": {
     "absents": 3,
@@ -337,20 +337,20 @@
     "malus": -10
    },
    "Toulouse": {
-    "absents": 5,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
     "passeurs_cles": 1,
-    "malus": -10
+    "malus": -8
    },
    "Troyes": {
-    "absents": 5,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
-    "buteurs_cles": 0,
+    "buteurs_cles": 1,
     "passeurs_cles": 0,
     "malus": -10
    }
@@ -359,13 +359,13 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 92,
+   "blessures_joueurs": 102,
    "buteurs": 20,
    "passeurs": 20
   },
   "F1": {
    "blessures_clubs": 18,
-   "blessures_joueurs": 80,
+   "blessures_joueurs": 85,
    "buteurs": 140,
    "passeurs": 134
   }

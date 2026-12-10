@@ -1,6 +1,6 @@
 {
  "saison": "2627",
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "par_championnat": {
   "E0": [
    {
@@ -148,170 +148,170 @@
    {
     "rang": 1,
     "equipe": "Wolves",
-    "points": 38,
-    "matchs": 19,
-    "diff": 15
+    "points": 41,
+    "matchs": 20,
+    "diff": 16
    },
    {
     "rang": 2,
-    "equipe": "West Brom",
-    "points": 38,
-    "matchs": 19,
-    "diff": 13
+    "equipe": "Middlesbrough",
+    "points": 39,
+    "matchs": 20,
+    "diff": 14
    },
    {
     "rang": 3,
-    "equipe": "Stoke",
-    "points": 38,
-    "matchs": 19,
-    "diff": 8
+    "equipe": "West Brom",
+    "points": 39,
+    "matchs": 20,
+    "diff": 13
    },
    {
     "rang": 4,
-    "equipe": "Middlesbrough",
-    "points": 36,
-    "matchs": 19,
-    "diff": 12
+    "equipe": "Stoke",
+    "points": 38,
+    "matchs": 20,
+    "diff": 6
    },
    {
     "rang": 5,
     "equipe": "Southampton",
-    "points": 35,
-    "matchs": 19,
+    "points": 36,
+    "matchs": 20,
     "diff": 15
    },
    {
     "rang": 6,
-    "equipe": "Swansea",
-    "points": 33,
-    "matchs": 19,
-    "diff": 8
-   },
-   {
-    "rang": 7,
     "equipe": "Birmingham",
-    "points": 32,
-    "matchs": 19,
+    "points": 33,
+    "matchs": 20,
     "diff": 12
    },
    {
+    "rang": 7,
+    "equipe": "Swansea",
+    "points": 33,
+    "matchs": 20,
+    "diff": 7
+   },
+   {
     "rang": 8,
-    "equipe": "QPR",
+    "equipe": "Sheffield United",
     "points": 29,
-    "matchs": 19,
+    "matchs": 20,
     "diff": 6
    },
    {
     "rang": 9,
-    "equipe": "West Ham",
-    "points": 28,
-    "matchs": 19,
-    "diff": 14
+    "equipe": "QPR",
+    "points": 29,
+    "matchs": 20,
+    "diff": 5
    },
    {
     "rang": 10,
-    "equipe": "Sheffield United",
-    "points": 28,
-    "matchs": 19,
-    "diff": 6
+    "equipe": "Wrexham",
+    "points": 29,
+    "matchs": 20,
+    "diff": 2
    },
    {
     "rang": 11,
-    "equipe": "Blackburn",
-    "points": 28,
-    "matchs": 19,
-    "diff": -1
+    "equipe": "Portsmouth",
+    "points": 29,
+    "matchs": 20,
+    "diff": 1
    },
    {
     "rang": 12,
-    "equipe": "Norwich",
-    "points": 27,
-    "matchs": 19,
-    "diff": 9
+    "equipe": "Blackburn",
+    "points": 29,
+    "matchs": 20,
+    "diff": -1
    },
    {
     "rang": 13,
-    "equipe": "Portsmouth",
-    "points": 26,
-    "matchs": 19,
-    "diff": 0
+    "equipe": "West Ham",
+    "points": 28,
+    "matchs": 20,
+    "diff": 12
    },
    {
     "rang": 14,
-    "equipe": "Wrexham",
-    "points": 26,
-    "matchs": 19,
-    "diff": 0
+    "equipe": "Norwich",
+    "points": 28,
+    "matchs": 20,
+    "diff": 9
    },
    {
     "rang": 15,
     "equipe": "Bolton",
-    "points": 24,
-    "matchs": 19,
-    "diff": -7
+    "points": 27,
+    "matchs": 20,
+    "diff": -6
    },
    {
     "rang": 16,
     "equipe": "Charlton",
     "points": 23,
-    "matchs": 19,
-    "diff": -7
+    "matchs": 20,
+    "diff": -9
    },
    {
     "rang": 17,
     "equipe": "Millwall",
-    "points": 21,
-    "matchs": 19,
+    "points": 22,
+    "matchs": 20,
     "diff": -6
    },
    {
     "rang": 18,
     "equipe": "Cardiff",
-    "points": 21,
-    "matchs": 19,
+    "points": 22,
+    "matchs": 20,
     "diff": -7
    },
    {
     "rang": 19,
-    "equipe": "Bristol City",
+    "equipe": "Lincoln",
     "points": 19,
-    "matchs": 19,
-    "diff": -13
+    "matchs": 20,
+    "diff": -15
    },
    {
     "rang": 20,
-    "equipe": "Watford",
-    "points": 16,
-    "matchs": 19,
+    "equipe": "Bristol City",
+    "points": 19,
+    "matchs": 20,
     "diff": -16
    },
    {
     "rang": 21,
-    "equipe": "Lincoln",
-    "points": 16,
-    "matchs": 19,
-    "diff": -17
+    "equipe": "Watford",
+    "points": 17,
+    "matchs": 20,
+    "diff": -16
    },
    {
     "rang": 22,
     "equipe": "Burnley",
-    "points": 15,
-    "matchs": 19,
+    "points": 16,
+    "matchs": 20,
     "diff": -10
    },
    {
     "rang": 23,
-    "equipe": "Preston",
-    "points": 14,
-    "matchs": 19,
-    "diff": -13
+    "equipe": "Derby",
+    "points": 15,
+    "matchs": 20,
+    "diff": -18
    },
    {
     "rang": 24,
-    "equipe": "Derby",
-    "points": 12,
-    "matchs": 19,
-    "diff": -21
+    "equipe": "Preston",
+    "points": 14,
+    "matchs": 20,
+    "diff": -14
    }
   ],
   "SP1": [
@@ -352,23 +352,23 @@
    },
    {
     "rang": 6,
+    "equipe": "Ath Bilbao",
+    "points": 23,
+    "matchs": 15,
+    "diff": 9
+   },
+   {
+    "rang": 7,
     "equipe": "Sociedad",
     "points": 22,
     "matchs": 16,
     "diff": -8
    },
    {
-    "rang": 7,
+    "rang": 8,
     "equipe": "Villarreal",
     "points": 21,
     "matchs": 15,
-    "diff": 4
-   },
-   {
-    "rang": 8,
-    "equipe": "Ath Bilbao",
-    "points": 20,
-    "matchs": 14,
     "diff": 4
    },
    {
@@ -403,8 +403,8 @@
     "rang": 13,
     "equipe": "Vallecano",
     "points": 18,
-    "matchs": 14,
-    "diff": -5
+    "matchs": 15,
+    "diff": -10
    },
    {
     "rang": 14,
@@ -459,24 +459,24 @@
   "SP2": [
    {
     "rang": 1,
+    "equipe": "Castellon",
+    "points": 40,
+    "matchs": 17,
+    "diff": 25
+   },
+   {
+    "rang": 2,
     "equipe": "Almeria",
     "points": 38,
     "matchs": 17,
     "diff": 15
    },
    {
-    "rang": 2,
-    "equipe": "Castellon",
-    "points": 37,
-    "matchs": 16,
-    "diff": 23
-   },
-   {
     "rang": 3,
     "equipe": "Granada",
     "points": 31,
-    "matchs": 16,
-    "diff": 9
+    "matchs": 17,
+    "diff": 7
    },
    {
     "rang": 4,
@@ -501,17 +501,17 @@
    },
    {
     "rang": 7,
-    "equipe": "Eibar",
+    "equipe": "Mallorca",
     "points": 28,
-    "matchs": 16,
-    "diff": 9
+    "matchs": 17,
+    "diff": 8
    },
    {
     "rang": 8,
-    "equipe": "Mallorca",
+    "equipe": "Eibar",
     "points": 28,
-    "matchs": 16,
-    "diff": 9
+    "matchs": 17,
+    "diff": 7
    },
    {
     "rang": 9,
@@ -529,38 +529,38 @@
    },
    {
     "rang": 11,
+    "equipe": "Tenerife",
+    "points": 23,
+    "matchs": 17,
+    "diff": -2
+   },
+   {
+    "rang": 12,
     "equipe": "Valladolid",
     "points": 22,
     "matchs": 17,
     "diff": 1
    },
    {
-    "rang": 12,
+    "rang": 13,
     "equipe": "Oviedo",
     "points": 22,
     "matchs": 17,
     "diff": -2
    },
    {
-    "rang": 13,
+    "rang": 14,
     "equipe": "Sabadell",
     "points": 21,
     "matchs": 17,
     "diff": -1
    },
    {
-    "rang": 14,
+    "rang": 15,
     "equipe": "Eldense",
     "points": 21,
     "matchs": 17,
     "diff": -5
-   },
-   {
-    "rang": 15,
-    "equipe": "Tenerife",
-    "points": 20,
-    "matchs": 16,
-    "diff": -4
    },
    {
     "rang": 16,
@@ -578,31 +578,31 @@
    },
    {
     "rang": 18,
+    "equipe": "Andorra",
+    "points": 17,
+    "matchs": 17,
+    "diff": -9
+   },
+   {
+    "rang": 19,
     "equipe": "Sociedad B",
     "points": 16,
     "matchs": 17,
     "diff": -10
    },
    {
-    "rang": 19,
+    "rang": 20,
     "equipe": "Celta B",
     "points": 15,
     "matchs": 17,
     "diff": -8
    },
    {
-    "rang": 20,
+    "rang": 21,
     "equipe": "Cadiz",
     "points": 14,
     "matchs": 17,
     "diff": -2
-   },
-   {
-    "rang": 21,
-    "equipe": "Andorra",
-    "points": 14,
-    "matchs": 16,
-    "diff": -10
    },
    {
     "rang": 22,
@@ -758,142 +758,142 @@
    {
     "rang": 1,
     "equipe": "Palermo",
-    "points": 34,
-    "matchs": 15,
+    "points": 35,
+    "matchs": 16,
     "diff": 16
    },
    {
     "rang": 2,
     "equipe": "Modena",
     "points": 33,
-    "matchs": 15,
-    "diff": 18
+    "matchs": 16,
+    "diff": 17
    },
    {
     "rang": 3,
     "equipe": "Mantova",
-    "points": 26,
-    "matchs": 15,
-    "diff": 6
+    "points": 29,
+    "matchs": 16,
+    "diff": 9
    },
    {
     "rang": 4,
     "equipe": "Ascoli",
-    "points": 25,
-    "matchs": 15,
+    "points": 26,
+    "matchs": 16,
     "diff": 8
    },
    {
     "rang": 5,
-    "equipe": "Avellino",
-    "points": 23,
-    "matchs": 15,
-    "diff": 8
+    "equipe": "Carrarese",
+    "points": 25,
+    "matchs": 16,
+    "diff": 3
    },
    {
     "rang": 6,
-    "equipe": "Pisa",
+    "equipe": "Avellino",
     "points": 23,
-    "matchs": 15,
-    "diff": 5
+    "matchs": 16,
+    "diff": 7
    },
    {
     "rang": 7,
-    "equipe": "Cesena",
-    "points": 22,
-    "matchs": 15,
-    "diff": 2
+    "equipe": "Pisa",
+    "points": 23,
+    "matchs": 16,
+    "diff": 3
    },
    {
     "rang": 8,
-    "equipe": "Carrarese",
+    "equipe": "Benevento",
     "points": 22,
-    "matchs": 15,
-    "diff": 1
+    "matchs": 16,
+    "diff": 5
    },
    {
     "rang": 9,
-    "equipe": "Benevento",
-    "points": 19,
-    "matchs": 15,
-    "diff": 3
-   },
-   {
-    "rang": 10,
-    "equipe": "Cremonese",
-    "points": 19,
-    "matchs": 15,
+    "equipe": "Cesena",
+    "points": 22,
+    "matchs": 16,
     "diff": 1
    },
    {
-    "rang": 11,
+    "rang": 10,
     "equipe": "Sudtirol",
-    "points": 19,
-    "matchs": 15,
-    "diff": -3
+    "points": 22,
+    "matchs": 16,
+    "diff": -1
+   },
+   {
+    "rang": 11,
+    "equipe": "Verona",
+    "points": 21,
+    "matchs": 16,
+    "diff": 4
    },
    {
     "rang": 12,
-    "equipe": "Juve Stabia",
-    "points": 19,
-    "matchs": 15,
-    "diff": -4
+    "equipe": "Cremonese",
+    "points": 20,
+    "matchs": 16,
+    "diff": 1
    },
    {
     "rang": 13,
-    "equipe": "Verona",
-    "points": 18,
-    "matchs": 15,
-    "diff": 3
+    "equipe": "Juve Stabia",
+    "points": 20,
+    "matchs": 16,
+    "diff": -4
    },
    {
     "rang": 14,
-    "equipe": "Padova",
-    "points": 17,
-    "matchs": 15,
-    "diff": -5
+    "equipe": "Sampdoria",
+    "points": 20,
+    "matchs": 16,
+    "diff": -6
    },
    {
     "rang": 15,
-    "equipe": "Sampdoria",
-    "points": 17,
-    "matchs": 15,
-    "diff": -7
+    "equipe": "Catanzaro",
+    "points": 19,
+    "matchs": 16,
+    "diff": -5
    },
    {
     "rang": 16,
-    "equipe": "Catanzaro",
-    "points": 16,
-    "matchs": 15,
-    "diff": -7
+    "equipe": "Arezzo",
+    "points": 18,
+    "matchs": 16,
+    "diff": -15
    },
    {
     "rang": 17,
-    "equipe": "Arezzo",
-    "points": 15,
-    "matchs": 15,
-    "diff": -16
+    "equipe": "Padova",
+    "points": 17,
+    "matchs": 16,
+    "diff": -7
    },
    {
     "rang": 18,
     "equipe": "Virtus Entella",
     "points": 14,
-    "matchs": 15,
-    "diff": -5
+    "matchs": 16,
+    "diff": -7
    },
    {
     "rang": 19,
     "equipe": "Vicenza",
     "points": 12,
-    "matchs": 15,
-    "diff": -11
+    "matchs": 16,
+    "diff": -14
    },
    {
     "rang": 20,
     "equipe": "Empoli",
     "points": 11,
-    "matchs": 15,
-    "diff": -13
+    "matchs": 16,
+    "diff": -15
    }
   ],
   "D1": [

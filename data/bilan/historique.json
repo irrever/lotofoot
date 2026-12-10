@@ -138,5 +138,15 @@
   "log_loss": 0.9929803999771047,
   "log_loss_reference": 1.0696962295036097,
   "competence": 0.07171739734195826
+ },
+ {
+  "saison": "2627",
+  "date_donnees": "2026-12-09",
+  "genere_le": "2026-12-10",
+  "matchs": 2179,
+  "precision": 0.5039008719596145,
+  "log_loss": 0.9944610992191595,
+  "log_loss_reference": 1.0698236881265466,
+  "competence": 0.07044393365355417
  }
 ]
