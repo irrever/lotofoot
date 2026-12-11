@@ -1,0 +1,23 @@
+{
+ "maj": "2026-12-11",
+ "explication": "Corrections à la main, lues par scripts/grilles.py avant chaque écriture. « matchs » remplace la liste publiée par le site ; « exclure » retire la grille tant que sa liste officielle n'est pas connue.",
+ "grilles": {
+  "8-172": {
+   "source": "FDJ, application officielle",
+   "matchs": [
+    {"domicile": "Auxerre", "exterieur": "Toulouse", "libelle": "Auxerre – Toulouse"},
+    {"domicile": "Nantes", "exterieur": "Annecy", "libelle": "Nantes – Annecy FC"},
+    {"domicile": "Laval", "exterieur": "Dunkerque", "libelle": "Laval – Dunkerque"},
+    {"domicile": "Guingamp", "exterieur": "Dijon", "libelle": "Guingamp – Dijon"},
+    {"domicile": "Boulogne", "exterieur": "Rodez", "libelle": "Boulogne – Rodez"},
+    {"domicile": "Nancy", "exterieur": "Clermont", "libelle": "Nancy – Clermont"},
+    {"domicile": "Udinese", "exterieur": "Frosinone", "libelle": "Udinese – Frosinone"},
+    {"domicile": "Elche", "exterieur": "Sevilla", "libelle": "Elche – FC Séville"}
+   ]
+  },
+  "8-173": {
+   "exclure": true,
+   "motif": "le site publie pour la 173 la même liste que pour la 172 (copie) ; grille retirée jusqu'à la liste officielle"
+  }
+ }
+}

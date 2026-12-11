@@ -8,16 +8,22 @@
     155
    ],
    "equipes_inconnues": [],
-   "erreur": null
+   "erreur": null,
+   "messages": [
+    "n°154 et n°155 : mêmes matchs sur le site, à vérifier sur l'application FDJ"
+   ]
   },
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    172,
-    173
+    172
    ],
    "equipes_inconnues": [],
-   "erreur": null
+   "erreur": null,
+   "messages": [
+    "n°172 : liste corrigée à la main",
+    "correction 8-173 non appliquée : grille non ouverte sur le site"
+   ]
   },
   "12": {
    "ok": true,
@@ -25,7 +31,8 @@
     109
    ],
    "equipes_inconnues": [],
-   "erreur": null
+   "erreur": null,
+   "messages": []
   },
   "15": {
    "ok": true,
@@ -33,7 +40,8 @@
     102
    ],
    "equipes_inconnues": [],
-   "erreur": null
+   "erreur": null,
+   "messages": []
   }
  }
 }

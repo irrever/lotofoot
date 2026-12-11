@@ -3,6 +3,8 @@
 Pour chaque format, on examine les dernières grilles listées par ruedesjoueurs.com et on ne garde que
 celles dont la clôture n'est pas encore passée. Pour chacune : le numéro, l'heure de clôture, la liste
 des matchs. Ni pronostics, ni cotes. Écrit grilles/loto-foot-<format>.json et grilles/statut.json.
+Avant écriture : corrections à la main (data/grilles_corrections.json), puis signalement des doublons
+(deux grilles d'un même format avec la même liste sont signalées, jamais retirées automatiquement).
 
 Bibliothèque standard uniquement. Usage : python3 scripts/grilles.py [dossier de sortie]
 """
@@ -34,6 +36,7 @@ try:
 except FileNotFoundError:
     ALIAS = {}
 CONNUES = {}  # nom normalisé -> nom exact des données, rempli au lancement
+CORRECTIONS = os.path.join(RACINE, 'data', 'grilles_corrections.json')  # listes corrigées à la main
 
 
 def cle(nom):
@@ -140,6 +143,68 @@ def grilles_ouvertes(format_):
     return sorted(ouvertes, key=lambda g: g['cloture'])
 
 
+def charger_corrections():
+    """Corrections à la main (data/grilles_corrections.json) : liste remplacée, ou grille retirée."""
+    if not os.path.exists(CORRECTIONS):
+        return {}
+    with open(CORRECTIONS, encoding='utf-8') as f:
+        return json.load(f).get('grilles', {})
+
+
+def appliquer_corrections(format_, ouvertes, corrections):
+    """Remplace la liste d'une grille par la liste officielle, ou retire une grille marquée « exclure ».
+    Une correction ne s'applique qu'à une grille que le site liste encore comme ouverte."""
+    messages, gardees, vues = [], [], set()
+    for g in ouvertes:
+        cle_grille = '%d-%d' % (format_, g['numero'])
+        vues.add(cle_grille)
+        c = corrections.get(cle_grille)
+        if c is None:
+            gardees.append(g)
+        elif c.get('exclure'):
+            messages.append('n°%d retirée : %s' % (g['numero'], c.get('motif', 'sans motif')))
+        else:
+            if len(c['matchs']) != format_:
+                raise ValueError('correction %s : %d matchs pour un format de %d' % (cle_grille, len(c['matchs']), format_))
+            g = dict(g, source=c.get('source', 'correction manuelle'), corrigee=True,
+                     matchs=[{'domicile': m['domicile'], 'exterieur': m['exterieur'],
+                              'libelle': m.get('libelle', '%s – %s' % (m['domicile'], m['exterieur']))}
+                             for m in c['matchs']])
+            messages.append('n°%d : liste corrigée à la main' % g['numero'])
+            gardees.append(g)
+    for cle_grille in corrections:
+        if cle_grille.startswith('%d-' % format_) and cle_grille not in vues:
+            messages.append('correction %s non appliquée : grille non ouverte sur le site' % cle_grille)
+    return gardees, messages
+
+
+def signaler_doublons(format_, ouvertes):
+    """Deux grilles d'un même format qui partagent presque tous leurs matchs : le site a sans doute copié une liste.
+    Rien n'est retiré automatiquement : seule une vérification sur l'application FDJ ou une correction à la main tranche."""
+    listes = {g['numero']: {(cle(m['domicile']), cle(m['exterieur'])) for m in g['matchs']} for g in ouvertes}
+    numeros = sorted(listes)
+    messages = []
+    for i, a in enumerate(numeros):
+        for b in numeros[i + 1:]:
+            if len(listes[a] & listes[b]) >= format_ * 3 // 4:
+                messages.append("n°%d et n°%d : mêmes matchs sur le site, à vérifier sur l'application FDJ" % (a, b))
+    return messages
+
+
+def traiter(format_, ouvertes, corrections, connues):
+    """Corrections à la main, puis signalement des doublons. Renvoie les grilles à écrire et l'entrée de statut."""
+    ouvertes, messages = appliquer_corrections(format_, ouvertes, corrections)
+    messages += signaler_doublons(format_, ouvertes)
+    inconnues = []
+    for g in ouvertes:
+        for m in g['matchs']:
+            for nom in (m['domicile'], m['exterieur']):
+                if nom not in connues and nom not in inconnues:
+                    inconnues.append(nom)
+    return ouvertes, {'ok': True, 'grilles_ouvertes': [g['numero'] for g in ouvertes],
+                      'equipes_inconnues': inconnues, 'erreur': None, 'messages': messages}
+
+
 def equipes_connues():
     with open(os.path.join(RACINE, 'donnees.json'), encoding='utf-8') as f:
         return {t['equipe'] for t in json.load(f)['equipes']}
@@ -160,22 +225,19 @@ def ecrire_si_change(chemin, objet):
 def main(sortie):
     connues = equipes_connues()
     CONNUES.update({cle(t): t for t in connues})
+    corrections = charger_corrections()
     statut = {'verifie_le': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'formats': {}}
     echecs = 0
     for format_ in FORMATS:
         try:
-            ouvertes = grilles_ouvertes(format_)
-            inconnues = []
-            for g in ouvertes:
-                for m in g['matchs']:
-                    for nom in (m['domicile'], m['exterieur']):
-                        if nom not in connues and nom not in inconnues:
-                            inconnues.append(nom)
+            ouvertes, entree = traiter(format_, grilles_ouvertes(format_), corrections, connues)
+            inconnues = entree['equipes_inconnues']
             ecrire_si_change(os.path.join(sortie, 'loto-foot-%d.json' % format_), {'format': format_, 'grilles': ouvertes})
-            statut['formats'][str(format_)] = {'ok': True, 'grilles_ouvertes': [g['numero'] for g in ouvertes],
-                                               'equipes_inconnues': inconnues, 'erreur': None}
+            statut['formats'][str(format_)] = entree
             detail = ', '.join('n°%d clôture %s' % (g['numero'], g['validite']) for g in ouvertes) or 'aucune grille ouverte'
             print('Loto Foot %d : %s%s' % (format_, detail, (' ; équipes inconnues : ' + ', '.join(inconnues)) if inconnues else ''))
+            for message in entree['messages']:
+                print('Loto Foot %d : %s' % (format_, message))
         except Exception as e:  # une erreur sur un format n'empêche pas les autres ; l'ancien fichier est gardé
             echecs += 1
             statut['formats'][str(format_)] = {'ok': False, 'erreur': str(e)}
