@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10",
+ "maj": "2026-12-11",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -3494,6 +3494,121 @@
    "grilles": [
     "Loto Foot 8 n171",
     "Loto Foot 15 n101"
+   ]
+  },
+  {
+   "domicile": "Anderlecht",
+   "exterieur": "Hoffenheim",
+   "score": "1-4",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Brighton Hove",
+   "exterieur": "Monaco",
+   "score": "2-2",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Hap.Beer Sheva",
+   "exterieur": "Juventus Turin",
+   "score": "1-5",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Jagiellonia",
+   "exterieur": "Crystal Palace",
+   "score": "2-2",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Leverkusen",
+   "exterieur": "Besiktas",
+   "score": "4-0",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Levski Sofia",
+   "exterieur": "Lillestrm",
+   "score": "3-3",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Lyon",
+   "exterieur": "Saint-Gilloise",
+   "score": "2-2",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Marseille",
+   "exterieur": "Celta Vigo",
+   "score": "1-1",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Milan AC",
+   "exterieur": "Sunderland",
+   "score": "3-0",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Rennes",
+   "exterieur": "Dinamo Zagreb",
+   "score": "2-1",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "Salzbourg",
+   "exterieur": "Sparta Prague",
+   "score": "1-0",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
+   ]
+  },
+  {
+   "domicile": "St Trond",
+   "exterieur": "Ajax",
+   "score": "2-0",
+   "vu": "2026-12-11",
+   "grilles": [
+    "Loto Foot 7 n153",
+    "Loto Foot 12 n108"
    ]
   }
  ]
