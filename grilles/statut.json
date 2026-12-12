@@ -1,29 +1,13 @@
 {
- "verifie_le": "2026-12-11T15:30:51Z",
+ "verifie_le": "2026-12-12T09:50:17Z",
  "formats": {
   "7": {
-   "ok": true,
-   "grilles_ouvertes": [
-    154,
-    155
-   ],
-   "equipes_inconnues": [],
-   "erreur": null,
-   "messages": [
-    "n°154 et n°155 : mêmes matchs sur le site, à vérifier sur l'application FDJ"
-   ]
+   "ok": false,
+   "erreur": "grille 155 : 8 matchs trouvés pour un format de 7"
   },
   "8": {
-   "ok": true,
-   "grilles_ouvertes": [
-    172
-   ],
-   "equipes_inconnues": [],
-   "erreur": null,
-   "messages": [
-    "n°172 : liste corrigée à la main",
-    "n°173 retirée : le site publie pour la 173 la même liste que pour la 172 (copie) ; grille retirée jusqu'à la liste officielle"
-   ]
+   "ok": false,
+   "erreur": "grille 174 : 9 matchs trouvés pour un format de 8 ; grille 173 : 9 matchs trouvés pour un format de 8"
   },
   "12": {
    "ok": true,
