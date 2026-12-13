@@ -1,9 +1,28 @@
 {
- "verifie_le": "2026-12-13T04:45:56Z",
+ "verifie_le": "2026-12-13T22:01:23Z",
  "formats": {
   "7": {
-   "ok": false,
-   "erreur": "grille 155 : 8 matchs trouvés pour un format de 7"
+   "ok": true,
+   "grilles_ouvertes": [
+    156,
+    157
+   ],
+   "equipes_inconnues": [
+    "Bradford",
+    "Palerme",
+    "Antequera CF",
+    "Carthagène",
+    "Ce Europa",
+    "Zamora CF",
+    "Saragosse",
+    "Lincoln FC",
+    "Etoile Rouge",
+    "FC Lugano",
+    "Ks Egnatia",
+    "Mjällby"
+   ],
+   "erreur": null,
+   "messages": []
   },
   "8": {
    "ok": true,
@@ -25,7 +44,6 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    109,
     110
    ],
    "equipes_inconnues": [
@@ -48,8 +66,22 @@
   },
   "15": {
    "ok": true,
-   "grilles_ouvertes": [],
-   "equipes_inconnues": [],
+   "grilles_ouvertes": [
+    103
+   ],
+   "equipes_inconnues": [
+    "Bradford",
+    "Palerme",
+    "Antequera CF",
+    "Carthagène",
+    "Ce Europa",
+    "Zamora CF",
+    "Saragosse",
+    "Gérone",
+    "Mirandes",
+    "Sant Andreu",
+    "Mamelodi"
+   ],
    "erreur": null,
    "messages": []
   }
