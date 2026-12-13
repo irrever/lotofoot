@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-12",
+ "maj": "2026-12-13",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -3744,6 +3744,78 @@
    "vu": "2026-12-11",
    "grilles": [
     "Loto Foot 7 n154"
+   ]
+  },
+  {
+   "domicile": "Angers",
+   "exterieur": "Strasbourg",
+   "score": "1-0",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Brest",
+   "exterieur": "Troyes",
+   "score": "0-1",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Le Havre",
+   "exterieur": "Le Mans",
+   "score": "2-0",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Malaga",
+   "exterieur": "FC Barcelone",
+   "score": "0-6",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Man. City",
+   "exterieur": "Chelsea",
+   "score": "3-3",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Metz",
+   "exterieur": "Reims",
+   "score": "1-2",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Nice",
+   "exterieur": "Lens",
+   "score": "1-2",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
+   ]
+  },
+  {
+   "domicile": "Paris SG",
+   "exterieur": "Paris FC",
+   "score": "2-0",
+   "vu": "2026-12-13",
+   "grilles": [
+    "Loto Foot 8 n173"
    ]
   }
  ]

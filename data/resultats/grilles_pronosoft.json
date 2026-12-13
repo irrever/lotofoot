@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-12",
+ "maj": "2026-12-13",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -3838,7 +3838,7 @@
   },
   "7-153": {
    "libelle": "Loto Foot 7 n153",
-   "maj": "2026-12-12",
+   "maj": "2026-12-13",
    "matchs": [
     {
      "domicile": "Lyon",
@@ -3886,7 +3886,7 @@
   },
   "12-108": {
    "libelle": "Loto Foot 12 n108",
-   "maj": "2026-12-12",
+   "maj": "2026-12-13",
    "matchs": [
     {
      "domicile": "Lyon",
@@ -3964,7 +3964,7 @@
   },
   "8-172": {
    "libelle": "Loto Foot 8 n172",
-   "maj": "2026-12-12",
+   "maj": "2026-12-13",
    "matchs": [
     {
      "domicile": "Auxerre",
@@ -4018,7 +4018,7 @@
   },
   "7-154": {
    "libelle": "Loto Foot 7 n154",
-   "maj": "2026-12-12",
+   "maj": "2026-12-13",
    "matchs": [
     {
      "domicile": "Hambourg",
@@ -4060,6 +4060,60 @@
      "domicile": "Viseu",
      "exterieur": "Arouca",
      "score": "1-1",
+     "issue": "N"
+    }
+   ]
+  },
+  "8-173": {
+   "libelle": "Loto Foot 8 n173",
+   "maj": "2026-12-13",
+   "matchs": [
+    {
+     "domicile": "Paris SG",
+     "exterieur": "Paris FC",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Nice",
+     "exterieur": "Lens",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Brest",
+     "exterieur": "Troyes",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Le Havre",
+     "exterieur": "Le Mans",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Angers",
+     "exterieur": "Strasbourg",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Metz",
+     "exterieur": "Reims",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Malaga",
+     "exterieur": "FC Barcelone",
+     "score": "0-6",
+     "issue": "2"
+    },
+    {
+     "domicile": "Man. City",
+     "exterieur": "Chelsea",
+     "score": "3-3",
      "issue": "N"
     }
    ]
