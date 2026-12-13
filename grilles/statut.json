@@ -1,28 +1,54 @@
 {
- "verifie_le": "2026-12-12T09:50:17Z",
+ "verifie_le": "2026-12-13T04:45:56Z",
  "formats": {
   "7": {
    "ok": false,
    "erreur": "grille 155 : 8 matchs trouvés pour un format de 7"
   },
   "8": {
-   "ok": false,
-   "erreur": "grille 174 : 9 matchs trouvés pour un format de 8 ; grille 173 : 9 matchs trouvés pour un format de 8"
+   "ok": true,
+   "grilles_ouvertes": [
+    174
+   ],
+   "equipes_inconnues": [
+    "FC Felgueiras",
+    "Torreense",
+    "Club Eldense",
+    "FC Andorra"
+   ],
+   "erreur": null,
+   "messages": [
+    "correction 8-172 non appliquée : grille non ouverte sur le site",
+    "correction 8-173 non appliquée : grille non ouverte sur le site"
+   ]
   },
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    109
+    109,
+    110
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Lincoln FC",
+    "Etoile Rouge",
+    "FC Lugano",
+    "Ks Egnatia",
+    "Mjällby",
+    "Uni.Craiova",
+    "FC Copenhague",
+    "SK Brann",
+    "Cska Sofia",
+    "FC Thun",
+    "Pafos FC",
+    "Midtjylland",
+    "Hajduk Split"
+   ],
    "erreur": null,
    "messages": []
   },
   "15": {
    "ok": true,
-   "grilles_ouvertes": [
-    102
-   ],
+   "grilles_ouvertes": [],
    "equipes_inconnues": [],
    "erreur": null,
    "messages": []

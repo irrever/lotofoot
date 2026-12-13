@@ -2,55 +2,54 @@
  "format": 8,
  "grilles": [
   {
-   "numero": 172,
-   "nom": "Loto Foot 8 · grille N°172",
-   "cloture": "2026-12-11T19:55:00+01:00",
-   "validite": "vendredi 11 décembre 2026 à 19 h 55",
-   "source": "FDJ, application officielle",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-172-2026.html",
+   "numero": 174,
+   "nom": "Loto Foot 8 · grille N°174",
+   "cloture": "2026-12-14T18:25:00+01:00",
+   "validite": "lundi 14 décembre 2026 à 18 h 25",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-174-2026.html",
    "matchs": [
     {
-     "domicile": "Auxerre",
-     "exterieur": "Toulouse",
-     "libelle": "Auxerre – Toulouse"
+     "domicile": "Sochaux",
+     "exterieur": "Montpellier",
+     "libelle": "Sochaux – Montpellier"
     },
     {
-     "domicile": "Nantes",
-     "exterieur": "Annecy",
-     "libelle": "Nantes – Annecy FC"
+     "domicile": "Juventus",
+     "exterieur": "Monza",
+     "libelle": "Juventus Turin – AC Monza"
     },
     {
-     "domicile": "Laval",
-     "exterieur": "Dunkerque",
-     "libelle": "Laval – Dunkerque"
+     "domicile": "Atalanta",
+     "exterieur": "Genoa",
+     "libelle": "Atalanta – Genoa"
     },
     {
-     "domicile": "Guingamp",
-     "exterieur": "Dijon",
-     "libelle": "Guingamp – Dijon"
+     "domicile": "Benfica",
+     "exterieur": "Sp Braga",
+     "libelle": "Benfica – Braga"
     },
     {
-     "domicile": "Boulogne",
-     "exterieur": "Rodez",
-     "libelle": "Boulogne – Rodez"
+     "domicile": "FC Felgueiras",
+     "exterieur": "Torreense",
+     "libelle": "FC Felgueiras – Torreense"
     },
     {
-     "domicile": "Nancy",
-     "exterieur": "Clermont",
-     "libelle": "Nancy – Clermont"
+     "domicile": "Club Eldense",
+     "exterieur": "FC Andorra",
+     "libelle": "Club Eldense – FC Andorra"
     },
     {
-     "domicile": "Udinese",
-     "exterieur": "Frosinone",
-     "libelle": "Udinese – Frosinone"
+     "domicile": "Espanol",
+     "exterieur": "Celta",
+     "libelle": "Espanyol – Celta Vigo"
     },
     {
-     "domicile": "Elche",
-     "exterieur": "Sevilla",
-     "libelle": "Elche – FC Séville"
+     "domicile": "Hull",
+     "exterieur": "Tottenham",
+     "libelle": "Hull City – Tottenham"
     }
-   ],
-   "corrigee": true
+   ]
   }
  ]
 }
