@@ -8,17 +8,366 @@
   "autres_max": -10,
   "max": -20
  },
- "championnats": {},
- "suivi": {
+ "championnats": {
   "E0": {
-   "erreur_blessures": "PermissionError",
-   "erreur_buteurs": "PermissionError",
-   "erreur_passeurs": "PermissionError"
+   "Arsenal": {
+    "absents": 2,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -4
+   },
+   "Aston Villa": {
+    "absents": 2,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -4
+   },
+   "Bournemouth": {
+    "absents": 3,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -6
+   },
+   "Brentford": {
+    "absents": 6,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Brighton": {
+    "absents": 8,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Chelsea": {
+    "absents": 4,
+    "buteur": true,
+    "passeur": false,
+    "meme_joueur": true,
+    "buteurs_cles": 1,
+    "passeurs_cles": 1,
+    "malus": -16
+   },
+   "Coventry": {
+    "absents": 6,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Crystal Palace": {
+    "absents": 6,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Everton": {
+    "absents": 1,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -2
+   },
+   "Fulham": {
+    "absents": 7,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Hull": {
+    "absents": 13,
+    "buteur": true,
+    "passeur": false,
+    "meme_joueur": true,
+    "buteurs_cles": 1,
+    "passeurs_cles": 1,
+    "malus": -20
+   },
+   "Ipswich": {
+    "absents": 2,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -4
+   },
+   "Leeds": {
+    "absents": 4,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -8
+   },
+   "Liverpool": {
+    "absents": 8,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -10
+   },
+   "Man City": {
+    "absents": 1,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -2
+   },
+   "Man United": {
+    "absents": 8,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Newcastle": {
+    "absents": 5,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Nott'm Forest": {
+    "absents": 5,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Sunderland": {
+    "absents": 10,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Tottenham": {
+    "absents": 5,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   }
   },
   "F1": {
-   "erreur_blessures": "PermissionError",
-   "erreur_buteurs": "PermissionError",
-   "erreur_passeurs": "PermissionError"
+   "Angers": {
+    "absents": 2,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -4
+   },
+   "Auxerre": {
+    "absents": 7,
+    "buteur": false,
+    "passeur": true,
+    "meme_joueur": false,
+    "buteurs_cles": 1,
+    "passeurs_cles": 2,
+    "malus": -15
+   },
+   "Brest": {
+    "absents": 1,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -2
+   },
+   "Le Havre": {
+    "absents": 6,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -10
+   },
+   "Le Mans": {
+    "absents": 5,
+    "buteur": false,
+    "passeur": true,
+    "meme_joueur": false,
+    "buteurs_cles": 1,
+    "passeurs_cles": 1,
+    "malus": -13
+   },
+   "Lens": {
+    "absents": 5,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -10
+   },
+   "Lille": {
+    "absents": 3,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 1,
+    "passeurs_cles": 0,
+    "malus": -6
+   },
+   "Lorient": {
+    "absents": 3,
+    "buteur": false,
+    "passeur": true,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -9
+   },
+   "Lyon": {
+    "absents": 9,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -10
+   },
+   "Marseille": {
+    "absents": 2,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -4
+   },
+   "Monaco": {
+    "absents": 4,
+    "buteur": true,
+    "passeur": true,
+    "meme_joueur": false,
+    "buteurs_cles": 1,
+    "passeurs_cles": 1,
+    "malus": -19
+   },
+   "Nice": {
+    "absents": 4,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -8
+   },
+   "Paris FC": {
+    "absents": 2,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -4
+   },
+   "Paris SG": {
+    "absents": 4,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 1,
+    "passeurs_cles": 0,
+    "malus": -8
+   },
+   "Rennes": {
+    "absents": 4,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 0,
+    "malus": -8
+   },
+   "Strasbourg": {
+    "absents": 6,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -10
+   },
+   "Toulouse": {
+    "absents": 3,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 0,
+    "passeurs_cles": 1,
+    "malus": -6
+   },
+   "Troyes": {
+    "absents": 8,
+    "buteur": false,
+    "passeur": false,
+    "meme_joueur": false,
+    "buteurs_cles": 1,
+    "passeurs_cles": 0,
+    "malus": -10
+   }
+  }
+ },
+ "suivi": {
+  "E0": {
+   "blessures_clubs": 20,
+   "blessures_joueurs": 106,
+   "buteurs": 20,
+   "passeurs": 20
+  },
+  "F1": {
+   "blessures_clubs": 18,
+   "blessures_joueurs": 78,
+   "buteurs": 141,
+   "passeurs": 136
   }
  }
 }
