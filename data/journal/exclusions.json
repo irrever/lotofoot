@@ -1,0 +1,53 @@
+{
+ "explication": "Prévisions à ne pas compter, ni affichées ni dans le bilan. Les lignes du journal ne sont jamais modifiées : on les exclut ici, par format, numéro de grille et identifiant.",
+ "entrees": [
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Paris SG|Paris FC",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Nice|Lens",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Brest|Troyes",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Le Havre|Le Mans",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Angers|Strasbourg",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Metz|Reims",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Malaga|Barcelona",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  },
+  {
+   "format": 8,
+   "numero": 172,
+   "id": "2026-12-11|Man City|Chelsea",
+   "motif": "enregistrée le 8 décembre à partir de la liste copiée du site : ce sont les matchs de la grille 173 (Pronosoft), pas ceux de la 172 FDJ"
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 """Résultats des grilles du Loto Foot : pronostic, résultat, verdict et raison, pour chaque match de grille.
 
 - data/journal/grilles.jsonl : le pronostic de chaque match de grille, enregistré une fois, avant la clôture. Une ligne
-  n’est jamais modifiée ; un match sans pronostic (équipe inconnue) est recalculé tant que sa grille n’est pas close.
+  n’est jamais modifiée. Une prévision enregistrée après la clôture est « reconstituee » : affichée, elle ne compte pas
+  dans le bilan. data/journal/exclusions.json liste les prévisions à ne pas compter du tout. Un match sans pronostic
+  (équipe inconnue) est recalculé tant que sa grille n’est pas close.
 - Résultats : championnats suivis (football-data) ; pour les autres matchs, page « Résultats et rapports » de
   Pronosoft (data/resultats/pronosoft.json, alimenté par src/pronosoft.py collecter).
 - Chaque match reçoit un verdict, une explication, et, quand le pronostic est faux, une raison. Les raisons sont comptées
@@ -16,15 +18,18 @@ import datetime as dt
 import json
 import math
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from croise import calcul_match, canon_pronosoft, cle, trouver_equipe  # noqa: E402
+from croise import (ALIAS_EQUIPES, ALIAS_PRONOSOFT, calcul_match, canon_pronosoft, cle,  # noqa: E402
+                    norm, trouver_equipe)
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 DONNEES = RACINE / 'data'
 GRILLES = RACINE / 'grilles'
 JOURNAL_GRILLES = DONNEES / 'journal' / 'grilles.jsonl'
+EXCLUSIONS_JOURNAL = DONNEES / 'journal' / 'exclusions.json'
 PRONOSOFT = DONNEES / 'resultats' / 'pronosoft.json'
 PRONOSOFT_GRILLES = DONNEES / 'resultats' / 'grilles_pronosoft.json'
 SORTIE = DONNEES / 'resultats.json'
@@ -102,9 +107,46 @@ def charger_jsonl(chemin):
         return [json.loads(l) for l in f if l.strip()]
 
 
-def derniere_entree(entrees):
-    """Pour chaque match, la dernière ligne du journal (une ligne plus récente remplace une « non prévu »)."""
-    return {e['id']: e for e in entrees}
+def cle_entree(e):
+    """Identifiant d’une prévision de grille : le format, le numéro de la grille et le match (clôture et équipes)."""
+    return (e['format'], e['numero'], e['id'])
+
+
+def derniere_par_grille(entrees):
+    """Pour chaque prévision de grille, sa dernière ligne du journal (une ligne plus récente remplace l’ancienne)."""
+    return {cle_entree(e): e for e in entrees}
+
+
+def charger_exclusions():
+    """Prévisions à ne pas compter ni afficher : data/journal/exclusions.json, par format, numéro et identifiant."""
+    if not EXCLUSIONS_JOURNAL.exists():
+        return set()
+    contenu = json.loads(EXCLUSIONS_JOURNAL.read_text(encoding='utf-8'))
+    return {(x['format'], x['numero'], x['id']) for x in contenu.get('entrees', [])}
+
+
+def prevision_du_bilan(entrees, exclues):
+    """Pour chaque match, la dernière prévision qui compte dans le bilan : ni reconstituée après la clôture, ni exclue.
+    Un match qui figure dans deux grilles n’est compté qu’une fois."""
+    retenues = {}
+    for e in entrees:
+        if e.get('reconstituee') or cle_entree(e) in exclues:
+            continue
+        retenues[e['id']] = e
+    return retenues
+
+
+def nom_application(nom):
+    """Nom d’une équipe ramené au nom de l’application (alias Pronosoft, puis alias des grilles)."""
+    cle_nom = cle(nom)
+    return ALIAS_PRONOSOFT.get(cle_nom) or ALIAS_EQUIPES.get(cle_nom) or nom
+
+
+def meme_equipe(a, b):
+    """Deux noms désignent la même équipe s’ils ont un mot en commun (« Lazio » et « Lazio Rome », « Annecy » et « Annecy FC »)."""
+    mots_a = {m for m in re.findall(r'[a-z0-9]+', norm(nom_application(a))) if len(m) >= 3}
+    mots_b = {m for m in re.findall(r'[a-z0-9]+', norm(nom_application(b))) if len(m) >= 3}
+    return bool(mots_a & mots_b)
 
 
 def charger_grilles():
@@ -143,15 +185,17 @@ def pronostic_match(donnees, domicile, exterieur):
 
 def enregistrer_grilles(donnees, grilles, maintenant, aujourdhui, reconstituee=False):
     """Ajoute au journal le pronostic de chaque match de grille, avant le match. Une ligne existante n’est pas modifiée.
-    Une prévision reconstituée (grille déjà close au moment de l’enregistrement) est marquée comme telle."""
-    actuelles = derniere_entree(charger_jsonl(JOURNAL_GRILLES))
+    Une prévision enregistrée après la clôture de sa grille est marquée « reconstituee » : elle ne compte pas dans le bilan."""
+    instant = dt.datetime.fromisoformat(maintenant)
+    actuelles = derniere_par_grille(charger_jsonl(JOURNAL_GRILLES))
     nouvelles = []
     for g in grilles:
         date_cloture = g['cloture'][:10]
-        ouverte = dt.date.fromisoformat(date_cloture) >= aujourdhui
+        ouverte = instant < dt.datetime.fromisoformat(g['cloture'])
         for n, m in enumerate(g['matchs'], 1):
             cle_id = '%s|%s|%s' % (date_cloture, m['domicile'], m['exterieur'])
-            ancienne = actuelles.get(cle_id)
+            cle_prevision = (g['format'], g['numero'], cle_id)
+            ancienne = actuelles.get(cle_prevision)
             # Une prévision déjà enregistrée n’est refaite que si la méthode a changé et que la grille n’est pas close
             a_jour = ancienne is not None and 'proba' in ancienne and ancienne.get('version_methode', 1) == VERSION_METHODE
             if ancienne is not None and (a_jour or not ouverte):
@@ -159,12 +203,12 @@ def enregistrer_grilles(donnees, grilles, maintenant, aujourdhui, reconstituee=F
             base = {'id': cle_id, 'enregistree_le': maintenant, 'format': g['format'], 'numero': g['numero'], 'n': n,
                     'cloture': g['cloture'], 'date': date_cloture, 'domicile': m['domicile'],
                     'exterieur': m['exterieur']}
-            if reconstituee:
+            if reconstituee or not ouverte:
                 base['reconstituee'] = True
             entree = {**base, **pronostic_match(donnees, m['domicile'], m['exterieur']), 'version_methode': VERSION_METHODE}
             if ancienne is not None and 'proba' in ancienne:
                 entree['remplace'] = ancienne['enregistree_le']
-            actuelles[cle_id] = entree
+            actuelles[cle_prevision] = entree
             nouvelles.append(entree)
     if nouvelles:
         JOURNAL_GRILLES.parent.mkdir(parents=True, exist_ok=True)
@@ -198,12 +242,23 @@ def charger_grilles_pronosoft():
 
 
 def resultat_grille(e, grilles):
-    """Résultat d’un match de grille : le numéro de la grille et la position du match suffisent (pas les noms).
+    """Résultat d’un match de grille, rapproché par les noms des deux équipes ; le numéro de grille et le format donnent
+    la grille. Si le match porte ces noms à une autre position, c’est lui qui compte. Si aucun match de la grille, ou
+    plusieurs, ne portent ces noms, il n’y a pas de résultat : mieux vaut aucun verdict qu’un verdict sur le mauvais match.
     Renvoie source, date du relevé, score et issue (1, N ou 2), ou None si le score n’est pas encore relevé."""
     g = grilles.get('%d-%d' % (e['format'], e['numero']))
-    if g is None or not 1 <= e['n'] <= len(g['matchs']):
+    if g is None:
         return None
-    m = g['matchs'][e['n'] - 1]
+    candidats = [i for i, m in enumerate(g['matchs'])
+                 if meme_equipe(m['domicile'], e['domicile']) and meme_equipe(m['exterieur'], e['exterieur'])]
+    k = e['n'] - 1
+    if k in candidats:
+        i = k
+    elif len(candidats) == 1:
+        i = candidats[0]
+    else:
+        return None
+    m = g['matchs'][i]
     if not m.get('score'):
         return None
     a, b = (int(x) for x in m['score'].split('-'))
@@ -556,12 +611,18 @@ def principal():
     matchs_ps = charger_pronosoft()
     grilles_ps = charger_grilles_pronosoft()
     print('résultats : %d grilles relevées par Pronosoft' % len(grilles_ps))
+    entrees = charger_jsonl(JOURNAL_GRILLES)
+    exclues = charger_exclusions()
     analyses = []
-    for e in derniere_entree(charger_jsonl(JOURNAL_GRILLES)).values():
+    for e in derniere_par_grille(entrees).values():
+        if cle_entree(e) in exclues:
+            continue
         res = resultat_grille(e, grilles_ps)
         analyses.append({'e': e, 'res': res, 'a': analyser(e, res)})
+    retenues = prevision_du_bilan(entrees, exclues)
+    pour_bilan = [x for x in analyses if retenues.get(x['e']['id']) is x['e']]
     suivies = {(x['e']['format'], x['e']['numero']) for x in analyses}
-    sortie = {'maj': maintenant.isoformat(), 'bilan': bilan(analyses), 'grilles': grilles_resumees(analyses, noms),
+    sortie = {'maj': maintenant.isoformat(), 'bilan': bilan(pour_bilan), 'grilles': grilles_resumees(analyses, noms),
               'releves': releves_pronosoft(matchs_ps, suivies, aujourdhui)}
     SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     b = sortie['bilan']

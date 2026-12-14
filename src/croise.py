@@ -5,7 +5,9 @@ l’équipe du championnat le plus faible sont ramenées à l’échelle du plus
 s’ajoute à l’écart Elo. Aucune cote n’est utilisée. Les constantes ci-dessous doivent rester identiques à celles de
 l’application : src/test_croise.py le vérifie.
 """
+import json
 import math
+import pathlib
 import unicodedata
 
 ORDRE = ['H', 'D', 'A']
@@ -21,42 +23,79 @@ CHAMPIONNATS_HYPOTHESE = {
     'HR1': {'pays': 'Croatie', 'note': 40},
     'DK1': {'pays': 'Danemark', 'note': 47.5},
     'HU1': {'pays': 'Hongrie', 'note': 37.5},
+    'CY1': {'pays': 'Chypre', 'note': 35},
+    'RS1': {'pays': 'Serbie', 'note': 45},
+    'BG1': {'pays': 'Bulgarie', 'note': 35},
+    'SE1': {'pays': 'Suède', 'note': 45},
+    'UA1': {'pays': 'Ukraine', 'note': 50},
+    'AZ1': {'pays': 'Azerbaïdjan', 'note': 30},
+    'PL1': {'pays': 'Pologne', 'note': 42.5},
+    'IL1': {'pays': 'Israël', 'note': 37.5},
 }
 CLUBS_HYPOTHESE = {
     'Bodø/Glimt': {'ligue': 'NO1', 'elo': 1782, 'niveau': 'dominant',
                    'motif': 'Un des clubs les plus forts de Norvège ces dernières saisons.'},
     'LASK Linz': {'ligue': 'AT1', 'elo': 1674, 'niveau': 'haut',
-                  'motif': 'Club du haut de tableau autrichien, souvent dans les places européennes, sans être dominant.'},
+                   'motif': 'Club du haut de tableau autrichien, souvent dans les places européennes, sans être dominant.'},
     'Slovan Bratislava': {'ligue': 'SK1', 'elo': 1758, 'niveau': 'dominant',
-                          'motif': 'Club le plus titré de Slovaquie, en général le plus fort de son championnat.'},
+                   'motif': 'Club le plus titré de Slovaquie, en général le plus fort de son championnat.'},
     'Slavia Prague': {'ligue': 'CZ1', 'elo': 1776, 'niveau': 'dominant',
-                      'motif': 'Club le plus fort de Tchéquie ces dernières saisons.'},
+                   'motif': 'Club le plus fort de Tchéquie ces dernières saisons.'},
     'Dinamo Zagreb': {'ligue': 'HR1', 'elo': 1764, 'niveau': 'dominant',
-                      'motif': 'Club le plus fort de Croatie, en général champion.'},
+                   'motif': 'Club le plus fort de Croatie, en général champion.'},
     'Nordsjaelland': {'ligue': 'DK1', 'elo': 1670, 'niveau': 'haut',
-                      'motif': 'Club du haut de tableau danois, sans statut de favori.'},
+                   'motif': 'Club du haut de tableau danois, sans statut de favori.'},
     'Salzbourg': {'ligue': 'AT1', 'elo': 1788, 'niveau': 'dominant',
-                  'motif': 'Estimation : club le plus fort d’Autriche ces dernières saisons.'},
+                   'motif': 'Estimation : club le plus fort d’Autriche ces dernières saisons.'},
     'Sparta Prague': {'ligue': 'CZ1', 'elo': 1666, 'niveau': 'haut',
-                      'motif': 'Estimation : grand club tchèque, souvent dans le haut de tableau, sans statut de favori.'},
+                   'motif': 'Estimation : grand club tchèque, souvent dans le haut de tableau, sans statut de favori.'},
     'Ferencváros': {'ligue': 'HU1', 'elo': 1700, 'niveau': 'dominant',
-                    'motif': 'Estimation : club le plus titré de Hongrie, en général champion.'},
+                   'motif': 'Estimation : club le plus titré de Hongrie, en général champion.'},
+    'Lillestrøm': {'ligue': 'NO1', 'elo': 1600, 'niveau': 'milieu',
+                   'motif': 'Club du milieu de tableau norvégien ces dernières saisons (estimation).'},
+    'Omonia Nicosie': {'ligue': 'CY1', 'elo': 1640, 'niveau': 'haut',
+                   'motif': 'Un des grands clubs chypriotes, souvent dans le haut de tableau (estimation).'},
+    'Sturm Graz': {'ligue': 'AT1', 'elo': 1680, 'niveau': 'haut',
+                   'motif': 'Club du haut de tableau autrichien, souvent en Europe (estimation).'},
+    'Etoile Rouge': {'ligue': 'RS1', 'elo': 1700, 'niveau': 'dominant',
+                   'motif': 'Un des clubs les plus forts de Serbie ces dernières saisons (estimation).'},
+    'Levski Sofia': {'ligue': 'BG1', 'elo': 1620, 'niveau': 'haut',
+                   'motif': 'Un des grands clubs bulgares, souvent dans le haut de tableau (estimation).'},
+    'Hammarby': {'ligue': 'SE1', 'elo': 1600, 'niveau': 'milieu',
+                   'motif': 'Club du milieu de tableau suédois ces dernières saisons (estimation).'},
+    'Ifk Göteborg': {'ligue': 'SE1', 'elo': 1620, 'niveau': 'haut',
+                   'motif': 'Un des grands clubs suédois, souvent dans le haut de tableau (estimation).'},
+    'Brøndby': {'ligue': 'DK1', 'elo': 1640, 'niveau': 'haut',
+                   'motif': 'Un des grands clubs danois, souvent dans le haut de tableau (estimation).'},
+    'Midtjylland': {'ligue': 'DK1', 'elo': 1670, 'niveau': 'haut',
+                   'motif': 'Club du haut de tableau danois, sans statut de favori (estimation).'},
+    'Viborg FF': {'ligue': 'DK1', 'elo': 1620, 'niveau': 'haut',
+                   'motif': 'Club du haut de tableau danois ces dernières saisons, sans statut de favori (estimation).'},
+    'Sønderjyske': {'ligue': 'DK1', 'elo': 1520, 'niveau': 'milieu',
+                   'motif': 'Club danois en difficulté cette saison, en bas de tableau au dernier classement trouvé (estimation).'},
+    'Jagiellonia': {'ligue': 'PL1', 'elo': 1560, 'niveau': 'milieu',
+                   'motif': 'Club du milieu de tableau polonais cette saison, hors du haut de tableau (estimation).'},
+    'Hap.Beer Sheva': {'ligue': 'IL1', 'elo': 1620, 'niveau': 'haut',
+                   'motif': 'Un des grands clubs israéliens, souvent dans le haut de tableau (estimation).'},
+    'Shakht.Donetsk': {'ligue': 'UA1', 'elo': 1700, 'niveau': 'dominant',
+                   'motif': "Un des clubs les plus forts d'Ukraine ces dernières saisons (estimation)."},
+    'Sabah FK': {'ligue': 'AZ1', 'elo': 1550, 'niveau': 'milieu',
+                   'motif': 'Club du milieu de tableau azerbaïdjanais (estimation).'},
 }
 
-# Noms de l’application (clés normalisées) : variantes courantes des noms de grilles.
-ALIAS_EQUIPES = {
-    'como 1907': 'Como', 'betis seville': 'Betis', 'fc porto': 'Porto', 'naples': 'Napoli',
-    'club bruges': 'Club Brugge', 'aek athenes': 'AEK', 'manchester city': 'Man City', 'psg': 'Paris SG',
-    'sporting': 'Sp Lisbon', 'sporting cp': 'Sp Lisbon', 'slobratislava': 'Slovan Bratislava',
-    'milan ac': 'Milan', 'real sociedad': 'Sociedad', 'cologne': 'FC Koln',
-}
+# Alias des noms d’équipes : data/alias_equipes.json, la même source que l’application (construire.py l’y met).
+ALIAS_EQUIPES = json.loads((pathlib.Path(__file__).resolve().parent.parent / 'data' / 'alias_equipes.json').read_text(encoding='utf-8'))
 # Noms de la page de résultats Pronosoft (clés normalisées) vers les noms de l’application.
 ALIAS_PRONOSOFT = {'bod/glimt': 'Bodø/Glimt', 'atl madrid': 'Ath Madrid', 'psg': 'Paris SG',
                    'fc barcelone': 'Barcelona', 'inter milan': 'Inter', 'as rome': 'Roma',
                    'aek athnes': 'AEK', 'betis sville': 'Betis', 'como 1907': 'Como', 'club bruges': 'Club Brugge',
                    'fc porto': 'Porto', 'naples': 'Napoli', 'parme': 'Parma', 'la corogne': 'La Coruna',
                    'juventus turin': 'Juventus', 'celta vigo': 'Celta', 'saint-gilloise': 'St. Gilloise',
-                   'brighton hove': 'Brighton'}
+                   'brighton hove': 'Brighton',
+                   'fc sville': 'Sevilla', 'cf valence': 'Valencia', 'werder brme': 'Werder Bremen',
+                   'bologne': 'Bologna', 'ath bilbao': 'Ath Bilbao', 'espanyol': 'Espanol',
+                   'nottingham f': "Nott'm Forest", 'queens park r': 'QPR', 'nec nimgue': 'Nijmegen',
+                   'fribourg': 'Freiburg', 'hambourg': 'Hamburg'}
 
 
 def norm(texte):

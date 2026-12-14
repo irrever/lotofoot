@@ -1,4 +1,5 @@
 """Contrôles du calcul entre championnats : constantes identiques à l’application, formules, noms d’équipes."""
+import json
 import pathlib
 import re
 import sys
@@ -54,14 +55,17 @@ class Parite(unittest.TestCase):
 
     def test_clubs_hypothese(self):
         bloc = re.search(r'var CLUBS_HYPOTHESE = \{(.*?)\n  \};', self.texte, re.S).group(1)
-        trouves = {nom: {'ligue': lg, 'elo': int(elo), 'niveau': niv, 'motif': motif}
-                   for nom, lg, elo, niv, motif in re.findall(
-                       r"'([^']+)': \{ ligue: '(\w+)', elo: (\d+), niveau: '(\w+)', motif: '([^']*)' \}", bloc)}
+        trouves = {nom: {'ligue': lg, 'elo': int(elo), 'niveau': niv, 'motif': m1 or m2}
+                   for nom, lg, elo, niv, m1, m2 in re.findall(
+                       r"'([^']+)': \{ ligue: '(\w+)', elo: (\d+), niveau: '(\w+)', motif: (?:'([^']*)'|\"([^\"]*)\") \}", bloc)}
+        self.assertEqual(len(trouves), 24)  # un club sans motif entre guillemets doubles ne doit pas disparaître
         self.assertEqual(trouves, croise.CLUBS_HYPOTHESE)
 
     def test_alias_equipes(self):
-        bloc = re.search(r'var ALIAS = \{(.*?)\n  \};', self.texte, re.S).group(1)
-        self.assertEqual(dict(re.findall(r"'([^']+)': '([^']+)'", bloc)), croise.ALIAS_EQUIPES)
+        """L’application et src/croise.py lisent les mêmes alias, dans data/alias_equipes.json."""
+        self.assertIn('var ALIAS = DATA.alias', self.texte)
+        source = json.loads((APP.parent.parent / 'data' / 'alias_equipes.json').read_text(encoding='utf-8'))
+        self.assertEqual(source, croise.ALIAS_EQUIPES)
 
     def test_variables_du_niveau_et_des_moyennes(self):
         self.assertIn('var NIVEAU_VARS = [%s];' % ', '.join("'%s'" % v for v in croise.NIVEAU_VARS), self.texte)
@@ -88,6 +92,13 @@ class Noms(unittest.TestCase):
         self.assertEqual(croise.canon_pronosoft('Naples'), 'Napoli')
         self.assertEqual(croise.canon_pronosoft('Parme'), 'Parma')
         self.assertEqual(croise.canon_pronosoft('La Corogne'), 'La Coruna')
+
+    def test_noms_pronosoft_des_grilles_2026(self):
+        for brut, attendu in [('FC Sville', 'Sevilla'), ('CF Valence', 'Valencia'), ('Bologne', 'Bologna'),
+                              ('Espanyol', 'Espanol'), ('Fribourg', 'Freiburg'), ('Hambourg', 'Hamburg'),
+                              ('NEC Nimgue', 'Nijmegen'), ('Nottingham F.', "Nott'm Forest"), ('QPR', 'QPR'),
+                              ('Queens Park R.', 'QPR'), ('Werder Brme', 'Werder Bremen'), ('Ath. Bilbao', 'Ath Bilbao')]:
+            self.assertEqual(croise.canon_pronosoft(brut), attendu, brut)
 
     def test_trouver_equipe(self):
         d = donnees_test()

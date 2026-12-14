@@ -81,7 +81,7 @@ class Explications(unittest.TestCase):
 
 
 class Resultats(unittest.TestCase):
-    def test_resultat_par_numero_de_grille_et_position(self):
+    def test_resultat_par_numero_de_grille_et_noms(self):
         grilles = {'7-138': {'libelle': 'Loto Foot 7 n138', 'maj': '2026-11-06', 'matchs': [
             {'domicile': 'Leverkusen', 'exterieur': 'Marseille', 'score': '0-1', 'issue': '2'},
             {'domicile': 'Juventus Turin', 'exterieur': 'Lille', 'score': '1-2', 'issue': '2'}]}}
@@ -97,6 +97,29 @@ class Resultats(unittest.TestCase):
              'domicile': 'Leverkusen', 'exterieur': 'Marseille'}
         self.assertIsNone(rapport.resultat_grille(e, grilles))
         self.assertIsNone(rapport.resultat_grille(dict(e, numero=999), grilles))
+
+    def test_resultat_par_noms_si_la_position_ne_correspond_pas(self):
+        grilles = {'7-138': {'libelle': 'Loto Foot 7 n138', 'maj': '2026-11-06', 'matchs': [
+            {'domicile': 'Leverkusen', 'exterieur': 'Marseille', 'score': '0-1', 'issue': '2'},
+            {'domicile': 'Juventus Turin', 'exterieur': 'Lille', 'score': '1-2', 'issue': '2'}]}}
+        e = {'format': 7, 'numero': 138, 'n': 1, 'cloture': '2026-11-05T20:55:00+01:00',
+             'domicile': 'Juventus', 'exterieur': 'Lille'}
+        r = rapport.resultat_grille(e, grilles)
+        self.assertEqual((r['issue'], r['score']), ('2', '1 – 2'))
+
+    def test_sans_nom_correspondant_pas_de_resultat(self):
+        grilles = {'7-138': {'libelle': 'Loto Foot 7 n138', 'maj': '2026-11-06', 'matchs': [
+            {'domicile': 'Leverkusen', 'exterieur': 'Marseille', 'score': '0-1', 'issue': '2'}]}}
+        e = {'format': 7, 'numero': 138, 'n': 1, 'cloture': '2026-11-05T20:55:00+01:00',
+             'domicile': 'Lyon', 'exterieur': 'Monaco'}
+        self.assertIsNone(rapport.resultat_grille(e, grilles))
+
+    def test_prevision_du_bilan(self):
+        a = {'id': 'X', 'format': 8, 'numero': 174}
+        b = {'id': 'X', 'format': 15, 'numero': 103, 'reconstituee': True}
+        c = {'id': 'Y', 'format': 8, 'numero': 173, 'reconstituee': True}
+        d = {'id': 'Z', 'format': 8, 'numero': 172}
+        self.assertEqual(rapport.prevision_du_bilan([a, b, c, d], {(8, 172, 'Z')}), {'X': a})
 
 
 if __name__ == '__main__':
