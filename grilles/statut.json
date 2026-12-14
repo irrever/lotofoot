@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-13T22:01:23Z",
+ "verifie_le": "2026-12-14T14:38:59Z",
  "formats": {
   "7": {
    "ok": true,
@@ -27,13 +27,18 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    174
+    174,
+    175
    ],
    "equipes_inconnues": [
     "FC Felgueiras",
     "Torreense",
     "Club Eldense",
-    "FC Andorra"
+    "FC Andorra",
+    "Mamelodi",
+    "Mirandes",
+    "Sant Andreu",
+    "Gérone"
    ],
    "erreur": null,
    "messages": [

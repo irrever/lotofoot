@@ -50,6 +50,56 @@
      "libelle": "Hull City – Tottenham"
     }
    ]
+  },
+  {
+   "numero": 175,
+   "nom": "Loto Foot 8 · grille N°175",
+   "cloture": "2026-12-16T16:55:00+01:00",
+   "validite": "mercredi 16 décembre 2026 à 16 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-175-2026.html",
+   "matchs": [
+    {
+     "domicile": "Paris SG",
+     "exterieur": "Mamelodi",
+     "libelle": "Paris SG – Mamelodi"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Bournemouth",
+     "libelle": "Liverpool – Bournemouth"
+    },
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Sunderland",
+     "libelle": "Crystal Palace – Sunderland"
+    },
+    {
+     "domicile": "Mirandes",
+     "exterieur": "La Coruna",
+     "libelle": "Mirandes – La Corogne"
+    },
+    {
+     "domicile": "Sant Andreu",
+     "exterieur": "Valencia",
+     "libelle": "Sant Andreu – CF Valence"
+    },
+    {
+     "domicile": "Castellon",
+     "exterieur": "Albacete",
+     "libelle": "Castellon – Albacete"
+    },
+    {
+     "domicile": "Gérone",
+     "exterieur": "Alaves",
+     "libelle": "Gérone – Alaves"
+    },
+    {
+     "domicile": "Napoli",
+     "exterieur": "Fiorentina",
+     "libelle": "Naples – Fiorentina"
+    }
+   ]
   }
  ]
 }
