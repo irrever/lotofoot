@@ -1,5 +1,5 @@
 """Relève chaque jour sur foot-actu.com les joueurs blessés ou suspendus et les meilleurs buteurs et passeurs
-de la saison, puis en tire un malus Elo par équipe.
+de la saison, puis en tire les alertes par équipe (sans effet sur les probabilités).
 
 Seuls des nombres et des indicateurs sont enregistrés (data/absences/du_jour.json) : aucun nom de joueur ni
 texte de page n’est écrit dans le dépôt. Les noms ne servent qu’à rapprocher les listes pendant l’exécution.
@@ -43,14 +43,6 @@ CONNUS = {
            'passeurs': '/premier-league/classement-passeurs-premier-league'},
 }
 
-# Malus Elo appliqué à une équipe qui a des absents (points Elo, valeurs négatives)
-MALUS_BUTEUR = -10      # meilleur buteur absent
-MALUS_PASSEUR = -5      # meilleur passeur absent, s’il n’est pas aussi le meilleur buteur
-MALUS_AUTRE = -2        # par autre absent
-MALUS_AUTRES_MAX = -10  # plafond des autres absents
-MALUS_MAX = -20         # plafond du malus total
-REGLES = {'buteur': MALUS_BUTEUR, 'passeur': MALUS_PASSEUR, 'autre': MALUS_AUTRE,
-          'autres_max': MALUS_AUTRES_MAX, 'max': MALUS_MAX}
 
 # Clubs du site -> noms des données (le reste est rapproché automatiquement)
 ALIAS = {
@@ -323,29 +315,23 @@ def meilleurs(liste):
 
 
 def bilan_equipe(absents, tetes_buteurs, tetes_passeurs, trois_buteurs=(), trois_passeurs=(), initiales=None):
-    """Absents d’une équipe : meilleur buteur et passeur (malus), trois premiers (alertes), malus Elo."""
+    """Absents d’une équipe : meilleur buteur et passeur, trois premiers (alertes)."""
     def dans(k, liste):
         return any(meme_joueur(k, c, initiales) for c in liste)
 
     buteur = passeur = meme = False
-    cles = 0
     for k in absents:
         if not k:
             continue
         b = dans(k, tetes_buteurs)
         p = dans(k, tetes_passeurs)
-        if b or p:
-            cles += 1
         buteur = buteur or b
         passeur = passeur or (p and not b)
         meme = meme or (b and p)
     buteurs_cles = sum(1 for k in absents if k and dans(k, trois_buteurs))
     passeurs_cles = sum(1 for k in absents if k and dans(k, trois_passeurs))
-    autres = len(absents) - cles
-    malus = (MALUS_BUTEUR if buteur else 0) + (MALUS_PASSEUR if passeur else 0)
-    malus += max(MALUS_AUTRES_MAX, MALUS_AUTRE * autres)
     return {'absents': len(absents), 'buteur': buteur, 'passeur': passeur, 'meme_joueur': meme,
-            'buteurs_cles': buteurs_cles, 'passeurs_cles': passeurs_cles, 'malus': max(MALUS_MAX, malus)}
+            'buteurs_cles': buteurs_cles, 'passeurs_cles': passeurs_cles}
 
 
 # ---------- Relevé du jour
@@ -361,7 +347,7 @@ def collecter():
     equipes = {}
     for t in json.loads(DONNEES_PUBLIEES.read_text(encoding='utf-8'))['equipes']:
         equipes.setdefault(t['ligue'], set()).add(t['equipe'])
-    releve = {'date': dt.date.today().isoformat(), 'source': 'foot-actu.com', 'regles': REGLES,
+    releve = {'date': dt.date.today().isoformat(), 'source': 'foot-actu.com',
               'championnats': {}, 'suivi': {}}
     for code in sorted(chemins):
         if code not in equipes:
@@ -442,7 +428,8 @@ def du_jour_frais():
 
 
 def absences_par_equipe(releve):
-    """{(ligue, équipe): {'nombre', 'buteur', 'passeur', 'malus'}} pour les équipes ayant au moins un absent."""
+    """{(ligue, équipe): {'nombre', 'buteur', 'passeur', 'meme', 'buteurs_cles', 'passeurs_cles'}} pour les équipes
+    ayant au moins un absent (alertes, sans effet sur les probabilités)."""
     out = {}
     if not releve:
         return out
@@ -450,7 +437,7 @@ def absences_par_equipe(releve):
         for nom, a in equipes.items():
             out[(code, nom)] = {'nombre': a['absents'], 'buteur': a['buteur'], 'passeur': a['passeur'],
                                 'meme': a.get('meme_joueur', False), 'buteurs_cles': a.get('buteurs_cles', 0),
-                                'passeurs_cles': a.get('passeurs_cles', 0), 'malus': a['malus']}
+                                'passeurs_cles': a.get('passeurs_cles', 0)}
     return out
 
 

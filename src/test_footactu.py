@@ -1,4 +1,4 @@
-"""Contrôles hors réseau du relevé des absences : lecture des pages, rapprochement des noms, malus.
+"""Contrôles hors réseau du relevé des absences : lecture des pages, rapprochement des noms, alertes.
 Les noms de joueurs et de clubs ci-dessous sont fictifs (ou ceux des clubs, pour le rapprochement)."""
 import datetime as dt
 import json
@@ -104,31 +104,36 @@ class Rapprochement(unittest.TestCase):
         self.assertIsNone(fa.rapprocher('Club Inconnu Sans Rapport', NOMS_LIGUE))
 
 
-class Malus(unittest.TestCase):
+class Alertes(unittest.TestCase):
+    """Les absents sont des alertes : aucun malus n’est calculé, sur les probabilités comme sur les données."""
+
     def test_buteur_seul(self):
         r = fa.bilan_equipe([('exemple', 'a')], [('exemple', 'a')], [])
-        self.assertEqual((r['absents'], r['buteur'], r['passeur'], r['malus']), (1, True, False, -10))
+        self.assertEqual((r['absents'], r['buteur'], r['passeur']), (1, True, False))
+        self.assertNotIn('malus', r)
 
     def test_passeur_seul(self):
         r = fa.bilan_equipe([('essai', 'b')], [], [('essai', 'b')])
-        self.assertEqual((r['buteur'], r['passeur'], r['malus']), (False, True, -5))
+        self.assertEqual((r['buteur'], r['passeur']), (False, True))
 
     def test_meme_joueur_buteur_et_passeur_compte_une_fois(self):
         r = fa.bilan_equipe([('exemple', 'a')], [('exemple', 'a')], [('exemple', 'a')])
-        self.assertEqual((r['buteur'], r['passeur'], r['malus']), (True, False, -10))
+        self.assertEqual((r['buteur'], r['passeur']), (True, False))
 
     def test_autres_absents(self):
         r = fa.bilan_equipe([('x%d' % i, 'a') for i in range(3)], [], [])
-        self.assertEqual(r['malus'], -6)
+        self.assertEqual(r['absents'], 3)
+        self.assertNotIn('malus', r)
 
-    def test_plafond_autres(self):
+    def test_beaucoup_d_absents_sans_malus(self):
         r = fa.bilan_equipe([('x%d' % i, 'a') for i in range(8)], [], [])
-        self.assertEqual(r['malus'], -10)
+        self.assertNotIn('malus', r)
 
-    def test_plafond_total(self):
+    def test_absents_multiples_alertes_seulement(self):
         absents = [('exemple', 'a'), ('essai', 'b')] + [('x%d' % i, 'c') for i in range(8)]
         r = fa.bilan_equipe(absents, [('exemple', 'a')], [('essai', 'b')])
-        self.assertEqual(r['malus'], -20)
+        self.assertEqual((r['buteur'], r['passeur'], r['absents']), (True, True, 10))
+        self.assertNotIn('malus', r)
 
     def test_meme_joueur_signale_buteur_et_passeur(self):
         r = fa.bilan_equipe([('exemple', 'a')], [('exemple', 'a')], [('exemple', 'a')])
@@ -141,7 +146,7 @@ class Malus(unittest.TestCase):
 
     def test_buteurs_cles_hors_meilleur(self):
         r = fa.bilan_equipe([('x', 'a'), ('y', 'b')], [], [], [('x', 'a')], [])
-        self.assertEqual((r['buteurs_cles'], r['buteur'], r['malus']), (1, False, -4))
+        self.assertEqual((r['buteurs_cles'], r['buteur']), (1, False))
 
     def test_initiale_manquante_seulement_si_nom_unique(self):
         self.assertTrue(fa.meme_joueur(('palmer', ''), ('palmer', 'c')))
@@ -169,10 +174,10 @@ class Fraicheur(unittest.TestCase):
                 fa.DU_JOUR = original
 
     def test_absences_par_equipe(self):
-        releve = {'championnats': {'F1': {'Lens': {'absents': 3, 'buteur': True, 'passeur': False, 'malus': -12}}}}
+        releve = {'championnats': {'F1': {'Lens': {'absents': 3, 'buteur': True, 'passeur': False}}}}
         self.assertEqual(fa.absences_par_equipe(releve),
                          {('F1', 'Lens'): {'nombre': 3, 'buteur': True, 'passeur': False, 'meme': False,
-                                           'buteurs_cles': 0, 'passeurs_cles': 0, 'malus': -12}})
+                                           'buteurs_cles': 0, 'passeurs_cles': 0}})
         self.assertEqual(fa.absences_par_equipe(None), {})
 
 

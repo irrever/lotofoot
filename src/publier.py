@@ -1,9 +1,9 @@
 """Met à jour les données de Lotofoot en reprenant exactement la méthode en place.
 1. Télécharge les résultats depuis football-data.co.uk : la saison en cours à chaque exécution, les saisons
    passées une seule fois (sauf --sans-telechargement).
-2. Recalcule les profils et vecteurs des équipes, puis le modèle à 25 variables (teams.py, export_model.py),
-   avec pour date de référence le lendemain du dernier match joué.
-3. Recalcule la fiche de qualité (evaluation_publiee.py) et le classement Elo des championnats.
+2. Recalcule les profils et vecteurs des équipes, puis le modèle à 24 variables de la saison en cours seule
+   (teams.py, export_model.py), avec pour date de référence le lendemain du dernier match joué.
+3. Recalcule la fiche de qualité (evaluation_publiee.py) et les fréquences des issues par championnat.
 4. Écrit data/donnees_publiees.json (les versions précédentes sont gardées dans data/historique/),
    puis reconstruit l’application (standalone/construire.py).
 """
@@ -68,19 +68,18 @@ def etape(script, env):
                    stdout=subprocess.DEVNULL)
 
 
-def classement_elo(st, actifs):
-    """Trois meilleures équipes Elo de chaque championnat, parmi les équipes de la saison en cours."""
+def base_par_championnat(saison):
+    """Fréquences des issues (1, N, 2) de chaque championnat, sur les matchs joués de la saison en cours."""
     from load import LEAGUES
-    par_ligue = {}
-    for (lg, equipe), v in st.R.items():
-        if (lg, equipe) in actifs:
-            par_ligue.setdefault(lg, []).append((v, equipe))
-    top = []
+    out = []
     for code, nom in LEAGUES.items():
-        if par_ligue.get(code):
-            meilleures = sorted(par_ligue[code], reverse=True)[:3]
-            top.append({'code': code, 'nom': nom, 'equipes': [e for _, e in meilleures]})
-    return top
+        joues = [r for r in saison if r['league'] == code and r['result'] in ('H', 'D', 'A')]
+        if not joues:
+            continue
+        n = len(joues)
+        out.append({'code': code, 'nom': nom, 'n': n,
+                    **{c: round(100 * sum(1 for r in joues if r['result'] == c) / n, 1) for c in ('H', 'D', 'A')}})
+    return out
 
 
 def main():
@@ -99,35 +98,24 @@ def main():
     etape('teams.py', env)
     etape('export_model.py', env)
 
-    from features2 import build, equipes_de_la_saison
-    data, st = build(rows)
-    actifs = equipes_de_la_saison(rows)
+    from features2 import build, donnees_saison
+    saison = donnees_saison(rows)
+    data, _ = build(saison)
     import evaluation_publiee as ev
     f = ev.fiche(data)
-    v5 = json.load(open(DATA / 'stats_v5.json', encoding='utf-8'))
-    NOTES = json.load(open(DATA / 'notes_championnats.json', encoding='utf-8'))
     comparaison = [
-        {'nom': 'Probabilités moyennes de l’historique', 'erreur_test': round(f['test']['moyenne'], 4),
-         'precision_test': None, 'erreur_recent': round(f['recent']['moyenne'], 4), 'precision_recent': None},
-        {'nom': 'Modèle statistique (matchs d’un même championnat)', 'erreur_test': round(f['test']['modele'], 4),
-         'precision_test': round(f['test']['modele_precision'] * 100, 1),
-         'erreur_recent': round(f['recent']['modele'], 4),
-         'precision_recent': round(f['recent']['modele_precision'] * 100, 1)},
-        {'nom': 'Elo seul (matchs d’un même championnat ; utilisé entre championnats)',
-         'erreur_test': round(f['test']['elo'], 4), 'precision_test': round(f['test']['elo_precision'] * 100, 1),
-         'erreur_recent': None, 'precision_recent': None},
+        {'nom': 'Fréquences des issues de la saison', 'erreur': round(f['moyenne'], 4), 'precision': None},
+        {'nom': 'Modèle statistique (24 variables, saison en cours)', 'erreur': round(f['modele'], 4),
+         'precision': round(f['modele_precision'] * 100, 1)},
     ]
     stats = {
-        'periode_stats': v5['periode_stats'], 'periode_test': v5['periode_test'],
-        'periode_recent': '2026-27 (saison en cours, jusqu’au %s)' % date_fr(derniere),
-        'n_matchs_test': f['test']['n'], 'n_matchs_recent': f['recent']['n'],
-        'base_stats': v5['base_stats'], 'comparaison': comparaison,
-        'top_equipes': classement_elo(st, actifs),
-        'notes': NOTES['notes'], 'notes_methode': NOTES['methode'], 'points_elo_par_note': NOTES['points_elo_par_point_de_note'],
-        'parametres_elo': v5['parametres_elo'],
+        'periode': '2026-27 (saison en cours, jusqu’au %s)' % date_fr(derniere),
+        'n_matchs': f['n'], 'premiere_date': f['premiere_date'],
+        'base_stats': base_par_championnat(saison), 'comparaison': comparaison,
     }
     equipes = json.load(open(DATA / 'teams_with_vectors.json', encoding='utf-8'))['equipes']
-    # Absences du jour (foot-actu.com) : joueurs absents, buteur et passeur principaux, malus Elo par équipe
+    # Absences du jour (foot-actu.com) : joueurs absents, buteur et passeur principaux. Ce sont des alertes :
+    # elles ne modifient pas les probabilités.
     from footactu import absences_par_equipe, du_jour_frais
     du = du_jour_frais()
     par_equipe = absences_par_equipe(du)
@@ -150,10 +138,9 @@ def main():
         shutil.copy(sortie, hist / ('donnees_%s.json' % ancienne['version']))
         print('Version précédente gardée :', ancienne['version'])
     sortie.write_text(json.dumps(donnees, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print('Données écrites | version', donnees['version'], '| matchs 2026-27 :', stats['n_matchs_recent'])
+    print('Données écrites | version', donnees['version'], '| matchs de la saison mesurés :', stats['n_matchs'])
     for c in comparaison:
-        print('  ', c['nom'], '| test', c['erreur_test'], c['precision_test'],
-              '| en cours', c['erreur_recent'], c['precision_recent'])
+        print('  ', c['nom'], '| erreur', c['erreur'], '| précision', c['precision'])
     subprocess.run([sys.executable, str(SRC.parent / 'standalone' / 'construire.py')], check=True)
 
 

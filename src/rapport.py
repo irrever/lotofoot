@@ -41,21 +41,17 @@ NOM_ISSUE = {'1': 'victoire à domicile', 'N': 'match nul', '2': 'victoire à l�
 FENETRE_JOURS = 3             # tolérance entre la date de clôture d’une grille et la date du match (football-data)
 FENETRE_PRONOSOFT_JOURS = 14  # une page Pronosoft est relevée quelques jours après le match au plus tard
 RELEVES_JOURS = 7             # résultats relevés par Pronosoft pour les grilles non suivies : sur ce nombre de jours
-VERSION_METHODE = 2          # 2 : position dans le championnat (écart de niveau entre championnats)
-MALUS_SIGNIFICATIF = -5       # un malus d’absences plus fort (en points Elo) est cité comme raison possible
+VERSION_METHODE = 3          # 3 : modèle de la saison en cours, sans Elo ni malus d’absences (les versions 1 et 2 ne sont plus bilancées)
 SEUIL_FAVORI = 0.5            # au-dessus de cette probabilité, le pronostic désigne un favori net
 PESEES_MAX = 3                # facteurs cités pour une prévision : les plus forts, dans un sens ou dans l’autre
 PESEES_SEUIL = 1.0            # en points de probabilité : un facteur plus faible n’est pas cité
 MIN_PESEES_CONCLUSION = 100   # prévisions résolues avec détail par facteur avant de conclure sur un facteur
 FAMILLES = {
-    'niveau': 'niveau (écart Elo)', 'championnat': 'écart entre championnats', 'absences': 'absences',
-    'bilan': 'bilan à domicile / à l’extérieur', 'forme': 'forme', 'attaque': 'buts marqués',
+    'bilan':'bilan à domicile / à l’extérieur', 'forme': 'forme', 'attaque': 'buts marqués',
     'defense': 'buts encaissés', 'repos': 'repos', 'charge': 'nombre de matchs récents', 'tirs': 'tirs cadrés',
     'tirs_encaisses': 'tirs cadrés concédés', 'corners': 'corners', 'cartons': 'cartons',
 }
 LIBELLES_PESEES = {
-    'niveau': 'l’écart de niveau (Elo)',
-    'championnat': 'l’écart entre championnats',
     'bilan_dom': 'le bilan à domicile de {dom}',
     'bilan_ext': 'le bilan à l’extérieur de {ext}',
     'forme_dom': 'la forme de {dom}',
@@ -82,10 +78,9 @@ CAUSES = {
     'surprise': 'Favori battu',
     'serre': 'Match trop serré pour trancher',
 }
-FACTEURS = {
-    'absences': 'Absences signalées chez le pronostic',
-    'hypothese': 'Club hors des 16 championnats (niveau estimé)',
-}
+# Aucun facteur signalé avant le match : les absences sont des alertes, sans effet sur les probabilités, et les matchs
+# hors des 16 championnats n’ont pas de prévision.
+FACTEURS = {}
 TRANCHES = [(0.0, 0.45, 'pronostic à moins de 45 %'), (0.45, 0.6, 'pronostic de 45 à 60 %'),
             (0.6, 1.01, 'pronostic à 60 % et plus')]
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
@@ -167,19 +162,14 @@ def pronostic_match(donnees, domicile, exterieur):
     h, a = trouver_equipe(donnees, domicile), trouver_equipe(donnees, exterieur)
     r = calcul_match(donnees, h, a) if h and a else None
     if r is None:
-        return {'non_prevu': 'équipe hors des 16 championnats suivis, sans estimation de niveau'}
+        if h and a:
+            return {'non_prevu': 'match entre deux championnats'}
+        return {'non_prevu': 'équipe hors des 16 championnats suivis'}
     p = r['p']
     out = {'proba': {ETIQ[c]: round(p[c], 6) for c in ORDRE},
            'pronostic': ETIQ[max(ORDRE, key=lambda c: p[c])],
-           'ecart_elo': r['ecart'], 'gap': r['gap'], 'methode': r['methode'], 'malus': r['malus']}
+           'methode': r['methode'], 'ligue': h['ligue']}
     out['contributions'] = {f: {ETIQ[c]: v[c] for c in ORDRE} for f, v in r['contributions'].items()}
-    if r['croise']:
-        out['ligues'] = [h['ligue'], a['ligue']]
-        out['notes'] = {'domicile': r['nh'], 'exterieur': r['na']}
-    else:
-        out['ligue'] = h['ligue']
-    if r['hypothese']:
-        out['hypothese'] = r['hypothese']
     return out
 
 
@@ -276,23 +266,13 @@ def explication_ok(e):
     else:
         texte = ('Pronostic « %s » le plus probable, mais sans favori net (%s %%) : il s’est confirmé.'
                  % (NOM_ISSUE[prono], pct(p)))
-    if e.get('hypothese'):
-        texte += ' Un des clubs est hors des 16 championnats : son niveau est estimé.'
     return texte
 
 
 def facteurs_de(e):
-    """Facteurs signalés avant le match, qui peuvent expliquer un échec : absences chez l’équipe pronostiquée,
-    club hors des 16 championnats (niveau estimé)."""
-    prono = e['pronostic']
-    mal = e.get('malus') or {}
-    m = (mal.get('domicile' if prono == '1' else 'exterieur') or 0) if prono in ('1', '2') else 0
-    out = []
-    if m <= MALUS_SIGNIFICATIF:
-        out.append('absences')
-    if e.get('hypothese'):
-        out.append('hypothese')
-    return out
+    """Facteurs signalés avant le match qui peuvent expliquer un échec. Aucun : le modèle ne tient pas compte des
+    absences, et les matchs hors des 16 championnats n’ont pas de prévision (voir FACTEURS)."""
+    return []
 
 
 def raison_erreur(e, res):
@@ -311,77 +291,41 @@ def raison_erreur(e, res):
         cause = 'serre'
         texte = ('Aucune issue nette : le pronostic (%s) ne dépassait pas %s %%, et le résultat (%s) '
                  'était possible à %s %%.' % (NOM_ISSUE[prono], pct(pp), NOM_ISSUE[issue], pct(pi)))
-    facteurs = facteurs_de(e)
-    if 'absences' in facteurs:
-        mal = e.get('malus') or {}
-        m = mal.get('domicile' if prono == '1' else 'exterieur')
-        texte += (' %s avait des absences signalées (malus de %d points Elo) : le modèle les a prises en compte, '
-                  'mais leur effet a pu être sous-estimé.' % (equipe, -m))
-    if 'hypothese' in facteurs:
-        texte += (' %s : niveau estimé, car le club évolue hors des 16 championnats suivis ; le pronostic est donc '
-                  'moins fiable.' % ' et '.join(e['hypothese']))
-    return cause, texte, facteurs
+    return cause, texte, facteurs_de(e)
 
 
 def raisons_de(e, res):
-    """Ce que le modèle retenait pour ce match, et ce qui l’a contredit : écart de niveau, marge entre les issues,
-    absences, niveau estimé. Chaque raison est une phrase précise, tirée des données enregistrées. Le score n’est pas
+    """Ce que le modèle retenait pour ce match, et ce qui l’a contredit : marge entre les issues, facteurs les plus forts
+    (contributions du modèle). Chaque raison est une phrase précise, tirée des données enregistrées. Le score n’est pas
     répété : il reste sur la ligne du match."""
     prono, issue, p = e['pronostic'], res['issue'], e['proba']
     a, b = (int(x) for x in res['score'].split('–'))
-    ecart = abs(float(e.get('ecart_elo') or 0))
     equipe = e['domicile'] if prono == '1' else (e['exterieur'] if prono == '2' else None)
     marge = (p[prono] - max(v for k, v in p.items() if k != prono)) * 100
+    # Facteurs qui poussaient vers le pronostic, les plus forts d’abord
+    forts = [libelle_pesee(c, e) for c, v in facteurs_forts(e, prono)[:PESEES_MAX] if v > 0]
     raisons = []
     if prono == issue:
-        if equipe and ecart >= 40:
-            raisons.append('L’écart de niveau (%d points Elo) allait dans le sens de %s : le modèle a bien lu le niveau.'
-                           % (ecart, equipe))
-        else:
-            raisons.append('L’écart de niveau était faible (%d points Elo) : le bon résultat tient à la marge du modèle '
-                           '(%d points).' % (ecart, marge))
+        if forts:
+            raisons.append('Le pronostic reposait surtout sur %s.' % ', '.join(forts))
+        raisons.append('Marge du modèle : %d points entre le pronostic et l’issue suivante.' % marge)
         if abs(a - b) >= 2:
             raisons.append('Victoire nette : le résultat n’a pas été serré.')
     elif issue == 'N':
-        if ecart < 60:
-            raisons.append('Équipes proches : écart de %d points Elo seulement, un nul était plausible.' % ecart)
-        else:
-            raisons.append('L’écart de %d points Elo allait dans le sens du pronostic, mais le match s’est fermé : le niveau '
-                           'mesuré ne suffit pas à prévoir un nul.' % ecart)
         raisons.append('Le modèle donnait %s %% au nul, contre %s %% au pronostic.' % (pct(p['N']), pct(p[prono])))
+        raisons.append('Marge de %d points seulement entre le pronostic et le nul : un match fermé.' % marge)
     elif p[prono] >= SEUIL_FAVORI:
-        raisons.append('%s était favori à %s %% et a perdu.' % (equipe or 'Le nul', pct(p[prono])))
-        if ecart >= 100:
-            raisons.append('L’écart de %d points Elo était fort : le résultat contredit le niveau mesuré. Cause probable hors '
-                           'modèle : forme récente, blessures non signalées, contexte du match.' % ecart)
-        elif ecart >= 40:
-            raisons.append('L’écart de %d points Elo était modéré : une défaite restait plausible.' % ecart)
-        else:
-            raisons.append('L’écart de niveau n’était que de %d points Elo : le favori tenait surtout à la marge du modèle '
-                           '(%d points).' % (ecart, marge))
+        raisons.append('%s était favori à %s %% et a perdu.' % (equipe or 'Le pronostic', pct(p[prono])))
+        if forts:
+            raisons.append('Les facteurs qui le favorisaient étaient : %s.' % ', '.join(forts))
     else:
         raisons.append('Aucune issue nette : %s à %s %%, %s à %s %%, soit une marge de %d points.'
                        % (NOM_ISSUE[prono], pct(p[prono]), NOM_ISSUE[issue], pct(p[issue]), marge))
-        if ecart < 40:
-            raisons.append('Écart de niveau de %d points Elo seulement : le modèle n’avait pas de raison forte de trancher.'
-                           % ecart)
-        else:
-            raisons.append('Écart de %d points Elo, mais la marge entre les issues était trop faible pour trancher.' % ecart)
     if issue not in (prono, 'N'):
         if abs(a - b) >= 2:
             raisons.append('Défaite nette : l’erreur est franche, ce n’est pas un détail de match.')
         else:
             raisons.append('Un seul but d’écart : un match qui aurait pu basculer.')
-    mal = (e.get('malus') or {}).get('domicile' if prono == '1' else 'exterieur') if prono in ('1', '2') else None
-    if equipe and mal and mal <= MALUS_SIGNIFICATIF:
-        raisons.append('Absences signalées chez %s (malus de %d points Elo) : prises en compte, mais leur effet a pu être '
-                       'sous-estimé.' % (equipe, -mal))
-    if e.get('hypothese'):
-        raisons.append('Niveau estimé pour %s, club hors des 16 championnats : c’est une source d’erreur probable.'
-                       % ' et '.join(e['hypothese']))
-    if len(set(e.get('ligues') or [])) > 1:
-        raisons.append('Match entre championnats (%s et %s) : l’écart de niveau entre eux est une estimation.'
-                       % tuple(e['ligues']))
     return raisons
 
 
@@ -484,14 +428,6 @@ def bilan(analyses):
 
 def libelle_pesee(code, e):
     """Libellé d’un facteur d’une prévision, avec l’équipe concernée."""
-    if code == 'absences':
-        mal = e.get('malus') or {}
-        dom, ext = mal.get('domicile') or 0, mal.get('exterieur') or 0
-        if dom < 0 and ext >= 0:
-            return 'les absences de %s' % e['domicile']
-        if ext < 0 and dom >= 0:
-            return 'les absences de %s' % e['exterieur']
-        return 'les absences des deux équipes' if dom < 0 and ext < 0 else 'les absences'
     return LIBELLES_PESEES[code].format(dom=e['domicile'], ext=e['exterieur'])
 
 
@@ -511,12 +447,7 @@ def pesees(e, issue):
 
 def match_resume(x, noms):
     e, res, a = x['e'], x['res'], x['a']
-    if 'ligue' in e:
-        championnat = noms.get(e['ligue'], e['ligue'])
-    elif e.get('hypothese'):
-        championnat = 'Hors des 16 championnats (estimé)'
-    else:
-        championnat = 'Entre championnats'
+    championnat = noms.get(e['ligue'], e['ligue']) if 'ligue' in e else 'Sans prévision'
     return {'n': e['n'], 'domicile': e['domicile'], 'exterieur': e['exterieur'], 'championnat': championnat,
             'methode': e.get('methode'), 'pronostic': e.get('pronostic'),
             'pourcent': {c: round(e['proba'][c] * 100) for c in ('1', 'N', '2')} if 'proba' in e else None,
@@ -611,7 +542,8 @@ def principal():
     matchs_ps = charger_pronosoft()
     grilles_ps = charger_grilles_pronosoft()
     print('résultats : %d grilles relevées par Pronosoft' % len(grilles_ps))
-    entrees = charger_jsonl(JOURNAL_GRILLES)
+    # Seules les prévisions de la version de méthode en cours sont affichées et bilancées : le bilan repart de zéro
+    entrees = [x for x in charger_jsonl(JOURNAL_GRILLES) if x.get('version_methode', 1) == VERSION_METHODE]
     exclues = charger_exclusions()
     analyses = []
     for e in derniere_par_grille(entrees).values():

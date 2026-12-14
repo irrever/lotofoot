@@ -326,11 +326,9 @@ details.sect > .corps { padding: 0 0 16px; }
 .axe-zero { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: .6; }
 .axe-txt { fill: var(--muted); font: 500 11px var(--sans); }
 .courbe-modele { fill: none; stroke: var(--c1); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.courbe-elo { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
 .point-modele { fill: var(--c1); }
 .legende-graph { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .trait { display: inline-block; width: 22px; margin: 0 4px 0 10px; vertical-align: middle; border-top: 3px solid var(--c1); }
-.trait-elo { border-top: 2px dashed var(--muted); }
 .sous-titre { margin: 18px 0 6px; font: 700 15px/1.3 var(--sans); }
 .calibration { display: grid; gap: 16px; }
 .cal-ligne { display: grid; gap: 6px; }
@@ -388,10 +386,6 @@ details.sect > .corps { padding: 0 0 16px; }
 @media (min-width: 760px) { .rech-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .rech-champs { display: grid; gap: 10px; margin-top: 10px; }
 .rech-champs .field { margin: 0; }
-.libre { margin-top: 10px; padding: 12px; border: 1.5px dashed var(--hyp-line); border-radius: var(--r-s); background: var(--hyp-soft); }
-.libre-titre { margin: 0; font: 700 15px/1.3 var(--sans); color: var(--hyp); }
-.libre .hint { margin-top: 4px; }
-.libre .btns { margin-top: 10px; }
 
 /* Pied de page */
 .pied { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -427,7 +421,6 @@ details.sect > .corps { padding: 0 0 16px; }
 .info-absence, .info-mefiance, .info-absences { border-left-color: var(--warn); }
 .info-surprise { border-left-color: var(--bad); }
 .info-raison, .info-stats { border-left-color: var(--info); }
-.info-hypothese { border-left-color: var(--muted); }
 .info-corps p { margin: 0 0 6px; }
 .reco { margin-top: 8px; font-size: 13px; }
 .reco ol { margin: 4px 0 0; padding-left: 18px; }
@@ -450,19 +443,18 @@ __PWA_HEAD__
   var FORMATS = [7, 8, 12, 15];
   var FORMAT_DEFAUT = 8;
   var LIBELLE_PRONO = { '1': '1', '2': '2', 'N': 'N', '12': '1 ou 2', '1N': '1 ou N', '2N': '2 ou N', '12N': '1 ou 2 ou N' };
-  var NOTE_METHODE = 'Calculée à partir des 25 statistiques de chaque équipe et de leur classement Elo. Entre deux championnats, les statistiques de l’équipe du championnat le plus faible sont ramenées à l’échelle du plus fort, et l’écart de niveau s’ajoute au classement Elo (4 points Elo par point de note, sur une échelle de 100). Aucune cote n’est utilisée.';
+  var NOTE_METHODE = 'Calculée à partir de 24 variables des deux équipes (bilans, forme, buts, repos, charge de jeu, tirs cadrés, corners, cartons), avec un modèle entraîné sur les matchs de la saison en cours. Seules les équipes d’un même championnat ont une prévision. Les absences annoncées sont signalées, sans changer les pourcentages. Aucune cote n’est utilisée.';
   // Alias des noms : data/alias_equipes.json, le même fichier que le relevé des grilles
   var ALIAS = DATA.alias || {};
   var SOURCE_TAG = {
     modele_stats: '<span class="tag">Stats, sans cotes</span>',
-    hypothese: '<span class="tag hyp">Hypothèse</span>',
     aucune: '<span class="tag bad">Pas de pronostic</span>'
   };
   var S = {
     tab: 'grille', stats: DATA.stats, equipes: DATA.equipes, modele: DATA.modele,
     grilles: [], grilleId: null, stockage: true, nouvelle: false, form: null, message: '', texteCopie: '',
     ligue: '', equipe: '', dom: '', ext: '', q: '',
-    rech: { dom: { texte: '', championnat: '', note: '', niveau: 'haut' }, ext: { texte: '', championnat: '', note: '', niveau: 'haut' } },
+    rech: { dom: { texte: '' }, ext: { texte: '' } },
     version: DATA.version, derniere: DATA.derniere_date, publieLe: DATA.publie_le || null, miseAJour: '', bilan: DATA.bilan || null, resultats: DATA.resultats || null, classements: DATA.classements || null, selections: DATA.selections || null
   };
   var app = document.getElementById('app');
@@ -525,8 +517,7 @@ __PWA_HEAD__
     for (var i = 0; i < S.equipes.length; i++) {
       if (S.equipes[i].ligue === parts[0] && S.equipes[i].equipe === parts.slice(1).join('|')) return S.equipes[i];
     }
-    var nom = parts.slice(1).join('|'), h = CLUBS_HYPOTHESE[nom];
-    return (h && h.ligue === parts[0]) ? equipeHypothese(nom) : null;
+    return null;
   }
   function trouverEquipe(nom) {
     var k = cle(nom);
@@ -537,10 +528,6 @@ __PWA_HEAD__
       for (var i = 0; i < S.equipes.length; i++) {
         if (cle(S.equipes[i].equipe) === cibles[c]) return S.equipes[i];
       }
-    }
-    var nomsH = Object.keys(CLUBS_HYPOTHESE);
-    for (var c2 = 0; c2 < cibles.length; c2++) {
-      for (var j = 0; j < nomsH.length; j++) { if (cle(nomsH[j]) === cibles[c2]) return equipeHypothese(nomsH[j]); }
     }
     return null;
   }
@@ -565,144 +552,24 @@ __PWA_HEAD__
     }, 1);
   }
 
-  // ---------- Moteur : même méthode que l’onglet Match et que grille_v8.py
-  // Les 25 variables du modèle, dans l’ordre de model_doc.json (elo_diff en premier)
-  function vecteurX(h, a, gap) {
-    var x = [h.dW, h.dD, h.dL, a.eW, a.eD, a.eL, h.forme, a.forme,
-             h.gf, h.ga, a.gf, a.ga, h.rest, a.rest, h.load, a.load,
-             h.cadF, h.cadA, a.cadF, a.cadA, h.cor, a.cor, h.car, a.car];
-    x.unshift((h.elo - a.elo + gap) / 100);
-    return x;
+  // ---------- Moteur : même méthode que src/croise.py : 24 variables de la saison en cours
+  // Les 24 variables du modèle, dans l’ordre de model_doc.json (bilans, forme, buts, repos, charge, tirs cadrés, corners, cartons)
+  function vecteurX(h, a) {
+    return [h.dW, h.dD, h.dL, a.eW, a.eD, a.eL, h.forme, a.forme,
+            h.gf, h.ga, a.gf, a.ga, h.rest, a.rest, h.load, a.load,
+            h.cadF, h.cadA, a.cadF, a.cadA, h.cor, a.cor, h.car, a.car];
   }
-  function probMatch(h, a, gap) {
-    var M = S.modele, x = vecteurX(h, a, gap);
-    var z = {};
+  function probsVecteur(x) {
+    var M = S.modele, z = {};
     ['H', 'D', 'A'].forEach(function (c) {
       var s = M.ordonnee[c];
       for (var j = 0; j < x.length; j++) { s += M.coef[c][j] * ((x[j] - M.moyenne[j]) / M.echelle[j]); }
       z[c] = s;
     });
-    var mx = Math.max(z.H, z.D, z.A);
-    var eH = Math.exp(z.H - mx), eD = Math.exp(z.D - mx), eA = Math.exp(z.A - mx);
-    var t = eH + eD + eA;
+    var mx = Math.max(z.H, z.D, z.A), eH = Math.exp(z.H - mx), eD = Math.exp(z.D - mx), eA = Math.exp(z.A - mx), t = eH + eD + eA;
     return { H: eH / t, D: eD / t, A: eA / t };
   }
-  function noteDe(code) {
-    var ns = (S.stats && S.stats.notes) || [];
-    for (var i = 0; i < ns.length; i++) { if (ns[i].code === code) return ns[i].note; }
-    return CHAMPIONNATS_HYPOTHESE[code] ? CHAMPIONNATS_HYPOTHESE[code].note : null;
-  }
-  // ---------- Clubs hors des 16 championnats suivis : des hypothèses, pas des données
-  // Niveau du championnat estimé sur 100. Elo : celui d’un club dominant de son championnat (3e meilleur club :
-  // 1 668 + 2,4 × note, relation observée dans les 16 championnats suivis), ou la moyenne entre ce niveau et la
-  // moyenne du championnat (1 512 + 0,96 × note) pour un club du haut de tableau. Le reste : moyennes des équipes.
-  var CHAMPIONNATS_HYPOTHESE = {
-    NO1: { pays: 'Norvège', note: 47.5 },
-    AT1: { pays: 'Autriche', note: 50 },
-    SK1: { pays: 'Slovaquie', note: 37.5 },
-    CZ1: { pays: 'Tchéquie', note: 45 },
-    HR1: { pays: 'Croatie', note: 40 },
-    DK1: { pays: 'Danemark', note: 47.5 },
-    HU1: { pays: 'Hongrie', note: 37.5 },
-    CY1: { pays: 'Chypre', note: 35 },
-    RS1: { pays: 'Serbie', note: 45 },
-    BG1: { pays: 'Bulgarie', note: 35 },
-    SE1: { pays: 'Suède', note: 45 },
-    UA1: { pays: 'Ukraine', note: 50 },
-    AZ1: { pays: 'Azerbaïdjan', note: 30 },
-    PL1: { pays: 'Pologne', note: 42.5 },
-    IL1: { pays: 'Israël', note: 37.5 }
-  };
-  var CLUBS_HYPOTHESE = {
-    'Bodø/Glimt': { ligue: 'NO1', elo: 1782, niveau: 'dominant', motif: 'Un des clubs les plus forts de Norvège ces dernières saisons.' },
-    'LASK Linz': { ligue: 'AT1', elo: 1674, niveau: 'haut', motif: 'Club du haut de tableau autrichien, souvent dans les places européennes, sans être dominant.' },
-    'Slovan Bratislava': { ligue: 'SK1', elo: 1758, niveau: 'dominant', motif: 'Club le plus titré de Slovaquie, en général le plus fort de son championnat.' },
-    'Slavia Prague': { ligue: 'CZ1', elo: 1776, niveau: 'dominant', motif: 'Club le plus fort de Tchéquie ces dernières saisons.' },
-    'Dinamo Zagreb': { ligue: 'HR1', elo: 1764, niveau: 'dominant', motif: 'Club le plus fort de Croatie, en général champion.' },
-    'Nordsjaelland': { ligue: 'DK1', elo: 1670, niveau: 'haut', motif: 'Club du haut de tableau danois, sans statut de favori.' },
-    'Salzbourg': { ligue: 'AT1', elo: 1788, niveau: 'dominant', motif: 'Estimation : club le plus fort d’Autriche ces dernières saisons.' },
-    'Sparta Prague': { ligue: 'CZ1', elo: 1666, niveau: 'haut', motif: 'Estimation : grand club tchèque, souvent dans le haut de tableau, sans statut de favori.' },
-    'Ferencváros': { ligue: 'HU1', elo: 1700, niveau: 'dominant', motif: 'Estimation : club le plus titré de Hongrie, en général champion.' },
-    'Lillestrøm': { ligue: 'NO1', elo: 1600, niveau: 'milieu', motif: 'Club du milieu de tableau norvégien ces dernières saisons (estimation).' },
-    'Omonia Nicosie': { ligue: 'CY1', elo: 1640, niveau: 'haut', motif: 'Un des grands clubs chypriotes, souvent dans le haut de tableau (estimation).' },
-    'Sturm Graz': { ligue: 'AT1', elo: 1680, niveau: 'haut', motif: 'Club du haut de tableau autrichien, souvent en Europe (estimation).' },
-    'Etoile Rouge': { ligue: 'RS1', elo: 1700, niveau: 'dominant', motif: 'Un des clubs les plus forts de Serbie ces dernières saisons (estimation).' },
-    'Levski Sofia': { ligue: 'BG1', elo: 1620, niveau: 'haut', motif: 'Un des grands clubs bulgares, souvent dans le haut de tableau (estimation).' },
-    'Hammarby': { ligue: 'SE1', elo: 1600, niveau: 'milieu', motif: 'Club du milieu de tableau suédois ces dernières saisons (estimation).' },
-    'Ifk Göteborg': { ligue: 'SE1', elo: 1620, niveau: 'haut', motif: 'Un des grands clubs suédois, souvent dans le haut de tableau (estimation).' },
-    'Brøndby': { ligue: 'DK1', elo: 1640, niveau: 'haut', motif: 'Un des grands clubs danois, souvent dans le haut de tableau (estimation).' },
-    'Midtjylland': { ligue: 'DK1', elo: 1670, niveau: 'haut', motif: 'Club du haut de tableau danois, sans statut de favori (estimation).' },
-    'Viborg FF': { ligue: 'DK1', elo: 1620, niveau: 'haut', motif: 'Club du haut de tableau danois ces dernières saisons, sans statut de favori (estimation).' },
-    'Sønderjyske': { ligue: 'DK1', elo: 1520, niveau: 'milieu', motif: 'Club danois en difficulté cette saison, en bas de tableau au dernier classement trouvé (estimation).' },
-    'Jagiellonia': { ligue: 'PL1', elo: 1560, niveau: 'milieu', motif: 'Club du milieu de tableau polonais cette saison, hors du haut de tableau (estimation).' },
-    'Hap.Beer Sheva': { ligue: 'IL1', elo: 1620, niveau: 'haut', motif: 'Un des grands clubs israéliens, souvent dans le haut de tableau (estimation).' },
-    'Shakht.Donetsk': { ligue: 'UA1', elo: 1700, niveau: 'dominant', motif: "Un des clubs les plus forts d'Ukraine ces dernières saisons (estimation)." },
-    'Sabah FK': { ligue: 'AZ1', elo: 1550, niveau: 'milieu', motif: 'Club du milieu de tableau azerbaïdjanais (estimation).' }
-  };
-  var vecMoyenCache = null;
-  function vecMoyen() {
-    if (vecMoyenCache) return vecMoyenCache;
-    var out = {};
-    ['dW', 'dD', 'dL', 'eW', 'eD', 'eL', 'forme', 'gf', 'ga', 'rest', 'load', 'cadF', 'cadA', 'cor', 'car'].forEach(function (k) {
-      var s = 0, n = 0;
-      S.equipes.forEach(function (t) { if (t.ligue !== 'SEL' && t.vec && typeof t.vec[k] === 'number') { s += t.vec[k]; n++; } });
-      out[k] = n ? s / n : 0;
-    });
-    vecMoyenCache = out;
-    return out;
-  }
-  function equipeHypothese(nom) {
-    var h = CLUBS_HYPOTHESE[nom];
-    if (!h) return null;
-    var vec = {}, moyen = vecMoyen();
-    Object.keys(moyen).forEach(function (k) { vec[k] = moyen[k]; });
-    vec.elo = h.elo;
-    return {
-      ligue: h.ligue, pays: CHAMPIONNATS_HYPOTHESE[h.ligue].pays,
-      ligue_nom: CHAMPIONNATS_HYPOTHESE[h.ligue].pays + ' (hypothèse)',
-      equipe: nom, vec: vec, hypothese: true, niveau: h.niveau, motif: h.motif
-    };
-  }
-  function texteHypothese(t) {
-    return t.equipe + ' (' + t.pays + ', championnat estimé ' + String(noteDe(t.ligue)).replace('.', ',') + '/100 ; Elo ' +
-      nb(t.vec.elo) + ' ; ' + (t.niveau === 'dominant' ? 'club dominant de son championnat' : (t.niveau === 'milieu' ? 'club du milieu de tableau' : 'club du haut de tableau')) + ') : ' + t.motif;
-  }
-  // Niveau des championnats : pour deux équipes de championnats différents, les statistiques de
-  // l’équipe du championnat le plus faible sont ramenées à l’échelle du plus fort.
-  var NIVEAU_VARS = ['dW', 'dD', 'dL', 'eW', 'eD', 'eL', 'forme', 'gf', 'ga', 'cadF', 'cadA', 'cor', 'car'];
-  function moyenneDe(teams) {
-    var out = {};
-    NIVEAU_VARS.forEach(function (k) {
-      var s = 0, n = 0;
-      teams.forEach(function (t) { if (t.vec && typeof t.vec[k] === 'number') { s += t.vec[k]; n++; } });
-      out[k] = n ? s / n : 0;
-    });
-    return out;
-  }
-  function moyenneChampionnat(code) {
-    var ts = S.equipes.filter(function (t) { return t.ligue === code; });
-    return moyenneDe(ts.length ? ts : S.equipes.filter(function (x) { return x.ligue !== 'SEL'; }));
-  }
-  function niveauAjuste(vec, ownCode, oppCode) {
-    var out = {};
-    Object.keys(vec).forEach(function (k) { out[k] = vec[k]; });
-    if (!ownCode || !oppCode || ownCode === oppCode) return out;
-    var nOwn = noteDe(ownCode), nOpp = noteDe(oppCode);
-    if (nOwn == null || nOpp == null || nOwn >= nOpp) return out;
-    var ratio = nOwn / nOpp;
-    var muStrong = moyenneChampionnat(oppCode), muWeak = moyenneChampionnat(ownCode);
-    NIVEAU_VARS.forEach(function (f) { out[f] = muStrong[f] + ratio * (vec[f] - muWeak[f]); });
-    return out;
-  }
-  // Absences du jour (foot-actu.com) : le malus Elo de l’équipe ne modifie que son niveau Elo
-  function vecAvecAbsences(t) {
-    var m = t.absences && t.absences.malus ? t.absences.malus : 0;
-    if (!m) return t.vec;
-    var v = {};
-    Object.keys(t.vec).forEach(function (k) { v[k] = t.vec[k]; });
-    v.elo = t.vec.elo + m;
-    return v;
-  }
+  function probMatch(h, a) { return probsVecteur(vecteurX(h, a)); }
   // Phrases d’alerte : buteur ou passeur principal absent, ou trois absents ou plus dans une équipe
   var NOMBRES_ALERTE = { 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq', 6: 'six', 7: 'sept', 8: 'huit', 9: 'neuf' };
   // Buteurs et passeurs : le meilleur, ou un des trois meilleurs (égalités comprises)
@@ -739,38 +606,11 @@ __PWA_HEAD__
       return '<p class="alerte' + (neuve ? ' alerte-neuve' : '') + '">' + (neuve ? '<strong>Nouveau · </strong>' : '') + esc(t) + '</p>';
     }).join('');
   }
-  // Elo moyen d’un championnat : celui des équipes suivies, ou, pour un championnat hypothétique, 1 512 + 0,96 × note
-  function moyenneElo(code) {
-    var ts = S.equipes.filter(function (t) { return t.ligue === code && t.vec && typeof t.vec.elo === 'number'; });
-    if (ts.length) return ts.reduce(function (s, t) { return s + t.vec.elo; }, 0) / ts.length;
-    return 1512 + 0.96 * noteDe(code);
-  }
-  // Équipes nationales : repos, charge, tirs, corners et cartons ne sont pas disponibles : ils restent à la moyenne du modèle, par rôle
-  var NEUTRE_DOM = { rest: 13, load: 15, cadF: 17, cadA: 18, cor: 21, car: 23 };
-  var NEUTRE_EXT = { rest: 14, load: 16, cadF: 19, cadA: 20, cor: 22, car: 24 };
-  function neutreSelection(v, idx) {
-    var o = {};
-    Object.keys(v).forEach(function (k) { o[k] = v[k]; });
-    Object.keys(idx).forEach(function (k) { o[k] = S.modele.moyenne[idx[k]]; });
-    return o;
-  }
+  // Deux équipes d’un même championnat : probabilités. Entre deux championnats, ou sans statistiques : pas de prévision.
   function calculMatch(h, a) {
-    if (!h.vec || !a.vec || !S.modele) return { erreur: 'Données indisponibles pour cette équipe.' };
-    var cross = h.ligue !== a.ligue, gap = 0, nh = null, na = null;
-    if (cross) {
-      nh = noteDe(h.ligue); na = noteDe(a.ligue);
-      if (nh == null || na == null) return { erreur: 'il manque une note de championnat : calcul impossible.' };
-      gap = (S.stats && S.stats.points_elo_par_note ? S.stats.points_elo_par_note : 4) * (nh - na);
-    }
-    var hv = cross ? niveauAjuste(vecAvecAbsences(h), h.ligue, a.ligue) : vecAvecAbsences(h);
-    var av = cross ? niveauAjuste(vecAvecAbsences(a), a.ligue, h.ligue) : vecAvecAbsences(a);
-    if (cross) {
-      // Position dans le championnat : chaque club est comparé à la moyenne de son propre championnat
-      hv.elo -= moyenneElo(h.ligue);
-      av.elo -= moyenneElo(a.ligue);
-    }
-    if (h.ligue === 'SEL' && a.ligue === 'SEL') { hv = neutreSelection(hv, NEUTRE_DOM); av = neutreSelection(av, NEUTRE_EXT); }
-    return { p: probMatch(hv, av, gap), gap: gap, hv: hv, av: av, cross: cross, nh: nh, na: na };
+    if (!h || !a || !h.vec || !a.vec || !S.modele) return { erreur: 'Données indisponibles pour cette équipe.' };
+    if (h.ligue !== a.ligue) return { horsChampionnat: true };
+    return { p: probMatch(h.vec, a.vec), hv: h.vec, av: a.vec };
   }
   // Doubles et triples : toutes les répartitions possibles sont comparées ; on garde celle qui donne
   // la probabilité de grille la plus élevée, pour le nombre de doubles et de triples demandé.
@@ -835,15 +675,13 @@ __PWA_HEAD__
         var r = res[i], c = item[i];
         return {
           n: i + 1,
-          ligue: r.cross ? 'UE' : pr.dom.ligue,
-          ligue_nom: r.cross ? pr.dom.ligue_nom + ' / ' + pr.ext.ligue_nom : pr.dom.ligue_nom,
+          ligue: pr.dom.ligue,
+          ligue_nom: pr.dom.ligue_nom,
           domicile: pr.dom.equipe, exterieur: pr.ext.equipe, cotes: null,
           proba: { '1': arrondir(r.p.H, 4), 'N': arrondir(r.p.D, 4), '2': arrondir(r.p.A, 4) },
-          source: (pr.dom.hypothese || pr.ext.hypothese) ? 'hypothese' : 'modele_stats',
-          hypothese_texte: [pr.dom, pr.ext].filter(function (t) { return t.hypothese; }).map(texteHypothese).join(' '),
+          source: 'modele_stats',
           pronostic: c.pronostic,
           confiance: arrondir(c.couvert, 4),
-          ecart_niveau_elo: Math.round(r.gap),
           raison: texteRaison(pr.dom, pr.ext, r),
           alertes: alertesAbsences(pr.dom, pr.ext),
           profils: { domicile: profilDe(pr.dom), exterieur: profilDe(pr.ext) }
@@ -851,11 +689,12 @@ __PWA_HEAD__
       })
     };
   }
-  // Match dont un club n’est pas dans nos données : il reste dans la grille, sans pronostic ni probabilité
+  // Match sans prévision (club hors des 16 championnats, ou deux championnats différents) : il reste dans la grille, sans pronostic ni probabilité
   function matchSansDonnee(pr, n) {
-    return { n: n, ligue: 'HORS', ligue_nom: 'Hors de nos données', domicile: pr.nomDom, exterieur: pr.nomExt, cotes: null,
-      proba: null, source: 'aucune', hypothese_texte: '', pronostic: '', confiance: null, ecart_niveau_elo: null,
-      raison: 'Club hors de nos données : pas de pronostic pour ce match.', alertes: [], profils: {}, sansDonnee: true };
+    var entre = !!pr.horsChampionnat;
+    return { n: n, ligue: entre ? 'ENTRE' : 'HORS', ligue_nom: entre ? 'Deux championnats' : 'Hors des 16 championnats', domicile: pr.nomDom, exterieur: pr.nomExt, cotes: null,
+      proba: null, source: 'aucune', pronostic: '', confiance: null,
+      raison: entre ? 'Équipes de deux championnats différents : pas de prévision pour ce match.' : 'Équipe hors des 16 championnats suivis : pas de prévision pour ce match.', alertes: [], profils: {}, sansDonnee: true };
   }
   // Une grille verrouillée garde ses valeurs ; une grille non verrouillée est recalculée
   // avec les données actuelles (donc à jour après chaque mise à jour des données).
@@ -864,7 +703,8 @@ __PWA_HEAD__
     var paires = [];
     (g.paires || []).forEach(function (p) {
       var h = resoudreCle(p.dom), a = resoudreCle(p.ext);
-      if (h && a) paires.push({ dom: h, ext: a, nomDom: h.equipe, nomExt: a.equipe, sansDonnee: false });
+      if (h && a && h.ligue === a.ligue) paires.push({ dom: h, ext: a, nomDom: h.equipe, nomExt: a.equipe, sansDonnee: false });
+      else if (h && a) paires.push({ dom: h, ext: a, nomDom: h.equipe, nomExt: a.equipe, sansDonnee: true, horsChampionnat: true });
       else paires.push({ dom: null, ext: null, nomDom: nomPaire(p.dom), nomExt: nomPaire(p.ext), sansDonnee: true });
     });
     return appliquerContres(calculerGrille(paires, g.doubles || 0, g.triples || 0));
@@ -882,7 +722,7 @@ __PWA_HEAD__
     return {
       id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       nom: nom, format: paires.length, creee: aujourdhuiIso(),
-      verrouillee: false, verrouillee_le: null, validite: validite || '', methode: 'stats-niveau-v8',
+      verrouillee: false, verrouillee_le: null, validite: validite || '', methode: 'stats-saison-24',
       doubles: nd, triples: nt,
       paires: paires.map(function (p) {
         return { dom: p.dom ? p.dom.ligue + '|' + p.dom.equipe : 'hors|' + p.nomDom,
@@ -1033,9 +873,9 @@ __PWA_HEAD__
       else {
         var h = trouverEquipe(r.dom), a = trouverEquipe(r.ext);
         if (h && a && h === a) msg = 'une équipe ne peut pas jouer contre elle-même.';
-        else if (h && a) paires.push({ dom: h, ext: a, nomDom: h.equipe, nomExt: a.equipe, sansDonnee: false });
-        // Un club absent de nos données : le match reste dans la grille, sans pronostic
-        else paires.push({ dom: h, ext: a, nomDom: r.dom.trim(), nomExt: r.ext.trim(), sansDonnee: true });
+        else if (h && a && h.ligue === a.ligue) paires.push({ dom: h, ext: a, nomDom: h.equipe, nomExt: a.equipe, sansDonnee: false });
+        // Pas de prévision (club hors des 16 championnats, ou deux championnats différents) : le match reste dans la grille, sans pronostic
+        else paires.push({ dom: h, ext: a, nomDom: h ? h.equipe : r.dom.trim(), nomExt: a ? a.equipe : r.ext.trim(), sansDonnee: true, horsChampionnat: !!(h && a) });
       }
       r.err = msg;
       if (msg) ok = false;
@@ -1134,7 +974,7 @@ __PWA_HEAD__
     var nDoubles = res.matchs.filter(function (m) { return typeDe(m.pronostic) === 'Double'; }).length;
     var nTriples = res.matchs.filter(function (m) { return typeDe(m.pronostic) === 'Triple'; }).length;
     return zone('ok', 3, 'Aperçu avant enregistrement',
-        '<p class="hint">' + esc(nom) + '</p>' + (nSans ? '<p class="hint">' + nSans + (nSans > 1 ? ' matchs sans données' : ' match sans données') + ' : pas de pronostic, ils restent dans la grille.</p>' : '') + (f.preference ? preferenceHtml(f.preference) : '') +
+        '<p class="hint">' + esc(nom) + '</p>' + (nSans ? '<p class="hint">' + nSans + (nSans > 1 ? ' matchs sans prévision' : ' match sans prévision') + ' : pas de pronostic, ils restent dans la grille.</p>' : '') + (f.preference ? preferenceHtml(f.preference) : '') +
         '<div class="kpis">' +
           '<div class="kpi kpi-grand"><span class="label">Grille complète juste</span><strong>' + probGrilleGrille(res) + '</strong></div>' +
           '<div class="kpi"><span class="label">Prix</span><strong>×' + prixDe(res.matchs) + '</strong></div>' +
@@ -1212,7 +1052,7 @@ __PWA_HEAD__
   function csvGrille(g, res) {
     var lignes = [['N°', 'Domicile', 'Extérieur', 'Championnats', 'Pronostic', 'Type', 'Victoire domicile (%)', 'Nul (%)', 'Victoire extérieur (%)', 'Probabilité couverte (%)']];
     (res.matchs || []).forEach(function (m) {
-      if (m.sansDonnee) { var choixSans = lireContre()[clePaire(m.domicile, m.exterieur)]; lignes.push([m.n, m.domicile, m.exterieur, 'Hors de nos données', choixSans ? 'Ton choix : ' + choixSans : 'Pas de pronostic', '', '', '', '', '']); return; }
+      if (m.sansDonnee) { var choixSans = lireContre()[clePaire(m.domicile, m.exterieur)]; lignes.push([m.n, m.domicile, m.exterieur, 'Sans prévision', choixSans ? 'Ton choix : ' + choixSans : 'Pas de pronostic', '', '', '', '', '']); return; }
       var p = m.proba || {};
       lignes.push([m.n, m.domicile, m.exterieur, m.ligue_nom || m.ligue || '', LIBELLE_PRONO[m.pronostic] || m.pronostic,
         typeDe(m.pronostic), fr(p['1'] * 100, 1), fr(p['N'] * 100, 1), fr(p['2'] * 100, 1), fr(m.confiance * 100, 1)]);
@@ -1270,7 +1110,7 @@ __PWA_HEAD__
     var matchs = res.matchs || [];
     var lignes = [g.nom, 'Loto Foot ' + formatDe(g) + ' · créée le ' + dateFr(g.creee), ''];
     matchs.forEach(function (m) {
-      if (m.sansDonnee) { var choixSans = lireContre()[clePaire(m.domicile, m.exterieur)]; lignes.push(m.n + '. ' + m.domicile + ' – ' + m.exterieur + ' : ' + (choixSans ? 'ton choix ' + choixSans : 'pas de pronostic') + ' (club hors de nos données)'); return; }
+      if (m.sansDonnee) { var choixSans = lireContre()[clePaire(m.domicile, m.exterieur)]; lignes.push(m.n + '. ' + m.domicile + ' – ' + m.exterieur + ' : ' + (choixSans ? 'ton choix ' + choixSans : 'pas de pronostic') + ' (sans prévision)'); return; }
       lignes.push(m.n + '. ' + m.domicile + ' – ' + m.exterieur + ' : ' + (LIBELLE_PRONO[m.pronostic] || m.pronostic) + ' (' + pc(m.confiance, 0) + ')' +
         (m.modele ? ' · contre-pronostic validé (modèle : ' + (LIBELLE_PRONO[m.modele] || m.modele) + ')' : ''));
     });
@@ -1466,13 +1306,13 @@ __PWA_HEAD__
   // ---------- Mises à jour (version en ligne uniquement)
   function donneesValides(d) {
     if (!d || typeof d.version !== 'string' || !Array.isArray(d.equipes) || d.equipes.length < 200) return false;
-    var ok = d.equipes.every(function (t) { return t && t.ligue && t.equipe && t.vec && typeof t.vec.elo === 'number'; });
+    var ok = d.equipes.every(function (t) { return t && t.ligue && t.equipe && t.vec && typeof t.vec.gf === 'number'; });
     if (!ok) return false;
-    if (!d.stats || !Array.isArray(d.stats.notes) || d.stats.notes.length < 10) return false;
+    if (!d.stats || !Array.isArray(d.stats.base_stats) || d.stats.base_stats.length < 10) return false;
     var m = d.modele;
     if (!m || !m.ordonnee || !m.coef || !Array.isArray(m.moyenne) || !Array.isArray(m.echelle)) return false;
-    if (m.moyenne.length !== 25 || m.echelle.length !== 25) return false;
-    return ['H', 'D', 'A'].every(function (c) { return Array.isArray(m.coef[c]) && m.coef[c].length === 25; });
+    if (m.moyenne.length !== 24 || m.echelle.length !== 24) return false;
+    return ['H', 'D', 'A'].every(function (c) { return Array.isArray(m.coef[c]) && m.coef[c].length === 24; });
   }
   function appliquerDonnees(d) {
     S.equipes = d.equipes; S.stats = d.stats; S.modele = d.modele; S.version = d.version; S.derniere = d.derniere_date; S.publieLe = d.publie_le || null; S.bilan = d.bilan || null; S.resultats = d.resultats || null; S.classements = d.classements || null; S.selections = d.selections || null;
@@ -1595,7 +1435,6 @@ __PWA_HEAD__
       row('Cartons, 10 derniers', fr(h.cartons, 1), fr(a.cartons, 1)) +
       row('Jours depuis le dernier match', h.jours_depuis_dernier_match, a.jours_depuis_dernier_match) +
       row('Matchs sur 30 jours', h.matchs_30_jours, a.matchs_30_jours) +
-      row('Elo (rang dans son championnat)', h.elo + ' (' + h.rang_elo_dans_le_championnat + 'e)', a.elo + ' (' + a.rang_elo_dans_le_championnat + 'e)') +
       '</tbody></table></div>';
   }
   // Carte d’un match : équipes en grand, barre et probabilités, pronostic
@@ -1726,30 +1565,19 @@ __PWA_HEAD__
   }
   // Poids de chaque facteur sur la probabilité de chaque issue, en points : on retire le facteur et on mesure la variation
   var GROUPES_EFFET = [
-    { nom: 'niveau Elo', idx: [0] },
-    { nom: 'bilan dom./ext.', idx: [1, 2, 3, 4, 5, 6] },
-    { nom: 'forme', idx: [7, 8] },
-    { nom: 'buts marqués', idx: [9, 11] },
-    { nom: 'buts encaissés', idx: [10, 12] },
-    { nom: 'repos', idx: [13, 14] },
-    { nom: 'charge sur 30 jours', idx: [15, 16] },
-    { nom: 'tirs cadrés', idx: [17, 19] },
-    { nom: 'tirs cadrés concédés', idx: [18, 20] },
-    { nom: 'corners', idx: [21, 22] },
-    { nom: 'cartons', idx: [23, 24] }
+    { nom: 'bilan dom./ext.', idx: [0, 1, 2, 3, 4, 5] },
+    { nom: 'forme', idx: [6, 7] },
+    { nom: 'buts marqués', idx: [8, 10] },
+    { nom: 'buts encaissés', idx: [9, 11] },
+    { nom: 'repos', idx: [12, 13] },
+    { nom: 'charge sur 30 jours', idx: [14, 15] },
+    { nom: 'tirs cadrés', idx: [16, 18] },
+    { nom: 'tirs cadrés concédés', idx: [17, 19] },
+    { nom: 'corners', idx: [20, 21] },
+    { nom: 'cartons', idx: [22, 23] }
   ];
-  function probsVecteur(x) {
-    var M = S.modele, z = {};
-    ['H', 'D', 'A'].forEach(function (c) {
-      var s = M.ordonnee[c];
-      for (var j = 0; j < x.length; j++) { s += M.coef[c][j] * ((x[j] - M.moyenne[j]) / M.echelle[j]); }
-      z[c] = s;
-    });
-    var mx = Math.max(z.H, z.D, z.A), eH = Math.exp(z.H - mx), eD = Math.exp(z.D - mx), eA = Math.exp(z.A - mx), t = eH + eD + eA;
-    return { H: eH / t, D: eD / t, A: eA / t };
-  }
   function effetsFacteurs(r) {
-    var M = S.modele, x = vecteurX(r.hv, r.av, r.gap), base = probsVecteur(x);
+    var M = S.modele, x = vecteurX(r.hv, r.av), base = probsVecteur(x);
     return GROUPES_EFFET.map(function (g) {
       var xn = x.slice();
       g.idx.forEach(function (j) { xn[j] = M.moyenne[j]; });
@@ -1863,16 +1691,14 @@ __PWA_HEAD__
     }
     return '<div class="eu-diag">' + esc(txt) + '</div>' + (d.contre ? recoHtml(d) : '') + choix + cases;
   }
-  // Rang de l’équipe dans le classement de son championnat, affiché sous son nom sur la carte du match (rien si inconnu)
+  // Rang sous le nom de l’équipe sur la carte du match : groupe de la Ligue des nations, ou classement de son championnat (rien si inconnu)
   function rangHtml(nom) {
+    var gd = groupeDe(nom);
+    if (gd) return '<span class="equipe-rang">' + (gd.ligne.rang === 1 ? '1er' : gd.ligne.rang + 'e') + ' sur ' + gd.groupe.classement.length + ' · groupe ' + esc(gd.groupe.id) + '</span>';
     var t = trouverEquipe(nom);
-    if (t && t.ligue === 'SEL') {
-      var gd = groupeDe(t.equipe);
-      return gd ? '<span class="equipe-rang">' + (gd.ligne.rang === 1 ? '1er' : gd.ligne.rang + 'e') + ' sur ' + gd.groupe.classement.length + ' · groupe ' + esc(gd.groupe.id) + '</span>' : '';
-    }
     var r = t && rangClassement(t);
     if (!r) return '';
-    return '<span class="equipe-rang">' + (r.rang === 1 ? '1er' : r.rang + 'e') + ' sur ' + r.n + ' en ' + esc(t.ligue_nom || t.ligue).replace(/ ([^ ]*)$/, ' $1') + '</span>';
+    return '<span class="equipe-rang">' + (r.rang === 1 ? '1er' : r.rang + 'e') + ' sur ' + r.n + ' en ' + esc(t.ligue_nom || t.ligue).replace(/ ([^ ]*)$/, ' $1') + '</span>';
   }
   function europeEquipeHtml(nomAffiche, t, uid) {
     var cle0 = nomCanonique(nomAffiche), s = lireEurope()[cle0] || {};
@@ -1977,47 +1803,6 @@ __PWA_HEAD__
     render();
     document.querySelectorAll('details.europe-details, details.info').forEach(function (d) { if (ouverts[d.getAttribute('data-cle')]) d.setAttribute('open', ''); });
   }
-  // ---------- Équipes nationales (estimation) : chiffres, derniers matchs et notes
-  function estSelection(m) {
-    var h = trouverEquipe(m.domicile), a = trouverEquipe(m.exterieur);
-    return !!h && !!a && h.ligue === 'SEL' && a.ligue === 'SEL';
-  }
-  function dateCourte(iso, annee) {
-    var g = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-    if (!g) return String(iso || '');
-    return new Date(Number(g[1]), Number(g[2]) - 1, Number(g[3])).toLocaleDateString('fr-FR', annee ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
-  }
-  function derniersSelectionHtml(liste) {
-    if (!liste || !liste.length) return '<p class="hint">Aucun match enregistré.</p>';
-    return '<table class="sel-matchs"><tbody>' + liste.map(function (x) {
-      var cls = { V: 'v', N: 'n', D: 'd' }[x.res] || 'n';
-      return '<tr><td class="gauche">' + esc(dateCourte(x.date)) + '</td>' +
-        '<td class="gauche">' + esc(x.adv) + ' <span class="hint">(' + esc(x.lieu) + ')</span><br><span class="hint">' + esc(x.tournoi) + '</span></td>' +
-        '<td>' + esc(x.score) + '</td><td><span class="res-chip ' + cls + '">' + esc(x.res) + '</span></td></tr>';
-    }).join('') + '</tbody></table>';
-  }
-  function ficheSelectionsHtml(m) {
-    var h = trouverEquipe(m.domicile), a = trouverEquipe(m.exterieur);
-    var sm = (S.selections && S.selections.matchs) || {};
-    var sh = sm[h.equipe] || {}, sa = sm[a.equipe] || {};
-    var vh = h.vec, va = a.vec;
-    function ligne(nom, x, y) {
-      return '<tr><td class="gauche">' + esc(nom) + '</td><td>' + esc(x) + '</td><td>' + esc(y) + '</td></tr>';
-    }
-    return '<div class="scroll"><table class="sel-tab"><thead><tr><th class="gauche">Indicateur</th><th>' + esc(h.equipe) + '</th><th>' + esc(a.equipe) + '</th></tr></thead><tbody>' +
-      ligne('Niveau Elo', String(Math.round(vh.elo)), String(Math.round(va.elo))) +
-      ligne('Forme, 5 derniers matchs (points par match)', fr(vh.forme, 1), fr(va.forme, 1)) +
-      ligne('Buts marqués / encaissés par match, 10 derniers', fr(vh.gf, 1) + ' / ' + fr(vh.ga, 1), fr(va.gf, 1) + ' / ' + fr(va.ga, 1)) +
-      ligne('Victoires, 20 derniers matchs dans ce rôle', pc(vh.dW, 0), pc(va.eW, 0)) +
-      ligne('Dernier match joué', dateCourte(sh.derniere, true), dateCourte(sa.derniere, true)) +
-      '</tbody></table></div>' +
-      '<p class="hint">Victoires : ' + esc(h.equipe) + ' à domicile, ' + esc(a.equipe) + ' à l’extérieur. Buts et victoires sont lissés vers la moyenne quand une équipe a peu de matchs.</p>' +
-      '<p class="sous-titre">' + esc(h.equipe) + '</p>' + derniersSelectionHtml(sh.derniers) +
-      '<p class="sous-titre">' + esc(a.equipe) + '</p>' + derniersSelectionHtml(sa.derniers) +
-      '<p class="hint">V : victoire · N : nul · D : défaite. Les matchs amicaux comptent comme les autres.</p>' +
-      '<p class="hint">Repos et charge ne sont pas pris en compte pour les sélections : elles jouent peu, et ces valeurs ne disent rien de leur état. Tirs, corners et cartons ne sont pas disponibles : même traitement.</p>' +
-      '<p class="hint">Les coefficients viennent du modèle des clubs, qui n’a pas encore été testé sur des matchs de sélections passés. Données arrêtées au ' + esc(dateFr(S.selections && S.selections.asof)) + '.</p>';
-  }
   // ---------- Ligue des nations : classement des groupes des sélections (ligue A, quatre groupes)
   function groupeDe(nom) {
     var gs = (S.selections && S.selections.groupes) || [];
@@ -2057,8 +1842,7 @@ __PWA_HEAD__
   }
   function matchHtml(m, estSurprise, repere, fige, ctx) {
     var p = m.proba || {};
-    var sel = estSelection(m);
-    var grp = sel ? groupeHtml(m.domicile, m.exterieur) : '';
+    var grp = groupeHtml(m.domicile, m.exterieur);
     // Un match sans données n'a jamais de pronostic du modèle : le choix de l'utilisateur n'en est pas un
     var pick = m.sansDonnee ? '' : (m.modele || m.pronostic || '');
     var jeu = m.pronostic || '';
@@ -2080,23 +1864,22 @@ __PWA_HEAD__
     var surprise = pubM && pubM.issue === out && ((p[fav] || 0) - (p[out] || 0)) >= 0.3 ? pubM : null;
     var pickModele = m.modele || pick;
     var euZone = (m.proba && !fige) ? '<div class="eu-zone" data-eu="' + esc(JSON.stringify({ d: m.domicile, e: m.exterieur, p: { '1': p['1'] || 0, 'N': p['N'] || 0, '2': p['2'] || 0 }, pick: pickModele })) + '">' + europeLigneHtml(m, pickModele) + '</div>' : '';
-    var euPanel = (m.proba && !fige && !sel) ? europePanelHtml(m) : '';
-    var det = sel ? ficheSelectionsHtml(m) : (m.source === 'hypothese' ? '' : comparaison(m));
+    var euPanel = (m.proba && !fige) ? europePanelHtml(m) : '';
+    var det = comparaison(m);
     // Informations du match, repliées une par une : on clique sur une ligne pour la lire
     var infos = [];
     if (repere) infos.push({ ton: 'absence', titre: 'Absence clé chez ' + repere.nom, corps: 'Le nul devient plausible. Double conseillé : ' + (repere.fav === '1' ? '1 et N' : 'N et 2') + ' (couvre ' + pc(repere.couvre, 0) + ').' });
     if (surprise) infos.push({ ton: 'surprise', titre: 'Surprise du jour', corps: 'Le favori à ' + pc(favori, 0) + ' a perdu (' + esc(surprise.score) + ').' });
-    else if (favori >= 0.6 && !sel) infos.push({ ton: 'mefiance', titre: 'Méfiance : favori à ' + pc(favori, 0), corps: 'Il perd environ 1 fois sur 4 dans cette situation.' + (m.ligue === 'UE' ? ' Écart de niveau entre deux championnats : estimation, moins sûre.' : '') });
+    else if (favori >= 0.6) infos.push({ ton: 'mefiance', titre: 'Méfiance : favori à ' + pc(favori, 0), corps: 'Il perd environ 1 fois sur 4 dans cette situation.' });
     var raisonHtml = explicationMatch(m) || (m.raison ? '<p>' + esc(m.raison) + '</p>' : '');
     var typeTxt = typeGrilleTexte(m, ctx);
     if (raisonHtml || typeTxt) infos.push({ ton: 'raison', titre: 'Pourquoi ce pronostic', corps: raisonHtml + (typeTxt ? '<p>' + typeTxt + '</p>' : ''), html: true });
     if (m.alertes && m.alertes.length) infos.push({ ton: 'absences', titre: 'Absences signalées (' + m.alertes.length + ')', corps: alertesHtml(m.alertes, suivi.nouvelles), html: true });
-    if (m.hypothese_texte) infos.push({ ton: 'hypothese', titre: 'Hypothèse', corps: m.hypothese_texte });
-    if (det) infos.push({ ton: 'stats', titre: sel ? 'Chiffres des deux sélections' : 'Statistiques des deux équipes', corps: det, html: true });
+    if (det) infos.push({ ton: 'stats', titre: 'Statistiques des deux équipes', corps: det, html: true });
     var infosHtml = infos.length ? '<div class="infos">' + infos.map(function (i) { return '<details class="info info-' + i.ton + '" data-cle="' + esc(clePaire(m.domicile, m.exterieur) + '|' + i.ton) + '"><summary>' + esc(i.titre) + '</summary><div class="info-corps">' + (i.html ? i.corps : esc(i.corps)) + '</div></details>'; }).join('') + '</div>' : '';
     return '<article class="match' + (suivi.nouvelles ? ' nouveau' : '') + '" data-source="' + esc(m.source || '') + '">' +
       '<div class="match-top"><span class="match-num">' + esc(m.n) + '</span><span class="match-ligue">' + esc(m.ligue_nom || m.ligue || '') + '</span>' +
-      (SOURCE_TAG[m.source] || SOURCE_TAG.aucune) + (suivi.nouvelles ? '<span class="tag nouveau-tag">Nouveau</span>' : '') + (estSurprise ? '<span class="tag surprise-tag">Match surprise</span>' : '') + (repere ? '<span class="tag absence-tag">Absence clé</span>' : '') + (m.proba && equilibre(m.proba) ? '<span class="tag">Match équilibré</span>' : '') + (sel ? '<span class="tag hyp">Estimation</span>' : '') + '</div>' +
+      (SOURCE_TAG[m.source] || SOURCE_TAG.aucune) + (suivi.nouvelles ? '<span class="tag nouveau-tag">Nouveau</span>' : '') + (estSurprise ? '<span class="tag surprise-tag">Match surprise</span>' : '') + (repere ? '<span class="tag absence-tag">Absence clé</span>' : '') + (m.proba && equilibre(m.proba) ? '<span class="tag">Match équilibré</span>' : '') + '</div>' +
       '<div class="match-equipes"><div class="equipe"><span class="equipe-role">Domicile</span><span class="equipe-nom">' + esc(m.domicile) + '</span>' + rangHtml(m.domicile) + '</div>' +
       '<span class="vs">contre</span>' +
       '<div class="equipe ext"><span class="equipe-role">Extérieur</span><span class="equipe-nom">' + esc(m.exterieur) + '</span>' + rangHtml(m.exterieur) + '</div></div>' +
@@ -2162,7 +1945,6 @@ __PWA_HEAD__
     var matchs = res.matchs || [];
     var nDoubles = matchs.filter(function (m) { return typeDe(m.pronostic) === 'Double'; }).length;
     var nTriples = matchs.filter(function (m) { return typeDe(m.pronostic) === 'Triple'; }).length;
-    var nHyp = matchs.filter(function (m) { return m.source === 'hypothese'; }).length;
     var statut = g.verrouillee ? 'Verrouillée le ' + dateHeureFr(g.verrouillee_le) : 'Non verrouillée · données jusqu’au ' + dateFr(S.derniere);
     var actions = '<div class="actions"><button type="button" class="btn primary" data-act="csv">Enregistrer le fichier (CSV)</button>' +
       '<button type="button" class="btn" data-act="copier">Copier le texte</button>' +
@@ -2176,7 +1958,6 @@ __PWA_HEAD__
       '<div class="kpi"><span class="label">Prix</span><strong>' + (matchs.length ? '×' + prixDe(matchs) : '—') + '</strong></div>' +
       '<div class="kpi"><span class="label">Doubles · triples</span><strong>' + nDoubles + ' · ' + nTriples + '</strong></div></div>' +
       (g.cloture ? '<p class="hint">Clôture : ' + esc(dateHeureFr(g.cloture)) + (grilleOuverte(g) ? '. La grille reste à jour jusqu’à cette heure, puis elle se verrouille seule.' : '. Elle est close.') + '</p>' : '') +
-      (nHyp ? '<p class="hint">' + nHyp + ' match(es) sur hypothèse : leur probabilité repose sur une estimation, pas sur des données (voir l’onglet Méthode).</p>' : '') +
       (g.validite ? '<p class="hint">Validation : ' + esc(g.validite) + '</p>' : '') +
       '<p class="hint">Probabilité de la grille complète : produit des probabilités retenues pour chaque match.</p>' + actions,
       '<span class="etat ' + (g.verrouillee ? 'ok' : 'warn') + '">' + esc(statut) + '</span>');
@@ -2186,7 +1967,7 @@ __PWA_HEAD__
     var copie = S.texteCopie ? zone('info', 0, 'Texte de la grille', '<p class="hint">Maintiens le doigt sur le texte, puis choisis « Tout sélectionner », puis « Copier ».</p>' +
       '<textarea class="txtin" readonly style="box-sizing:border-box;min-height:240px;line-height:1.5">' + esc(S.texteCopie) + '</textarea>') : '';
     var pronostics = matchs.length ? zone('info', 3, 'Pronostics match par match', '<div class="matchs-liste">' + cartesMatchs(matchs, g.verrouillee) + '</div>', legendeHtml()) : '';
-    var methodeCalcul = g.note ? zone('neutre', 0, 'Méthode de calcul', '<p class="hint">' + esc(g.note) + '</p>') : '';
+    var methodeCalcul = zone('neutre', 0, 'Méthode de calcul', '<p class="hint">' + esc((g.verrouillee && g.note) ? g.note : NOTE_METHODE) + '</p>');
     return haut + avert +
       zone('info', 1, 'Mes grilles', '<div class="tuiles">' + gs.map(function (x) { return tuile(x, x.id === g.id); }).join('') + '</div>', nouvelleBtn) +
       fiche + copie + erreurs + pronostics + methodeCalcul + sauvegardeHtml(4) + europeEnregistreesHtml();
@@ -2282,30 +2063,7 @@ __PWA_HEAD__
   function resultHtml() {
     if (!S.dom || !S.ext) return note('Choisis une équipe à domicile et une équipe à l’extérieur dans le tableau ci-dessous.');
     if (S.dom === S.ext) return note('Choisis deux équipes différentes.');
-    var h = findTeam(S.dom), a = findTeam(S.ext);
-    if (!h || !a) return note('Données indisponibles pour ces équipes.');
-    var r = calculMatch(h, a);
-    if (r.erreur) return note(r.erreur);
-    var p = r.p, best = 'H';
-    if (p.D >= p.H && p.D >= p.A) best = 'D';
-    else if (p.A > p.H && p.A >= p.D) best = 'A';
-    var favTxt = pourquoiMatch(h, a, r, best);
-    var avert = r.cross
-      ? '<div class="notice"><strong>Estimation très approximative.</strong> Notes des championnats : ' + esc(h.ligue_nom) + ' ' + String(r.nh).replace('.', ',') + '/100 et ' + esc(a.ligue_nom) + ' ' + String(r.na).replace('.', ',') + '/100, soit un écart de ' + String(r.gap).replace('-', '−') + ' points Elo. Les statistiques de l’équipe du championnat le plus faible sont ramenées à l’échelle du plus fort. Ce calcul entre championnats n’a jamais été testé : les notes sont une estimation.</div>'
-      : '';
-    return '<span class="label">' + (r.cross ? esc(h.ligue_nom) + ' contre ' + esc(a.ligue_nom) : esc(h.ligue_nom)) + '</span>' +
-      '<h3 class="match-titre">' + esc(h.equipe) + ' – ' + esc(a.equipe) + '</h3>' +
-      '<div class="kpis kpis3">' +
-        '<div class="kpi k1' + (best === 'H' ? ' is-fav' : '') + '"><span class="label">Victoire ' + esc(h.equipe) + '</span><strong>' + pc(p.H) + '</strong></div>' +
-        '<div class="kpi kN' + (best === 'D' ? ' is-fav' : '') + '"><span class="label">Match nul</span><strong>' + pc(p.D) + '</strong></div>' +
-        '<div class="kpi k2' + (best === 'A' ? ' is-fav' : '') + '"><span class="label">Victoire ' + esc(a.equipe) + '</span><strong>' + pc(p.A) + '</strong></div>' +
-      '</div>' +
-      barreHtml(p.H, p.D, p.A) +
-      '<p class="raison">' + favTxt + '</p>' +
-      '<p class="hint">Statistiques seules, sans cotes. Ce calcul ne garantit rien.</p>' +
-      alertesHtml(alertesAbsences(h, a)) +
-      avert +
-      '<details class="more" open><summary>Statistiques des deux équipes</summary>' + duelTable(h, a) + '</details>';
+    return resultatMatch(findTeam(S.dom), findTeam(S.ext));
   }
   function duelTable(h, a) {
     function row(label, vh, va) { return '<tr><td>' + esc(label) + '</td><td class="txt">' + esc(vh) + '</td><td class="txt">' + esc(va) + '</td></tr>'; }
@@ -2319,7 +2077,6 @@ __PWA_HEAD__
       row('Cartons, 10 derniers', fr(h.cartons, 1), fr(a.cartons, 1)) +
       row('Jours depuis le dernier match', h.jours_depuis_dernier_match, a.jours_depuis_dernier_match) +
       row('Matchs sur 30 jours', h.matchs_30_jours, a.matchs_30_jours) +
-      row('Elo (rang dans son championnat)', h.elo + ' (' + h.rang_elo_dans_le_championnat + 'e)', a.elo + ' (' + a.rang_elo_dans_le_championnat + 'e)') +
       '</tbody></table></div>';
   }
   function tableHtml() {
@@ -2349,44 +2106,26 @@ __PWA_HEAD__
   }
 
   // ---------- Affichage : statistiques et méthode
-  function notesZone(num) {
-    var ns = (S.stats && S.stats.notes) || [];
-    if (!ns.length) return '';
-    return zone('info', num, 'Notes des championnats sur 100',
-      '<p class="hint">Classement estimé du niveau de chaque championnat, pas une mesure : les données ne relient pas les championnats entre eux. 1 point de note sur 100 = 4 points Elo d’écart entre deux championnats.</p>' +
-      '<div class="scroll"><table><thead><tr><th>Championnat</th><th class="txt">Note /100</th></tr></thead><tbody>' +
-      ns.map(function (n) { return '<tr><td>' + esc(n.nom) + '</td><td class="txt">' + (n.note == null ? '—' : esc(n.note)) + '</td></tr>'; }).join('') +
-      '</tbody></table></div>');
-  }
   function viewStats() {
     var s = S.stats;
     if (!s) return note('Les statistiques ne sont pas encore enregistrées.');
-    // Une carte par méthode : quatre indicateurs, lisibles sur téléphone comme sur ordinateur
+    // Une carte par méthode : erreur et précision sur les matchs de la saison en cours, chacun prévu avant son coup d’envoi
     var comp = (s.comparaison || []).map(function (c) {
       return '<article class="methode-carte"><h3>' + esc(c.nom) + '</h3><div class="kpis">' +
-        '<div class="kpi"><span class="label">Erreur, matchs de test</span><strong>' + fr(c.erreur_test, 4) + '</strong></div>' +
-        '<div class="kpi"><span class="label">Précision, matchs de test</span><strong>' + (c.precision_test == null ? '—' : fr(c.precision_test, 1) + ' %') + '</strong></div>' +
-        '<div class="kpi"><span class="label">Erreur 2026-27</span><strong>' + (c.erreur_recent == null ? '—' : fr(c.erreur_recent, 4)) + '</strong></div>' +
-        '<div class="kpi"><span class="label">Précision 2026-27</span><strong>' + (c.precision_recent == null ? '—' : fr(c.precision_recent, 1) + ' %') + '</strong></div>' +
+        '<div class="kpi"><span class="label">Erreur (log-loss)</span><strong>' + fr(c.erreur, 4) + '</strong></div>' +
+        '<div class="kpi"><span class="label">Précision</span><strong>' + (c.precision == null ? '—' : fr(c.precision, 1) + ' %') + '</strong></div>' +
         '</div></article>';
     }).join('');
     var base = (s.base_stats || []).map(function (b) {
       return '<tr><td>' + esc(b.nom) + '</td><td>' + nb(b.n) + '</td><td>' + fr(b.H, 1) + '</td><td>' + fr(b.D, 1) + '</td><td>' + fr(b.A, 1) + '</td></tr>';
     }).join('');
-    var top = (s.top_equipes || []).map(function (t) {
-      return '<li><strong>' + esc(t.nom) + '</strong> : ' + t.equipes.map(function (e) { return esc(e); }).join(', ') + '</li>';
-    }).join('');
-    var notes = notesZone(2);
-    var n3 = notes ? 3 : 2, n4 = notes ? 4 : 3;
     return zone('info', 1, 'Qualité des prédictions',
-      '<p class="hint">Erreur : plus elle est basse, mieux c’est. Précision : part des matchs où le pronostic était juste. Chaque méthode a été testée sur des matchs qu’elle n’a pas vus pendant son calibrage.</p>' +
+      '<p class="hint">Erreur : plus elle est basse, mieux c’est. Précision : part des matchs où le résultat le plus probable s’est réalisé. Chaque match est prévu avec un modèle entraîné seulement sur les matchs joués avant lui.</p>' +
       '<div class="methodes">' + comp + '</div>' +
-      '<p class="hint">Test : ' + nb(s.n_matchs_test) + ' matchs (2024-25 et 2025-26) ; 2026-27 : ' + nb(s.n_matchs_recent) + ' matchs joués jusqu’au ' + esc(dateFr(S.derniere)) + '. Ces tests ne portent que sur des matchs d’un même championnat.</p>') +
-      notes +
-      zone('info', n3, 'Résultats par championnat', '<p class="hint">Fréquence de chaque issue sur ' + esc(s.periode_stats) + '.</p>' +
+      '<p class="hint">Test : ' + nb(s.n_matchs) + ' matchs de la saison ' + esc(s.periode) + ', à partir du ' + esc(dateFr(s.premiere_date)) + '. Ces tests ne portent que sur des matchs d’un même championnat.</p>') +
+      zone('info', 2, 'Résultats par championnat', '<p class="hint">Fréquence de chaque issue sur la saison en cours : ' + esc(s.periode) + '.</p>' +
         '<div class="scroll"><table><thead><tr><th>Championnat</th><th>Matchs</th><th>1</th><th>N</th><th>2</th></tr></thead><tbody>' + base + '</tbody></table></div>') +
-      zone('info', n4, 'Équipes les plus fortes (Elo)', '<p class="hint">Classement à la fin des données, dans chaque championnat. Ces classements ne se comparent pas d’un championnat à l’autre.</p><ul class="list">' + top + '</ul>') +
-      zone('info', n4 + 1, 'Ligue des nations : ligue A', groupesStatsHtml());
+      zone('info', 3, 'Ligue des nations : ligue A', groupesStatsHtml());
   }
   function viewMethode() {
     return '<div class="method">' +
@@ -2396,49 +2135,49 @@ __PWA_HEAD__
         '<ul><li><span class="puce p1">1</span> victoire à domicile, <span class="puce pN">N</span> match nul, <span class="puce p2">2</span> victoire à l’extérieur.</li>' +
         '<li><span class="etat ok">Verrouillée</span> grille figée : ses valeurs ne changent plus.</li>' +
         '<li><span class="etat warn">À jour</span> grille qui suit les données jusqu’à sa clôture.</li>' +
-        '<li><span class="etat hyp">Hypothèse</span> club hors des 16 championnats suivis : une estimation.</li>' +
         '<li><span class="etat bad">À vérifier</span> erreur ou information manquante.</li></ul>', true) +
       section('L’onglet Match',
-        '<ul><li>Tu choisis l’équipe à domicile et l’équipe à l’extérieur dans le tableau, parmi les 16 championnats.</li>' +
-        '<li>Entre deux équipes d’un même championnat, le calcul utilise les 25 statistiques des deux équipes, dont l’écart de classement Elo.</li>' +
-        '<li>Entre deux championnats, les statistiques de l’équipe du championnat le plus faible sont ramenées à l’échelle du plus fort : ses écarts à la moyenne de son championnat sont réduits dans le rapport entre les deux notes, puis recentrés sur la moyenne du championnat le plus fort. Les statistiques de l’équipe du championnat le plus fort ne changent pas. Ensuite, l’écart de niveau s’ajoute à l’écart Elo : 1 point de note sur 100 = 4 points Elo. Le classement des championnats est une estimation.</li></ul>', false) +
+        '<ul><li>Tu choisis l’équipe à domicile et l’équipe à l’extérieur dans le tableau, parmi les 16 championnats suivis.</li>' +
+        '<li>Deux équipes d’un même championnat : le calcul utilise les 24 variables des deux équipes (liste ci-dessous).</li>' +
+        '<li>Deux équipes de championnats différents, ou une équipe hors des 16 championnats : pas de prévision. Le match reste sans pronostic, et tu choisis ton pronostic à la main.</li></ul>', false) +
+      section('Le modèle',
+        '<p>Un modèle de régression logistique à trois issues, entraîné sur les matchs joués de la saison en cours' +
+        (S.modele && S.modele.matchs_entrainement ? ' (' + nb(S.modele.matchs_entrainement) + ' matchs)' : '') +
+        '. Il n’utilise aucune cote.</p>', false) +
       section('Les grilles',
         '<ul><li>Une grille se crée avec ses matchs, au format Loto Foot 7, 8, 12 ou 15 : tu saisis les équipes, ou tu importes un fichier CSV (même format que celui que l’application enregistre). Le format est reconnu tout seul. L’aperçu se remplit tout seul.</li>' +
-        '<li>En ligne, « Charger la grille publiée » remplit le formulaire avec la grille ouverte la plus proche de sa clôture, reprise de ruedesjoueurs.com (seule la liste des matchs est reprise, ni pronostics ni cotes). Si plusieurs grilles sont ouvertes, tu choisis celle que tu veux. Une grille enregistrée reste à jour jusqu’à sa clôture, puis elle se verrouille seule. Les équipes hors des 16 championnats suivis sont calculées par hypothèse (voir plus bas).</li>' +
+        '<li>En ligne, « Charger la grille publiée » remplit le formulaire avec la grille ouverte la plus proche de sa clôture, reprise de ruedesjoueurs.com (seule la liste des matchs est reprise, ni pronostics ni cotes). Si plusieurs grilles sont ouvertes, tu choisis celle que tu veux. Une grille enregistrée reste à jour jusqu’à sa clôture, puis elle se verrouille seule. Les matchs sans prévision restent dans la grille (voir plus bas).</li>' +
         '<li>Doubles et triples : tu choisis leur nombre. L’application les place là où ils rapportent le plus de probabilité, en comparant toutes les possibilités. Prix : ×2 par double, ×3 par triple.</li>' +
         '<li>Une grille non verrouillée reste à jour : ses probabilités sont recalculées à chaque mise à jour des données. Une fois verrouillée, elle garde ses valeurs et ne change plus.</li>' +
         '<li>Enregistrement : chaque grille peut être enregistrée en fichier CSV, à ouvrir dans un tableur. Sur téléphone, le menu d’envoi s’ouvre (« Enregistrer dans Fichiers », Mail, Messages…). « Copier le texte » copie la grille à coller ailleurs.</li>' +
         '<li>Les grilles sont gardées dans le navigateur de cet ordinateur. La sauvegarde (onglet Grille) crée un fichier à garder ailleurs, et à restaurer si besoin.</li></ul>', true) +
-      section('Les statistiques prises en compte',
-        '<ul><li>Victoires, nuls et défaites à domicile (équipe qui reçoit) et à l’extérieur, sur les 20 derniers matchs.</li>' +
-        '<li>Forme sur les 5 derniers matchs, et buts marqués et encaissés sur les 10 derniers.</li>' +
-        '<li>Tirs cadrés, corners et cartons sur les 10 derniers matchs.</li>' +
-        '<li>Jours de repos depuis le dernier match, nombre de matchs sur 30 jours.</li>' +
-        '<li>Classement Elo, calculé sur les résultats de chaque championnat.</li></ul>', false) +
+      section('Les 24 variables du modèle',
+        '<p>Elles sont calculées pour chaque équipe, sur les matchs de la saison en cours :</p>' +
+        '<ul><li>Victoires, nuls et défaites à domicile (équipe qui reçoit) et à l’extérieur, sur les 20 derniers matchs (6 variables).</li>' +
+        '<li>Forme sur les 5 derniers matchs, et buts marqués et encaissés sur les 10 derniers (6 variables).</li>' +
+        '<li>Tirs cadrés pour et contre, corners et cartons, sur les 10 derniers matchs (8 variables).</li>' +
+        '<li>Jours de repos depuis le dernier match, et nombre de matchs sur 30 jours (4 variables).</li></ul>', false) +
       section('D’où viennent les données',
-        '<p>Résultats et statistiques de match publiés par football-data.co.uk, pour 16 championnats, des saisons 2015-16 à 2026-27. Les coupes d’Europe ne sont pas couvertes, et les championnats qui ne figurent pas dans cette liste non plus, comme le championnat tchèque.</p>' +
+        '<p>Résultats et statistiques de match publiés par football-data.co.uk, pour 16 championnats. Seule la saison en cours sert au calcul : les saisons précédentes ne sont plus utilisées. Les coupes d’Europe ne sont pas couvertes, ni les championnats qui ne figurent pas dans cette liste.</p>' +
         '<p>' + esc(fraicheurDonnees()) + '.</p>', false) +
       section('Mises à jour',
         '<ul><li>Version en ligne : à chaque ouverture avec connexion, l’application récupère la dernière version de ses données et de son code. Sans connexion, elle garde la dernière version reçue et fonctionne hors ligne.</li>' +
         '<li>Version fichier (Lotofoot.html) : pas de mise à jour automatique. Pour une version plus récente, il faut remplacer le fichier.</li></ul>', false) +
-      section('Clubs hors des 16 championnats suivis',
-        '<p>Certaines grilles contiennent des clubs que l’application ne suit pas (Bodø/Glimt, LASK Linz, Slovan Bratislava, Slavia Prague, Dinamo Zagreb, Nordsjaelland). Elle leur attribue une hypothèse, signalée par « Hypothèse » :</p>' +
-        '<ul><li>Le niveau du championnat du club, estimé sur 100 : Norvège 47,5 ; Autriche 50 ; Slovaquie 37,5 ; Tchéquie 45 ; Croatie 40 ; Danemark 47,5.</li>' +
-        '<li>L’Elo du club : celui d’un club dominant de son championnat (3e meilleur club, d’après la relation observée dans les 16 championnats suivis), ou la moyenne entre ce niveau et la moyenne du championnat pour un club du haut de tableau.</li>' +
-        '<li>Les autres statistiques sont les moyennes de toutes les équipes suivies.</li></ul>' +
-        '<p>Ce sont des hypothèses, pas des données : les probabilités de ces matchs changent si le niveau supposé change. Le match indique le motif retenu pour chaque club.</p>', false) +
+      section('Matchs sans prévision',
+        '<p>Une équipe hors des 16 championnats suivis (coupe d’Europe, sélection nationale, championnat non suivi) n’a pas de prévision. Deux équipes de championnats différents n’en ont pas non plus : le modèle ne compare que des équipes d’un même championnat.</p>' +
+        '<p>Ces matchs restent dans la grille, sans pourcentage : tu choisis ton pronostic à la main (1, N ou 2).</p>', false) +
       section('Ce que montrent les tests',
-        '<p>Sur des matchs d’un même championnat, le modèle fait mieux que les probabilités moyennes de l’historique. Il n’a pas été testé sur des matchs entre championnats.</p>', false) +
+        '<p>Le modèle est évalué sur les matchs de la saison en cours : chaque match est prévu avec un modèle entraîné seulement sur les matchs joués avant lui, puis comparé aux fréquences de la saison (onglet Stats). Au début de saison, il y a peu de matchs : les chiffres bougent encore.</p>', false) +
       section('Limites',
         '<ul><li>Le Lotofoot ne tient compte que du score à la fin du temps réglementaire : prolongations et tirs au but ne comptent pas.</li>' +
-        '<li>Les absences connues du jour (buteurs, passeurs, blessés ou suspendus) entrent dans le calcul avec un malus limité. Les compositions d’équipe et les absences de dernière minute ne sont pas prises en compte.</li>' +
+        '<li>Le modèle n’utilise que la saison en cours : une équipe qui a peu joué est moins bien connue.</li>' +
+        '<li>Les absences connues du jour (buteurs, passeurs, blessés ou suspendus) sont signalées sur chaque match, sans changer les pourcentages. Les compositions d’équipe et les absences de dernière minute ne sont pas prises en compte.</li>' +
         '<li>Les gains ne sont pas estimés, car les rapports des grilles ne sont pas disponibles.</li>' +
         '<li>On ne sait pas quels pronostics les autres joueurs choisissent. Quand un pronostic est très choisi, le gain se partage entre plus de gagnants.</li></ul>', true) +
       section('Responsabilité',
         '<p>Un pronostic statistique ne garantit aucun gain. Le taux de redistribution d’un jeu de pronostics est inférieur à 100 %, donc l’espérance de gain est négative. Ne joue que ce que tu peux te permettre de perdre.</p>', true) +
       '</div>';
   }
-
   // ---------- Affichage : bilan d’observation (progression du modèle, écarts, prévisions)
   var MOIS_COURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var NOM_ISSUE = { H: 'Victoire à domicile', D: 'Match nul', A: 'Victoire à l’extérieur' };
@@ -2459,18 +2198,18 @@ __PWA_HEAD__
     if (e.haut < 0) return { tone: 'bad', texte: 'Dégradation nette' };
     return { tone: 'warn', texte: 'Pas de différence démontrée' };
   }
-  function conclusionBilan(vRef, vElo) {
-    if (vRef.tone === 'ok' && vElo.tone === 'ok') return 'Le modèle fait mieux que la référence neutre et que l’Elo seul.';
-    if (vRef.tone === 'ok' && vElo.tone === 'warn') return 'Le modèle fait mieux que la référence neutre, mais pas de façon démontrée mieux que l’Elo seul : pour l’instant, les autres statistiques n’ajoutent pas de gain mesurable.';
-    if (vRef.tone === 'ok' && vElo.tone === 'bad') return 'Le modèle fait mieux que la référence neutre, mais moins bien que l’Elo seul sur cette période.';
-    return 'L’avance du modèle sur la référence neutre n’est pas encore démontrée.';
+  function conclusionBilan(vRef) {
+    if (vRef.tone === 'ok') return 'Le modèle fait mieux que la référence neutre (les fréquences observées) sur cette période.';
+    if (vRef.tone === 'bad') return 'Le modèle fait moins bien que la référence neutre sur cette période.';
+    if (vRef.tone === 'warn') return 'Pas de différence démontrée avec la référence neutre pour l’instant.';
+    return 'L’échantillon est encore trop petit pour conclure.';
   }
   // Avance cumulée, à partir de 100 matchs joués (les toutes premières journées sont trop peu nombreuses)
   function progression(semaines) {
     var cumul = 0, out = [];
     (semaines || []).forEach(function (s) {
       cumul += s.matchs;
-      if (cumul >= 100) out.push({ lab: s.semaine, m: s.competence_cumulee, e: 1 - s.log_loss_elo_cumule / s.log_loss_reference_cumule });
+      if (cumul >= 100) out.push({ lab: s.semaine, m: s.competence_cumulee });
     });
     return out;
   }
@@ -2478,28 +2217,27 @@ __PWA_HEAD__
     if (pts.length < 2) return '<p class="hint">Pas encore assez de journées pour tracer la progression.</p>';
     var W = 360, H = 210, L = 46, R = 14, T = 14, B = 34;
     var vals = [0];
-    pts.forEach(function (p) { vals.push(p.m, p.e); });
+    pts.forEach(function (p) { vals.push(p.m); });
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
     var marge = (max - min) * 0.15 || 0.01;
     var lo = min - marge, hi = max + marge;
     function X(i) { return L + (W - L - R) * i / (pts.length - 1); }
     function Y(v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); }
-    function courbe(cle) {
-      return pts.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p[cle]).toFixed(1); }).join(' ');
+    function courbe() {
+      return pts.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p.m).toFixed(1); }).join(' ');
     }
-    return '<svg class="graphique" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Avance cumulée du modèle et de l’Elo seul sur la référence neutre, semaine par semaine">' +
+    return '<svg class="graphique" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Avance cumulée du modèle sur la référence neutre, semaine par semaine">' +
       '<line class="axe-zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '"></line>' +
       '<text class="axe-txt" x="' + (L - 6) + '" y="' + (Y(0) + 4).toFixed(1) + '" text-anchor="end">0 %</text>' +
       '<text class="axe-txt" x="' + (L - 6) + '" y="' + (Y(max) + 4).toFixed(1) + '" text-anchor="end">' + esc(pc(max, 0)) + '</text>' +
-      '<polyline class="courbe-elo" points="' + courbe('e') + '"></polyline>' +
-      '<polyline class="courbe-modele" points="' + courbe('m') + '"></polyline>' +
+      '<polyline class="courbe-modele" points="' + courbe() + '"></polyline>' +
       pts.map(function (p, i) {
         return '<circle class="point-modele" cx="' + X(i).toFixed(1) + '" cy="' + Y(p.m).toFixed(1) + '" r="3.5"></circle>';
       }).join('') +
       '<text class="axe-txt" x="' + L + '" y="' + (H - 10) + '">' + esc(jourCourt(pts[0].lab)) + '</text>' +
       '<text class="axe-txt" x="' + (W - R) + '" y="' + (H - 10) + '" text-anchor="end">' + esc(jourCourt(pts[pts.length - 1].lab)) + '</text>' +
       '</svg>' +
-      '<p class="legende-graph"><span class="trait trait-modele"></span> Modèle <span class="trait trait-elo"></span> Elo seul</p>';
+      '<p class="legende-graph"><span class="trait trait-modele"></span> Avance du modèle sur la référence neutre</p>';
   }
   function tableauProgression(semaines) {
     var cumul = 0, lignes = '';
@@ -2507,9 +2245,9 @@ __PWA_HEAD__
       cumul += s.matchs;
       if (cumul < 100) return;
       lignes += '<tr><td>' + esc(dateFr(s.semaine)) + '</td><td>' + nb(cumul) + '</td><td>' + esc(pc(s.precision_cumulee, 1)) + '</td><td>' +
-        esc(pcSigne(s.competence_cumulee)) + '</td><td>' + esc(pcSigne(1 - s.log_loss_elo_cumule / s.log_loss_reference_cumule)) + '</td></tr>';
+        esc(pcSigne(s.competence_cumulee)) + '</td></tr>';
     });
-    return '<div class="scroll"><table><thead><tr><th>Semaine (lundi)</th><th>Matchs joués</th><th>Précision</th><th>Modèle</th><th>Elo seul</th></tr></thead><tbody>' + lignes + '</tbody></table></div>';
+    return '<div class="scroll"><table><thead><tr><th>Semaine (lundi)</th><th>Matchs joués</th><th>Précision</th><th>Avance du modèle</th></tr></thead><tbody>' + lignes + '</tbody></table></div>';
   }
   // Prévu contre observé, pour chacune des trois issues
   function calibrationHtml(b) {
@@ -2573,7 +2311,7 @@ __PWA_HEAD__
     var b = S.bilan;
     if (!b || !b.resume) return zone('neutre', 1, 'Bilan d’observation', '<p class="hint">Le bilan n’est pas encore calculé.</p>');
     var r = b.resume, m = b.meta;
-    var vRef = verdictEcart(r.ecart_reference), vElo = verdictEcart(r.ecart_elo);
+    var vRef = verdictEcart(r.ecart_reference);
     var alerte = m.date_donnees !== S.derniere
       ? '<div class="notice">Ce bilan date du ' + esc(dateFr(m.date_donnees)) + ' : il sera recalculé à la prochaine mise à jour.</div>' : '';
     var ecarts = b.ecarts || [];
@@ -2585,13 +2323,12 @@ __PWA_HEAD__
       '<div class="kpis">' +
         '<div class="kpi kpi-grand"><span class="label">Précision : le résultat le plus probable s’est réalisé</span><strong>' + esc(pc(r.precision, 1)) + '</strong><span class="hint">Au hasard : 33 %.</span></div>' +
         '<div class="kpi"><span class="label">Erreur du modèle</span><strong>' + fr(r.log_loss, 3) + '</strong><span class="hint">log-loss, plus bas = mieux</span></div>' +
-        '<div class="kpi"><span class="label">Référence neutre</span><strong>' + fr(r.log_loss_reference, 3) + '</strong><span class="hint">Elo seul : ' + fr(r.log_loss_elo, 3) + '</span></div>' +
+        '<div class="kpi"><span class="label">Référence neutre</span><strong>' + fr(r.log_loss_reference, 3) + '</strong><span class="hint">fréquences observées</span></div>' +
       '</div>' +
       '<div class="verdicts">' +
         '<div class="verdict"><span class="label">Gain contre la référence neutre</span><strong>' + esc(signe(r.ecart_reference.moyenne, 3)) + '</strong><span class="hint">par match · ' + esc(intervalleTxt(r.ecart_reference)) + '</span><span class="etat ' + vRef.tone + '">' + esc(vRef.texte) + '</span></div>' +
-        '<div class="verdict"><span class="label">Gain contre l’Elo seul</span><strong>' + esc(signe(r.ecart_elo.moyenne, 3)) + '</strong><span class="hint">par match · ' + esc(intervalleTxt(r.ecart_elo)) + '</span><span class="etat ' + vElo.tone + '">' + esc(vElo.texte) + '</span></div>' +
       '</div>' +
-      '<p class="conclusion">' + esc(conclusionBilan(vRef, vElo)) + '</p>' +
+      '<p class="conclusion">' + esc(conclusionBilan(vRef)) + '</p>' +
       '<p class="hint">Un gain positif signifie que le modèle prévoit mieux. L’intervalle à 95 % indique si l’écart peut venir du hasard.</p>');
     var z2 = zone('info', 2, 'Progression journée après journée',
       '<p class="hint">Avance cumulée sur la référence neutre, à partir de 100 matchs joués. Plus la courbe monte, mieux le modèle prévoit.</p>' +
@@ -2644,119 +2381,20 @@ __PWA_HEAD__
     }).join('') + '</div>';
   }
 
-  // ---------- Recherche : un match quelconque, tapé par équipes, calculé comme l’onglet Match
-  var RECH_NIVEAUX = [['dominant', 'Club dominant de son championnat'], ['haut', 'Club du haut de tableau'], ['milieu', 'Club du milieu de tableau']];
-  function noteSaisie(texte) {
-    var n = parseFloat(String(texte == null ? '' : texte).replace(',', '.'));
-    return (isNaN(n) || n < 0 || n > 100) ? null : n;
-  }
-  // Elo estimé d’un club hors des données, selon son niveau dans son championnat (mêmes formules que les clubs hypothétiques)
-  function eloLibre(note, niveau) {
-    var dominant = 1668 + 2.4 * note, moyen = 1512 + 0.96 * note;
-    return Math.round(niveau === 'dominant' ? dominant : (niveau === 'haut' ? (dominant + moyen) / 2 : moyen));
-  }
-  // Club hors des données : championnat et niveau saisis, statistiques moyennes (comme les clubs hypothétiques)
-  function equipeLibre(texte, championnat, note, niveau, code) {
-    CHAMPIONNATS_HYPOTHESE[code] = { pays: championnat || 'Championnat saisi', note: note };
-    var vec = {}, moyen = vecMoyen();
-    Object.keys(moyen).forEach(function (k) { vec[k] = moyen[k]; });
-    vec.elo = eloLibre(note, niveau);
-    return {
-      ligue: code, pays: championnat || 'Championnat saisi',
-      ligue_nom: (championnat || 'Championnat saisi') + ' (hypothèse)',
-      equipe: texte.trim(), vec: vec, hypothese: true, niveau: niveau,
-      motif: 'club saisi par vous, hors des 16 championnats suivis : son niveau et son championnat sont des estimations.'
-    };
-  }
-  // L’équipe telle qu’elle est calculée : nos données, un club hypothétique connu, ou un club saisi
-  // (ecart : variation de la note du championnat, pour la sensibilité)
-  function equipeRecherche(cote, ecart) {
-    var s = S.rech[cote];
-    var t = trouverEquipe(s.texte);
-    if (t) return t;
-    var note = noteSaisie(s.note);
-    if (note === null) return null;
-    note = Math.max(0, Math.min(100, note + (ecart || 0)));
-    return equipeLibre(s.texte, s.championnat, note, s.niveau, 'LIBRE_' + cote + (ecart < 0 ? 'm' : (ecart > 0 ? 'p' : '')));
-  }
-  function lienRecherche(s) {
-    return 'https://duckduckgo.com/?q=' + encodeURIComponent(s.texte.trim() + ' ' + (s.championnat || '') + ' championnat classement');
-  }
-  function repereNotes() {
-    var ns = ((S.stats && S.stats.notes) || []).slice().sort(function (a, b) { return b.note - a.note; });
-    return ns.map(function (n) { return n.nom + ' ' + String(n.note).replace('.', ','); }).join(' · ');
-  }
-  function datalistEquipes() {
-    var equipes = S.equipes.slice().sort(function (a, b) { return (a.ligue_nom + ' ' + a.equipe).localeCompare(b.ligue_nom + ' ' + b.equipe); })
-      .map(function (t) { return '<option value="' + esc(t.equipe) + '">' + esc(t.ligue_nom) + '</option>'; });
-    var hyp = Object.keys(CLUBS_HYPOTHESE).map(function (n) {
-      return '<option value="' + esc(n) + '">' + esc(CHAMPIONNATS_HYPOTHESE[CLUBS_HYPOTHESE[n].ligue].pays) + ' (hypothèse)</option>';
-    });
-    return equipes.concat(hyp).join('');
-  }
-  // Un champ d’équipe ; sous lui, les champs du club hors des données (championnat, note, niveau, recherche)
-  function champRecherche(cote, libelle) {
-    var s = S.rech[cote];
-    return '<div class="rech-cote"><div class="field"><label for="rech-' + cote + '">' + libelle + '</label>' +
-      '<input id="rech-' + cote + '" class="txtin" type="text" list="liste-recherche" autocomplete="off" data-rech="' + cote + '" value="' + esc(s.texte) + '" placeholder="Ex. Sporting, Shakhtar Donetsk"></div>' +
-      '<div id="rech-libre-' + cote + '">' + libreHtml(cote) + '</div></div>';
-  }
-  function libreHtml(cote) {
-    var s = S.rech[cote];
-    if (!s.texte.trim()) return '';
-    var trouvee = trouverEquipe(s.texte);
-    if (trouvee) return '<p class="hint">Reconnue dans nos données : ' + esc(trouvee.ligue_nom) + '.</p>';
-    return '<div class="libre"><p class="libre-titre">Équipe hors de nos données</p>' +
-      '<p class="hint">Indiquez son championnat et son niveau. Le bouton ouvre une recherche sur Internet pour les trouver.</p>' +
-      '<div class="rech-champs">' +
-        '<div class="field"><label for="rech-champ-' + cote + '">Championnat</label><input id="rech-champ-' + cote + '" class="txtin" type="text" data-rech-champ="' + cote + '" value="' + esc(s.championnat) + '" placeholder="Ex. Ukraine"></div>' +
-        '<div class="field"><label for="rech-note-' + cote + '">Note du championnat, sur 100</label><input id="rech-note-' + cote + '" class="txtin" type="text" inputmode="decimal" data-rech-note="' + cote + '" value="' + esc(s.note) + '" placeholder="Ex. 42,5"></div>' +
-        '<div class="field"><label for="rech-niveau-' + cote + '">Niveau du club dans son championnat</label><select id="rech-niveau-' + cote + '" data-rech-niveau="' + cote + '">' +
-          RECH_NIVEAUX.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === s.niveau ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') +
-        '</select></div>' +
-      '</div>' +
-      '<div class="btns"><a id="rech-lien-' + cote + '" class="btn" href="' + lienRecherche(s) + '" target="_blank" rel="noopener">Chercher sur Internet</a></div>' +
-      '</div>';
-  }
-  // Saisie : seule la zone concernée est mise à jour, pour ne pas perdre le champ où l’on écrit
-  function rechercheSaisie(el, cote, quoi) {
-    var s = S.rech[cote];
-    if (!s) return;
-    if (quoi === 'texte') {
-      s.texte = el.value;
-      var zoneLibre = document.getElementById('rech-libre-' + cote);
-      if (zoneLibre) zoneLibre.innerHTML = libreHtml(cote);
-    } else if (quoi === 'champ') {
-      s.championnat = el.value;
-      var lien = document.getElementById('rech-lien-' + cote);
-      if (lien) lien.setAttribute('href', lienRecherche(s));
-    } else if (quoi === 'note') {
-      s.note = el.value;
-    } else if (quoi === 'niveau') {
-      s.niveau = el.value;
-    }
-    var resultat = document.getElementById('rech-resultat');
-    if (resultat) resultat.innerHTML = resultatRecherche();
-  }
-  // Même présentation que l’onglet Match : trois probabilités, favori, barre, détail des équipes de nos données
-  // ---------- Pourquoi ce pronostic : chaque groupe de variables du modèle pèse pour ou contre le favori.
+  // ---------- Recherche : un match tapé par équipes, calculé comme l’onglet Match (même championnat seulement)
+  // Pourquoi ce pronostic : chaque groupe de variables du modèle pèse pour ou contre le favori.
   // Contribution d’une variable = (coefficient de l’issue − coefficient moyen des trois issues) × valeur centrée réduite.
   var GROUPES_RAISON = [
-    { cle: 'elo', indices: [0] },
-    { cle: 'forme', indices: [7, 8] },
-    { cle: 'attaque', indices: [9, 11] },
-    { cle: 'defense', indices: [10, 12] },
-    { cle: 'tirs', indices: [17, 19] },
-    { cle: 'tirsConcedes', indices: [18, 20] },
-    { cle: 'repos', indices: [13, 14] },
-    { cle: 'charge', indices: [15, 16] }
+    { cle: 'forme', indices: [6, 7] },
+    { cle: 'attaque', indices: [8, 10] },
+    { cle: 'defense', indices: [9, 11] },
+    { cle: 'tirs', indices: [16, 18] },
+    { cle: 'tirsConcedes', indices: [17, 19] },
+    { cle: 'repos', indices: [12, 13] },
+    { cle: 'charge', indices: [14, 15] }
   ];
-  function phraseRaison(cle, h, a, f, x) {
+  function phraseRaison(cle, h, a, f) {
     var own = f === 'H' ? h : a, opp = f === 'H' ? a : h;
-    if (cle === 'elo') {
-      var e = Math.round(Math.abs(x[0]) * 100);
-      return (f === 'H') === (x[0] > 0) && e > 0 ? 'niveau supérieur (+' + e + ' points)' : null;
-    }
     if (cle === 'forme') return own.forme > opp.forme ? 'meilleure forme récente (' + fr(own.forme, 1) + ' contre ' + fr(opp.forme, 1) + ' points par match)' : null;
     if (cle === 'attaque') return own.gf > opp.gf ? 'attaque plus prolifique (' + fr(own.gf, 1) + ' contre ' + fr(opp.gf, 1) + ' buts par match)' : null;
     if (cle === 'defense') return own.ga < opp.ga ? 'défense plus solide (' + fr(own.ga, 1) + ' contre ' + fr(opp.ga, 1) + ' buts encaissés par match)' : null;
@@ -2766,11 +2404,15 @@ __PWA_HEAD__
     if (cle === 'charge') return own.load < opp.load ? 'moins de matchs ces 30 derniers jours (' + Math.round(own.load) + ' contre ' + Math.round(opp.load) + ')' : null;
     return null;
   }
+  // Issue la plus probable, avec les mêmes règles d’égalité que l’onglet Match
+  function issueFavorite(p) {
+    if (p.D >= p.H && p.D >= p.A) return 'D';
+    return (p.A > p.H && p.A >= p.D) ? 'A' : 'H';
+  }
   function pourquoiMatch(h, a, r, best) {
-    var p = r.p, M = S.modele, x = vecteurX(r.hv, r.av, r.gap);
+    var p = r.p, M = S.modele, x = vecteurX(r.hv, r.av);
     if (best === 'D') {
-      return 'Match nul le plus probable (' + pc(p.D) + ') : niveaux proches (écart Elo de ' + Math.round(Math.abs(x[0]) * 100) +
-        ' points) et formes comparables (' + fr(r.hv.forme, 1) + ' contre ' + fr(r.av.forme, 1) + ' points par match).';
+      return 'Match nul le plus probable (' + pc(p.D) + ') : les deux équipes se ressemblent (forme : ' + fr(r.hv.forme, 1) + ' contre ' + fr(r.av.forme, 1) + ' points par match).';
     }
     var f = best, nom = esc(f === 'H' ? h.equipe : a.equipe);
     var zj = x.map(function (v, j) { return (v - M.moyenne[j]) / M.echelle[j]; });
@@ -2783,17 +2425,12 @@ __PWA_HEAD__
     }).filter(function (g) { return g.net > 0.02; }).sort(function (u, v) { return v.net - u.net; });
     var phrases = [];
     groupes.forEach(function (g) {
-      var t = phrases.length < 2 ? phraseRaison(g.cle, r.hv, r.av, f, x) : null;
+      var t = phrases.length < 2 ? phraseRaison(g.cle, r.hv, r.av, f) : null;
       if (t) phrases.push(t);
     });
     var raisons = phrases.length ? phrases.join(' et ') : 'l’ensemble des statistiques penche légèrement de son côté';
     if (p[f] >= 0.5) return 'Nous pensons que <strong>' + nom + '</strong> va gagner (' + pc(p[f]) + ') : ' + raisons + '.';
     return '<strong>' + nom + '</strong> est le plus probable à gagner, sans favori net (' + pc(p[f]) + ') : ' + raisons + '.';
-  }
-  // Issue la plus probable, avec les mêmes règles d’égalité que l’onglet Match
-  function issueFavorite(p) {
-    if (p.D >= p.H && p.D >= p.A) return 'D';
-    return (p.A > p.H && p.A >= p.D) ? 'A' : 'H';
   }
   // Phrase en texte simple, pour les matchs d’une grille (enregistrée avec la grille)
   function texteRaison(h, a, r) {
@@ -2803,20 +2440,11 @@ __PWA_HEAD__
     if (!h || !a) return note('Données indisponibles pour ces équipes.');
     if (h.equipe === a.equipe) return note('Choisis deux équipes différentes.');
     var r = calculMatch(h, a);
+    if (r.horsChampionnat) return note('Ces deux équipes ne jouent pas dans le même championnat : pas de prévision pour ce match.');
     if (r.erreur) return note(r.erreur);
-    var p = r.p, best = 'H';
-    if (p.D >= p.H && p.D >= p.A) best = 'D';
-    else if (p.A > p.H && p.A >= p.D) best = 'A';
+    var p = r.p, best = issueFavorite(p);
     var favTxt = pourquoiMatch(h, a, r, best);
-    var avert = r.cross
-      ? '<div class="notice"><strong>Estimation très approximative.</strong> Notes des championnats : ' + esc(h.ligue_nom) + ' ' + String(r.nh).replace('.', ',') + '/100 et ' + esc(a.ligue_nom) + ' ' + String(r.na).replace('.', ',') + '/100, soit un écart de ' + String(r.gap).replace('-', '−') + ' points Elo. Les statistiques de l’équipe du championnat le plus faible sont ramenées à l’échelle du plus fort. Ce calcul entre championnats n’a jamais été testé : les notes sont une estimation.</div>'
-      : '';
-    var hypo = [h, a].filter(function (t) { return t.hypothese; }).map(function (t) {
-      return '<p class="hint">Hypothèse : ' + esc(texteHypothese(t)) + '</p>';
-    }).join('');
-    var details = (h.hypothese || a.hypothese) ? '' :
-      '<details class="more" open><summary>Statistiques des deux équipes</summary>' + duelTable(h, a) + '</details>';
-    return '<span class="label">' + (r.cross ? esc(h.ligue_nom) + ' contre ' + esc(a.ligue_nom) : esc(h.ligue_nom)) + '</span>' +
+    return '<span class="label">' + esc(h.ligue_nom) + '</span>' +
       '<h3 class="match-titre">' + esc(h.equipe) + ' – ' + esc(a.equipe) + '</h3>' +
       '<div class="kpis kpis3">' +
         '<div class="kpi k1' + (best === 'H' ? ' is-fav' : '') + '"><span class="label">Victoire ' + esc(h.equipe) + '</span><strong>' + pc(p.H) + '</strong></div>' +
@@ -2826,39 +2454,38 @@ __PWA_HEAD__
       barreHtml(p.H, p.D, p.A) +
       '<p class="raison">' + favTxt + '</p>' +
       '<p class="hint">Statistiques seules, sans cotes. Ce calcul ne garantit rien.</p>' +
-      alertesHtml(alertesAbsences(h, a)) + avert + hypo + details;
+      alertesHtml(alertesAbsences(h, a)) +
+      '<details class="more" open><summary>Statistiques des deux équipes</summary>' + duelTable(h, a) + '</details>';
   }
-  // Sensibilité : le niveau des championnats saisis vaut 5 points de plus ou de moins
-  function sensibiliteRecherche() {
-    var r = S.rech;
-    if (trouverEquipe(r.dom.texte) && trouverEquipe(r.ext.texte)) return '';
-    var resultats = [-5, 0, 5].map(function (ecart) {
-      var c = calculMatch(equipeRecherche('dom', ecart), equipeRecherche('ext', ecart));
-      return c.erreur ? null : c.p;
-    }).filter(function (p) { return p; });
-    if (resultats.length < 3) return '';
-    function plage(k) {
-      var v = resultats.map(function (p) { return p[k]; });
-      return pc(Math.min.apply(null, v)) + ' à ' + pc(Math.max.apply(null, v));
-    }
-    return '<p class="hint">Sensibilité : si le niveau du ou des championnats saisis vaut 5 points de plus ou de moins, ' +
-      '1 : ' + plage('H') + ' · N : ' + plage('D') + ' · 2 : ' + plage('A') + '.</p>';
+  function datalistEquipes() {
+    return S.equipes.slice().sort(function (a, b) { return (a.ligue_nom + ' ' + a.equipe).localeCompare(b.ligue_nom + ' ' + b.equipe); })
+      .map(function (t) { return '<option value="' + esc(t.equipe) + '">' + esc(t.ligue_nom) + '</option>'; }).join('');
+  }
+  function champRecherche(cote, libelle) {
+    var s = S.rech[cote];
+    return '<div class="field"><label for="rech-' + cote + '">' + libelle + '</label>' +
+      '<input id="rech-' + cote + '" class="txtin" type="text" list="liste-recherche" autocomplete="off" data-rech="' + cote + '" value="' + esc(s.texte) + '" placeholder="Ex. Sporting, Shakhtar Donetsk"></div>';
+  }
+  // Saisie : seule la zone des probabilités est mise à jour, pour ne pas perdre le champ où l’on écrit
+  function rechercheSaisie(el, cote) {
+    var s = S.rech[cote];
+    if (!s) return;
+    s.texte = el.value;
+    var resultat = document.getElementById('rech-resultat');
+    if (resultat) resultat.innerHTML = resultatRecherche();
   }
   function resultatRecherche() {
     var r = S.rech;
     if (!r.dom.texte.trim() || !r.ext.texte.trim()) return note('Tapez les deux équipes : les probabilités s’affichent ensuite.');
-    var manquantes = ['dom', 'ext'].filter(function (c) {
-      return !trouverEquipe(r[c].texte) && noteSaisie(r[c].note) === null;
-    }).map(function (c) { return r[c].texte.trim(); });
-    if (manquantes.length) return note('Indiquez la note du championnat de ' + manquantes.join(' et ') + ' pour calculer.');
-    return resultatMatch(equipeRecherche('dom', 0), equipeRecherche('ext', 0)) + sensibiliteRecherche();
+    var h = trouverEquipe(r.dom.texte), a = trouverEquipe(r.ext.texte);
+    if (!h || !a) return note('Équipe hors des 16 championnats suivis : pas de prévision pour ce match.');
+    return resultatMatch(h, a);
   }
   function viewRecherche() {
     if (!S.equipes.length) return note('Les équipes ne sont pas encore enregistrées.');
     return zone('info', 1, 'Chercher un match',
-        '<p class="hint">Tapez les deux équipes, comme pour une grille. Une équipe de nos 16 championnats est reconnue tout de suite. Une équipe d’un autre championnat se calcule par hypothèse, avec le niveau que vous indiquez.</p>' +
+        '<p class="hint">Tapez les deux équipes, comme pour une grille. Une prévision n’est calculée que pour deux équipes d’un même championnat parmi les 16 suivis.</p>' +
         '<div class="rech-grille">' + champRecherche('dom', 'Équipe à domicile (reçoit)') + champRecherche('ext', 'Équipe à l’extérieur') + '</div>' +
-        '<details class="more"><summary>Repères : notes des 16 championnats sur 100</summary><p class="hint">' + esc(repereNotes()) + '</p></details>' +
         '<datalist id="liste-recherche">' + datalistEquipes() + '</datalist>') +
       zone('ok', 2, 'Probabilités', '<div id="rech-resultat">' + resultatRecherche() + '</div>');
   }
@@ -3051,7 +2678,7 @@ __PWA_HEAD__
     var connus = 0, ok = 0;
     var reels = picks.filter(function (p) { return !p.m.sansDonnee; }).length;
     var lignes = picks.map(function (p) {
-      if (p.m.sansDonnee) return '<div style="border-left:4px solid var(--line);padding:6px 10px;margin-top:6px;border-radius:6px;background:var(--surface-2)"><span class="ligne-num">' + esc(p.m.n) + '</span> ' + esc(p.m.domicile) + ' – ' + esc(p.m.exterieur) + ' <span class="hint">· ' + (lireContre()[clePaire(p.m.domicile, p.m.exterieur)] ? 'ton choix ' + lireContre()[clePaire(p.m.domicile, p.m.exterieur)] : 'pas de pronostic') + ' (club hors de nos données)</span></div>';
+      if (p.m.sansDonnee) return '<div style="border-left:4px solid var(--line);padding:6px 10px;margin-top:6px;border-radius:6px;background:var(--surface-2)"><span class="ligne-num">' + esc(p.m.n) + '</span> ' + esc(p.m.domicile) + ' – ' + esc(p.m.exterieur) + ' <span class="hint">· ' + (lireContre()[clePaire(p.m.domicile, p.m.exterieur)] ? 'ton choix ' + lireContre()[clePaire(p.m.domicile, p.m.exterieur)] : 'pas de pronostic') + ' (sans prévision)</span></div>';
       var pub = publies[p.cle];
       var j = jeuMatch(p.pronostic, pub ? pub.issue : null);
       if (pub) { connus++; if (j.statut === 'ok') ok++; }
@@ -3261,11 +2888,8 @@ __PWA_HEAD__
   app.addEventListener('input', function (e) {
     if (e.target.closest && e.target.closest('.europe-details')) return;
     var el = e.target;
-    var rc = el.getAttribute('data-rech'), rch = el.getAttribute('data-rech-champ'), rn = el.getAttribute('data-rech-note');
-    if (rc || rch || rn) {
-      if (rc) rechercheSaisie(el, rc, 'texte'); else if (rch) rechercheSaisie(el, rch, 'champ'); else rechercheSaisie(el, rn, 'note');
-      return;
-    }
+    var rc = el.getAttribute('data-rech');
+    if (rc) { rechercheSaisie(el, rc); return; }
     var champ = el.getAttribute('data-champ');
     if (champ && S.form) {
       S.form.rows[Number(el.getAttribute('data-i'))][champ] = el.value;
@@ -3285,7 +2909,6 @@ __PWA_HEAD__
   app.addEventListener('change', function (e) {
     if (e.target.closest && e.target.closest('.europe-details')) { enregistrerEurope(e.target); majEuropeTout(); return; }
     var el = e.target;
-    if (el.getAttribute('data-rech-niveau')) { rechercheSaisie(el, el.getAttribute('data-rech-niveau'), 'niveau'); return; }
     if (el.id === 'sel-ligue') { S.ligue = el.value; S.equipe = ''; render(); }
     else if (el.id === 'sel-equipe') { S.equipe = el.value; render(); }
     else if (el.id === 'format-n' && S.form) { if (changerFormat(Number(el.value))) chargerGrille(); render(); }

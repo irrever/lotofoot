@@ -35,11 +35,10 @@ donnees['bilan'] = dernier_bilan()
 ALIAS_FICHIER = ROOT / 'data/alias_equipes.json'   # alias des noms d'équipes, partagé avec scripts/grilles.py
 if ALIAS_FICHIER.exists():
     donnees['alias'] = json.load(open(ALIAS_FICHIER, encoding='utf-8'))
-SELECTIONS = ROOT / 'data/selections.json'   # équipes nationales, estimation (src/selections.py)
+SELECTIONS = ROOT / 'data/selections.json'   # Ligue des nations : classement des groupes (src/selections.py)
 if SELECTIONS.exists():
     _sel = json.load(open(SELECTIONS, encoding='utf-8'))
-    donnees['equipes'] = donnees['equipes'] + _sel['equipes']
-    donnees['selections'] = {'asof': _sel['asof'], 'source': _sel['source'], 'matchs': _sel['matchs'], 'groupes': _sel.get('groupes', [])}
+    donnees['selections'] = {'asof': _sel['asof'], 'source': _sel['source'], 'groupes': _sel.get('groupes', [])}
 RESULTATS = ROOT / 'data/resultats.json'   # matchs de la veille et précision des grilles (src/rapport.py)
 if RESULTATS.exists():
     donnees['resultats'] = json.load(open(RESULTATS, encoding='utf-8'))

@@ -1,14 +1,14 @@
-"""Team features v2, computed only from matches played BEFORE each match (no look-ahead).
+"""Caractéristiques des équipes, calculées uniquement à partir des matchs joués AVANT chaque match (aucun regard vers l’avenir).
 
-Adds to v1: rest days, match load over 30 days, shots on target, corners and cards.
+Modèle de la saison en cours : seule la saison SAISON_MODELE alimente le calcul. Aucun Elo, aucun ajustement d’absences.
+24 variables : résultats à domicile et à l’extérieur, forme, buts, tirs cadrés, corners, cartons, repos et charge de jeu.
 """
-import json, math, os, collections, pickle, datetime as dt
+import collections
+import os
 from load import load_all
-from model import probs_from_x
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
-PARAMS = json.load(open(os.path.join(DATA, 'model_state.json'), encoding='utf-8'))
-K_ELO, HA, S_ELO, C_ELO = PARAMS['K'], PARAMS['HA'], PARAMS['S'], PARAMS['c']
+SAISON_MODELE = '2627'   # la saison en cours : les saisons passées ne servent ni au calcul ni à l’entraînement
 SHRINK = 8
 WIN_HA = 20      # last home (or away) matches
 WIN_FORM = 5     # last matches for points per game
@@ -17,7 +17,6 @@ LOAD_DAYS = 30   # window for match load
 REST_CAP = 21
 
 FEATURE_NAMES = [
-    'elo_diff',
     'dom_V', 'dom_N', 'dom_D', 'ext_V', 'ext_N', 'ext_D',
     'forme_dom', 'forme_ext',
     'buts_pour_dom', 'buts_contre_dom', 'buts_pour_ext', 'buts_contre_ext',
@@ -28,15 +27,17 @@ FEATURE_NAMES = [
 PTS = {'W': 3, 'D': 1, 'L': 0}
 STATS = ['gf', 'ga', 'cad', 'cad_c', 'cor', 'car']   # per-team stats averaged over the last WIN_STAT matches
 
+
 def zeros_cnt():
     return [0, 0, 0]
+
 
 def stat_dict():
     return {k: [0.0, 0] for k in STATS}
 
+
 class State:
     def __init__(self):
-        self.R = {}
         self.hist = collections.defaultdict(list)          # (league, team) -> list of records
         self.lg_home = collections.defaultdict(zeros_cnt)  # league -> home V/N/D counts
         self.lg_away = collections.defaultdict(zeros_cnt)
@@ -57,10 +58,8 @@ class State:
         prior = g_sum / g_n if g_n else 0.0
         return (sum(vals) + SHRINK * prior) / (len(vals) + SHRINK)
 
-    def features(self, league, home, away, date, malus=(0.0, 0.0)):
-        # malus : points Elo ajoutés à chaque équipe (absences du jour) ; (0, 0) pour la prévision de base
+    def features(self, league, home, away, date):
         kh, ka = (league, home), (league, away)
-        Rh, Ra = self.R.get(kh, 1500.0) + malus[0], self.R.get(ka, 1500.0) + malus[1]
         hh, ha_ = self.hist[kh], self.hist[ka]
         dom = [r for r in hh if r['home']][-WIN_HA:]
         ext = [r for r in ha_ if not r['home']][-WIN_HA:]
@@ -70,13 +69,15 @@ class State:
         forme_h = sum(PTS[r['res']] for r in fh) / len(fh) if fh else 1.0
         forme_a = sum(PTS[r['res']] for r in fa) / len(fa) if fa else 1.0
         lh = hh[-WIN_STAT:]; la = ha_[-WIN_STAT:]
+
         def rest(hist):
             if not hist: return float(REST_CAP)
             return float(min(REST_CAP, (date - hist[-1]['date']).days))
+
         def load_n(hist):
             return float(sum(1 for r in hist if 0 < (date - r['date']).days <= LOAD_DAYS))
+
         return [
-            (Rh - Ra) / 100.0,
             dW, dD, dL, eW, eD, eL,
             forme_h, forme_a,
             self._stat_mean(league, lh, 'gf'), self._stat_mean(league, lh, 'ga'),
@@ -90,12 +91,9 @@ class State:
 
     def update(self, league, home, away, date, row, res):
         kh, ka = (league, home), (league, away)
-        Rh, Ra = self.R.get(kh, 1500.0), self.R.get(ka, 1500.0)
-        ph, pd, pa = probs_from_x((Rh + HA - Ra) / S_ELO, C_ELO)
-        delta = K_ELO * ({'H': 1.0, 'D': 0.5, 'A': 0.0}[res] - (ph + 0.5*pd))
-        self.R[kh] = Rh + delta; self.R[ka] = Ra - delta
         hg, ag = int(row['hg']), int(row['ag'])
         res_h = {'H': 'W', 'D': 'D', 'A': 'L'}[res]; res_a = {'H': 'L', 'D': 'D', 'A': 'W'}[res]
+
         def cards(y, r):
             if y is None and r is None: return None
             return float((y or 0) + (r or 0))
@@ -119,19 +117,9 @@ class State:
                     self.lg_stat[league][key][0] += rec[key]
                     self.lg_stat[league][key][1] += 1
 
-def equipes_de_la_saison(rows):
-    """Équipes ayant joué dans la saison la plus récente, par championnat. Les anciennes équipes du championnat
-    (reléguées, montées, disparues) n’y figurent pas : elles ne doivent ni être classées ni compter dans un rang."""
-    saison = max(r['season'] for r in rows)
-    out = set()
-    for r in rows:
-        if r['season'] == saison:
-            out.add((r['league'], r['home']))
-            out.add((r['league'], r['away']))
-    return out
-
 
 def build(rows):
+    """Une ligne par match joué : caractéristiques calculées avant le match, puis mise à jour de l’état."""
     st = State()
     out = []
     i = 0
@@ -149,11 +137,13 @@ def build(rows):
         i = j
     return out, st
 
+
+def donnees_saison(rows):
+    """Les matchs de la saison du modèle, seuls."""
+    return [r for r in rows if r['season'] == SAISON_MODELE]
+
+
 if __name__ == '__main__':
-    rows = load_all()
-    data, st = build(rows)
-    print('rows', len(data), 'features', len(FEATURE_NAMES), 'teams', len(st.R))
+    data, st = build(donnees_saison(load_all()))
+    print('matchs', len(data), '| variables', len(FEATURE_NAMES))
     assert all(len(d['x']) == len(FEATURE_NAMES) for d in data)
-    json.dump({'features': FEATURE_NAMES, 'rows': data}, open(os.path.join(DATA, 'features2_dataset.json'), 'w', encoding='utf-8'))
-    pickle.dump(st, open(os.path.join(DATA, 'state2.pkl'), 'wb'))
-    print('saved')

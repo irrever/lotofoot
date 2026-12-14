@@ -4,11 +4,10 @@ Les rencontres à venir viennent de la liste football-data (fixtures.csv). Seuls
 les dates, les heures et les noms d’équipes sont lus ; les colonnes de cotes du fichier ne sont ni lues
 ni enregistrées. Une prévision n’est écrite qu’une fois, à la première exécution où le match apparaît.
 Le fichier data/journal/predictions.jsonl ne reçoit que des lignes ajoutées en fin de fichier : aucune
-prévision ancienne n’est modifiée. Le bilan (bilan.py) compare ensuite ces prévisions aux résultats.
+prévision ancienne n’est modifiée. Chaque ligne porte la version du modèle (« modele ») : le bilan (bilan.py)
+ne compare que les prévisions de la version en cours, celle du modèle de la saison seule, sans Elo.
 
-Les absences du jour (foot-actu.com) ont leur propre journal, data/journal/absences.jsonl : pour chaque
-match qui entre dans les trois jours suivants et dont une équipe a un malus Elo, la prévision de base et la
-prévision ajustée sont enregistrées une seule fois. Ce journal servira à mesurer l’effet des absences.
+Les absences ne changent pas les probabilités : elles restent des alertes (footactu.py, application).
 
 Usage : python3 journal.py [--jours 14]
 """
@@ -17,19 +16,17 @@ import numpy as np
 warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
-from features2 import build
+from features2 import build, donnees_saison
 from load import load_all, LEAGUES
-from footactu import absences_par_equipe, du_jour_frais
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JOURNAL = os.path.join(HERE, '..', 'data', 'journal', 'predictions.jsonl')
-JOURNAL_ABSENCES = os.path.join(HERE, '..', 'data', 'journal', 'absences.jsonl')
 FIXTURES_URL = 'https://www.football-data.co.uk/fixtures.csv'
 CA = '/root/.ccr/ca-bundle.crt'
 ORDRE = ['H', 'D', 'A']
 ETIQ = {'H': '1', 'D': 'N', 'A': '2'}
-# Les absences du jour ne sont prises en compte que pour les matchs des trois jours qui suivent
-HORIZON_ABSENCES = 3
+# Version du modèle écrite avec chaque prévision : le bilan ne compte que les prévisions de cette version
+MODELE = 'saison-seule'
 # Noms de la liste des rencontres -> noms des résultats (même source, orthographe différente)
 ALIAS_LISTE = {'Sheffield Utd': 'Sheffield United', 'KV Mechelen': 'Mechelen'}
 
@@ -69,16 +66,14 @@ def principal(jours):
     jouees = [r for r in rows if r['result'] in ORDRE and r['hg'] not in (None, '') and r['ag'] not in (None, '')]
     reference = max(r['date'] for r in jouees) + dt.timedelta(days=1)
     saison_courante = max(r['season'] for r in rows)
-    data, st = build(rows)
+    # Même modèle que la publication : la saison en cours seule
+    data, st = build(donnees_saison(rows))
     X = np.array([d['x'] for d in data], dtype=float)
     y = [d['y'] for d in data]
     sc = StandardScaler().fit(X)
     lr = LogisticRegression(C=0.5, max_iter=5000).fit(sc.transform(X), y)
     cl = list(lr.classes_)
     deja = lire_ids(JOURNAL)
-    deja_absences = lire_ids(JOURNAL_ABSENCES)
-    absences = absences_par_equipe(du_jour_frais())
-    aujourdhui = dt.date.today()
     fin = reference + dt.timedelta(days=jours)
     try:
         liste = rencontres_a_venir()
@@ -98,49 +93,24 @@ def principal(jours):
         ident = identifiant(m)
         if ident in deja:
             continue
-        if (m['ligue'], m['domicile']) not in st.R or (m['ligue'], m['exterieur']) not in st.R:
+        if (m['ligue'], m['domicile']) not in st.hist or (m['ligue'], m['exterieur']) not in st.hist:
             inconnues.append(f"{m['domicile']} – {m['exterieur']} ({m['ligue']})")
             continue
         deja.add(ident)
         pr = proba(st.features(m['ligue'], m['domicile'], m['exterieur'], m['date']))
         nouvelles.append({'id': ident, 'enregistree_le': maintenant, 'reference_donnees': reference.isoformat(),
-                          'saison': saison_courante,
+                          'saison': saison_courante, 'modele': MODELE,
                           'ligue': m['ligue'], 'date': m['date'].isoformat(), 'heure_source': m['heure_source'],
                           'domicile': m['domicile'], 'exterieur': m['exterieur'],
                           'proba': {ETIQ[c]: round(pr[c], 6) for c in ORDRE},
                           'pronostic': ETIQ[max(ORDRE, key=lambda c: pr[c])]})
 
-    # Absences du jour : une prévision ajustée par match, écrite quand le match entre dans les trois jours
-    ajustees = []
-    for m in a_venir:
-        ident = identifiant(m)
-        if ident in deja_absences or not 0 <= (m['date'] - aujourdhui).days <= HORIZON_ABSENCES:
-            continue
-        if (m['ligue'], m['domicile']) not in st.R or (m['ligue'], m['exterieur']) not in st.R:
-            continue
-        mal_d = absences.get((m['ligue'], m['domicile']), {}).get('malus', 0)
-        mal_e = absences.get((m['ligue'], m['exterieur']), {}).get('malus', 0)
-        if not (mal_d or mal_e):
-            continue
-        deja_absences.add(ident)
-        base = proba(st.features(m['ligue'], m['domicile'], m['exterieur'], m['date']))
-        ajuste = proba(st.features(m['ligue'], m['domicile'], m['exterieur'], m['date'], malus=(mal_d, mal_e)))
-        ajustees.append({'id': ident, 'enregistree_le': maintenant, 'date': m['date'].isoformat(),
-                         'ligue': m['ligue'], 'domicile': m['domicile'], 'exterieur': m['exterieur'],
-                         'malus': {'domicile': mal_d, 'exterieur': mal_e},
-                         'proba_base': {ETIQ[c]: round(base[c], 6) for c in ORDRE},
-                         'proba_absences': {ETIQ[c]: round(ajuste[c], 6) for c in ORDRE}})
-
     os.makedirs(os.path.dirname(JOURNAL), exist_ok=True)
     with open(JOURNAL, 'a', encoding='utf-8') as f:
         for e in nouvelles:
             f.write(json.dumps(e, ensure_ascii=False) + '\n')
-    with open(JOURNAL_ABSENCES, 'a', encoding='utf-8') as f:
-        for e in ajustees:
-            f.write(json.dumps(e, ensure_ascii=False) + '\n')
     print(f'rencontres de nos championnats du {reference.isoformat()} au {fin.isoformat()} : {len(a_venir)} | '
           f'nouvelles prévisions enregistrées : {len(nouvelles)}')
-    print(f'prévisions ajustées par les absences du jour enregistrées : {len(ajustees)}')
     if inconnues:
         print('équipes absentes des données, non enregistrées :', ' ; '.join(inconnues))
     for e in nouvelles:

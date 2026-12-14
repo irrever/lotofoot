@@ -3,7 +3,8 @@ et suit la progression journée après journée.
 
 Méthode, sans aucune cote : pour chaque journée de matchs, le modèle est réentraîné sur les seuls
 matchs joués avant cette journée, puis prédit les matchs de la journée (« walk-forward »).
-Un pronostic ne voit donc jamais le résultat qu’il doit prévoir.
+Un pronostic ne voit donc jamais le résultat qu’il doit prévoir. Seuls les matchs de la saison en cours servent :
+aucun Elo, aucune saison passée.
 
 Usage : python3 bilan.py [--saison 2627]
 Sorties dans data/bilan/ : bilan-<saison>-<date des données>.md et .json, et historique.json.
@@ -13,7 +14,9 @@ import numpy as np
 warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
-from features2 import build, FEATURE_NAMES
+from features2 import build, donnees_saison, FEATURE_NAMES
+from journal import MODELE as MODELE_JOURNAL
+from evaluation_publiee import MIN_ENTRAINEMENT
 from load import load_all, LEAGUES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +30,7 @@ BORNES = [0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 1.0001]
 SEUIL_ECART = 0.25
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 LIBELLES = {
-    'elo_diff': 'écart de niveau Elo', 'dom_V': 'victoires à domicile (équipe à domicile)',
+    'dom_V': 'victoires à domicile (équipe à domicile)',
     'dom_N': 'nuls à domicile (équipe à domicile)', 'dom_D': 'défaites à domicile (équipe à domicile)',
     'ext_V': 'victoires à l’extérieur (visiteur)', 'ext_N': 'nuls à l’extérieur (visiteur)',
     'ext_D': 'défaites à l’extérieur (visiteur)', 'forme_dom': 'forme sur 5 matchs (domicile)',
@@ -62,10 +65,6 @@ def lundi(d):
 
 
 def valeur(nom, v):
-    if nom == 'elo_diff':
-        if v >= 0:
-            return f'avantage Elo à domicile de {v * 100:.0f} points'
-        return f'avantage Elo à l’extérieur de {-v * 100:.0f} points'
     if nom.startswith(('dom_', 'ext_')):
         return pc(v)
     if nom.startswith('forme'):
@@ -107,23 +106,24 @@ def contributions(m, x, prevu, reel):
 
 
 def evalue(data, saison):
-    """Walk-forward : chaque journée est prédite avec un modèle entraîné sur les matchs antérieurs."""
+    """Walk-forward : chaque journée est prédite avec un modèle entraîné sur les matchs antérieurs.
+    Comme la fiche publiée (evaluation_publiee), une journée n’est évaluée qu’à partir de MIN_ENTRAINEMENT matchs joués."""
     for d in data:
         d['_jour'] = dt.date.fromisoformat(d['date'])
     cible = [d for d in data if d['season'] == saison]
     recs = []
     for jour in sorted({d['_jour'] for d in cible}):
         train = [d for d in data if d['_jour'] < jour]
+        if len(train) < MIN_ENTRAINEMENT:
+            continue
         Xtr = [d['x'] for d in train]
         ytr = [d['y'] for d in train]
         plein = ajuste(Xtr, ytr)
-        elo = ajuste(Xtr, ytr, colonnes=[0])          # niveau Elo seul : première variable
         base = {c: ytr.count(c) / len(ytr) for c in ORDRE}  # référence : fréquences observées
         for d in cible:
             if d['_jour'] != jour:
                 continue
             p = proba(plein, d['x'])
-            pe = proba(elo, d['x'])
             prevu = max(ORDRE, key=lambda c: p[c])
             reel = d['y']
             recs.append({
@@ -132,10 +132,10 @@ def evalue(data, saison):
                 'reel': reel, 'pred': prevu, 'p': p, 'x': d['x'],
                 'ecart': contributions(plein, d['x'], prevu, reel),
                 'z': plein['sc'].transform(np.asarray([d['x']], dtype=float))[0].tolist(),
-                'll': -math.log(max(p[reel], 1e-12)), 'll_elo': -math.log(max(pe[reel], 1e-12)),
+                'll': -math.log(max(p[reel], 1e-12)),
                 'll_base': -math.log(max(base[reel], 1e-12)), 'juste': prevu == reel,
                 'brier': sum((p[c] - (1.0 if c == reel else 0.0)) ** 2 for c in ORDRE),
-                'p_elo': pe, 'p_base': base,
+                'p_base': base,
             })
     return recs
 
@@ -161,12 +161,12 @@ def resume(rs):
 
     def moy(cle):
         return sum(r[cle] for r in rs) / n
-    ll, ll_e, ll_b = moy('ll'), moy('ll_elo'), moy('ll_base')
+    ll, ll_b = moy('ll'), moy('ll_base')
     return {
         'matchs': n, 'precision': moy('juste'), 'brier': moy('brier'),
-        'log_loss': ll, 'log_loss_elo': ll_e, 'log_loss_reference': ll_b,
-        'competence': 1 - ll / ll_b, 'competence_elo': 1 - ll_e / ll_b,
-        'ecart_reference': differences(rs, 'll', 'll_base'), 'ecart_elo': differences(rs, 'll', 'll_elo'),
+        'log_loss': ll, 'log_loss_reference': ll_b,
+        'competence': 1 - ll / ll_b,
+        'ecart_reference': differences(rs, 'll', 'll_base'),
         'prevue': {c: sum(r['p'][c] for r in rs) / n for c in ORDRE},
         'observee': {c: sum(1 for r in rs if r['reel'] == c) / n for c in ORDRE},
     }
@@ -191,7 +191,7 @@ def par_semaine(recs):
         cum = resume([r for r in recs if r['semaine'] <= s])
         out.append({'semaine': s, 'matchs': une['matchs'], 'precision': une['precision'],
                     'log_loss': une['log_loss'], 'log_loss_cumule': cum['log_loss'],
-                    'log_loss_reference_cumule': cum['log_loss_reference'], 'log_loss_elo_cumule': cum['log_loss_elo'],
+                    'log_loss_reference_cumule': cum['log_loss_reference'],
                     'precision_cumulee': cum['precision'], 'competence_cumulee': cum['competence']})
     return out
 
@@ -234,7 +234,7 @@ def lecture(r):
                 'efficacité insuffisante ou réussite adverse.')
     if reel in part and reel != prevu and part[reel] >= 0.6:
         return ('le résultat réel suit la domination en tirs cadrés, que le modèle n’avait pas anticipée : '
-                'ses variables (Elo, forme, résultats récents) ont davantage pesé que les tirs de ce match.')
+                'ses variables (forme, buts, résultats récents) ont davantage pesé que les tirs de ce match.')
     if reel in part and reel != prevu and part[reel] < 0.4:
         return ('le vainqueur a tiré moins souvent cadré que son adversaire : résultat lié surtout à '
                 'l’efficacité ou à la chance.')
@@ -263,6 +263,7 @@ def journal_entrees(index):
         return []
     with open(JOURNAL, encoding='utf-8') as f:
         entrees = [json.loads(l) for l in f if l.strip()]
+    entrees = [e for e in entrees if e.get('modele') == MODELE_JOURNAL]
     sortie = []
     for e in entrees:
         brut = index.get((e['ligue'], e['date'], e['domicile'], e['exterieur']))
@@ -276,8 +277,7 @@ def journal_entrees(index):
 
 def facteur(nom, v, z):
     txt = f"{LIBELLES[nom]} : {valeur(nom, v)}"
-    if nom != 'elo_diff':
-        txt += ', ' + ('au-dessus de la moyenne' if z > 0 else 'sous la moyenne')
+    txt += ', ' + ('au-dessus de la moyenne' if z > 0 else 'sous la moyenne')
     return txt
 
 
@@ -325,6 +325,7 @@ def bilan_journal(index):
         return None
     with open(JOURNAL, encoding='utf-8') as f:
         entrees = [json.loads(l) for l in f if l.strip()]
+    entrees = [e for e in entrees if e.get('modele') == MODELE_JOURNAL]
     evaluees, attente = [], 0
     for e in entrees:
         brut = index.get((e['ligue'], e['date'], e['domicile'], e['exterieur']))
@@ -377,9 +378,8 @@ def rediger(meta, glob, sem, cal, lig, ecarts, journal, delta, recurrents):
            f"- Précision (le résultat le plus probable s’est réalisé) : **{pc(glob['precision'], 1)}** "
            f"(au hasard : 33 %).",
            f"- Log-loss, plus bas = mieux : modèle **{nb(glob['log_loss'], 3)}**, référence constante "
-           f"{nb(glob['log_loss_reference'], 3)}, Elo seul {nb(glob['log_loss_elo'], 3)}.",
-           f"- Modèle contre référence : {ecart_txt(glob['ecart_reference'])} — {verdict(glob['ecart_reference'])}.",
-           f"- Modèle contre Elo seul : {ecart_txt(glob['ecart_elo'])} — {verdict(glob['ecart_elo'])}.", '')
+           f"{nb(glob['log_loss_reference'], 3)}.",
+           f"- Modèle contre référence : {ecart_txt(glob['ecart_reference'])} — {verdict(glob['ecart_reference'])}.", '')
     ajoute('## Calibration', '',
            'Quand le modèle annonce une probabilité, la fréquence observée doit être proche.', '')
     for c in ORDRE:
@@ -446,7 +446,7 @@ def rediger(meta, glob, sem, cal, lig, ecarts, journal, delta, recurrents):
 
 def principal(saison_demandee):
     rows = load_all()
-    data, _ = build(rows)
+    data, _ = build(donnees_saison(rows))
     saison = saison_demandee or max(d['season'] for d in data)
     recs = evalue(data, saison)
     if not recs:
@@ -497,10 +497,8 @@ def principal(saison_demandee):
                    'attention': points_attention_donnees(cal), 'facteurs_recurrents': facteurs_recurrents_donnees(recs)},
                   f, ensure_ascii=False, indent=1)
     print(f'saison {saison} : {glob["matchs"]} matchs évalués, précision {pc(glob["precision"], 1)}, '
-          f'log-loss {nb(glob["log_loss"], 3)} (référence {nb(glob["log_loss_reference"], 3)}, '
-          f'Elo seul {nb(glob["log_loss_elo"], 3)})')
+          f'log-loss {nb(glob["log_loss"], 3)} (référence {nb(glob["log_loss_reference"], 3)})')
     print(f'gain vs référence : {ecart_txt(glob["ecart_reference"])} → {verdict(glob["ecart_reference"])}')
-    print(f'gain vs Elo seul : {ecart_txt(glob["ecart_elo"])} → {verdict(glob["ecart_elo"])}')
     print(f'écrit : {base}.md et .json')
 
 
