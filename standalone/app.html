@@ -1212,7 +1212,7 @@ __PWA_HEAD__
   function csvGrille(g, res) {
     var lignes = [['N°', 'Domicile', 'Extérieur', 'Championnats', 'Pronostic', 'Type', 'Victoire domicile (%)', 'Nul (%)', 'Victoire extérieur (%)', 'Probabilité couverte (%)']];
     (res.matchs || []).forEach(function (m) {
-      if (m.sansDonnee) { lignes.push([m.n, m.domicile, m.exterieur, 'Hors de nos données', 'Pas de pronostic', '', '', '', '', '']); return; }
+      if (m.sansDonnee) { var choixSans = lireContre()[clePaire(m.domicile, m.exterieur)]; lignes.push([m.n, m.domicile, m.exterieur, 'Hors de nos données', choixSans ? 'Ton choix : ' + choixSans : 'Pas de pronostic', '', '', '', '', '']); return; }
       var p = m.proba || {};
       lignes.push([m.n, m.domicile, m.exterieur, m.ligue_nom || m.ligue || '', LIBELLE_PRONO[m.pronostic] || m.pronostic,
         typeDe(m.pronostic), fr(p['1'] * 100, 1), fr(p['N'] * 100, 1), fr(p['2'] * 100, 1), fr(m.confiance * 100, 1)]);
@@ -1270,7 +1270,7 @@ __PWA_HEAD__
     var matchs = res.matchs || [];
     var lignes = [g.nom, 'Loto Foot ' + formatDe(g) + ' · créée le ' + dateFr(g.creee), ''];
     matchs.forEach(function (m) {
-      if (m.sansDonnee) { lignes.push(m.n + '. ' + m.domicile + ' – ' + m.exterieur + ' : pas de pronostic (club hors de nos données)'); return; }
+      if (m.sansDonnee) { var choixSans = lireContre()[clePaire(m.domicile, m.exterieur)]; lignes.push(m.n + '. ' + m.domicile + ' – ' + m.exterieur + ' : ' + (choixSans ? 'ton choix ' + choixSans : 'pas de pronostic') + ' (club hors de nos données)'); return; }
       lignes.push(m.n + '. ' + m.domicile + ' – ' + m.exterieur + ' : ' + (LIBELLE_PRONO[m.pronostic] || m.pronostic) + ' (' + pc(m.confiance, 0) + ')' +
         (m.modele ? ' · contre-pronostic validé (modèle : ' + (LIBELLE_PRONO[m.modele] || m.modele) + ')' : ''));
     });
@@ -1681,7 +1681,7 @@ __PWA_HEAD__
   }
   function europeDiag(m) {
     var p = m.proba;
-    if (!p || equilibre(p)) return null;
+    if (!p) return null;
     var fav = (p['1'] || 0) >= (p['2'] || 0) ? '1' : '2', out = fav === '1' ? '2' : '1';
     var tf = trouverEquipe(fav === '1' ? m.domicile : m.exterieur), to = trouverEquipe(fav === '1' ? m.exterieur : m.domicile);
     if (!tf || !to) return null;
@@ -1829,19 +1829,22 @@ __PWA_HEAD__
     var valide = b.length === 1 || b.length === 2;
     var couv = b.split('').reduce(function (acc, k) { return acc + (p[k] || 0); }, 0);
     var bouton = valide
-      ? '<button type="button" class="btn petit" data-valider="' + esc(cle) + '">Valider ' + esc(LIBELLE_PRONO[canonique(b)] || b) + ' (' + pc(couv, 0) + ')</button>'
+      ? '<button type="button" class="btn petit" data-valider="' + esc(cle) + '">Valider ' + esc(LIBELLE_PRONO[canonique(b)] || b) + (Object.keys(p).length ? ' (' + pc(couv, 0) + ')' : '') + '</button>'
       : '';
     return '<div class="choix-ligne"><span class="pronos-label">Ton choix</span> ' + boites + ' ' + bouton + '</div>';
   }
+  // Match sans données : pas de pronostic, mais le choix reste possible (1 / N / 2, sans pourcentages)
+  function choixSansDonnee(m, fige) {
+    if (!m.sansDonnee || fige) return '';
+    var cle = clePaire(m.domicile, m.exterieur), sauve = lireContre()[cle];
+    var zone = '<div class="eu-zone" data-eu="' + esc(JSON.stringify({ d: m.domicile, e: m.exterieur, p: null, pick: '' })) + '">' + europeLigneHtml(m, '') + '</div>';
+    return (sauve ? '<div class="mon-choix"><span class="pronos-label">Mon choix</span> ' + casesChoix(sauve) + ' <button type="button" class="btn petit" data-contre="' + esc(cle) + '" data-choix="">Retirer</button></div>' : '') + zone;
+  }
   function europeLigneHtml(m, pick) {
     var cle = clePaire(m.domicile, m.exterieur), choixValide = lireContre()[cle] || '';
-    var modele = '<span class="pronos-label">Logique</span> ' + esc(LIBELLE_PRONO[pick] || pick);
+    var modele = pick ? '<span class="pronos-label">Logique</span> ' + esc(LIBELLE_PRONO[pick] || pick) : '';
     var cases = casesChoixLibre(m, cle);
-    if (equilibre(m.proba)) {
-      var ecart = Math.round(Math.abs((m.proba['1'] || 0) - (m.proba['2'] || 0)) * 100);
-      return '<div class="eu-diag">Match équilibré : ' + esc(m.domicile) + ' ' + pc(m.proba['1']) + ', ' + esc(m.exterieur) + ' ' + pc(m.proba['2']) +
-        ', à ' + ecart + (ecart > 1 ? ' points' : ' point') + ' près. Pas de favori, donc pas de contre-pronostic.</div>' + cases;
-    }
+    // Le contre-pronostic vient de la checklist seulement : aucune porte en pourcentages
     var d = europeDiag(m);
     if (!d) return cases;
     var fmt = function (x) { return (x > 0 ? '+' : '') + x; };
@@ -2056,7 +2059,8 @@ __PWA_HEAD__
     var p = m.proba || {};
     var sel = estSelection(m);
     var grp = sel ? groupeHtml(m.domicile, m.exterieur) : '';
-    var pick = m.modele || m.pronostic || '';
+    // Un match sans données n'a jamais de pronostic du modèle : le choix de l'utilisateur n'en est pas un
+    var pick = m.sansDonnee ? '' : (m.modele || m.pronostic || '');
     var jeu = m.pronostic || '';
     var cls = { '1': 'p1', 'N': 'pN', '2': 'p2' };
     var suivi = (S.changements || {})[clePaire(m.domicile, m.exterieur)] || {};
@@ -2069,7 +2073,7 @@ __PWA_HEAD__
     var pronos = pick
       ? '<span class="pronos-label">Pronostic</span> ' + casesChoix(pick) + ' <span class="hint">' + esc(typeDe(pick)) + ', couvre ' + pc(couvModele, 0) + '</span>' +
         (lireContre()[clePaire(m.domicile, m.exterieur)] ? '<div class="mon-choix"><span class="pronos-label">Mon choix</span> ' + casesChoix(jeu) + ' <span class="hint">' + esc(LIBELLE_PRONO[jeu] || jeu) + ', couvre ' + pc(m.confiance, 0) + '</span> <button type="button" class="btn petit" data-contre="' + esc(clePaire(m.domicile, m.exterieur)) + '" data-choix="">Retirer</button></div>' : '')
-      : '<span class="pronos-label">Pas de pronostic</span>';
+      : '<span class="pronos-label">Pas de pronostic</span>' + choixSansDonnee(m, fige);
     var favori = Math.max(p['1'] || 0, p['2'] || 0);
     var fav = (p['1'] || 0) >= (p['2'] || 0) ? '1' : '2', out = fav === '1' ? '2' : '1';
     var pubM = resultatsPublies()[clePaire(m.domicile, m.exterieur)];
@@ -2130,7 +2134,8 @@ __PWA_HEAD__
   function recapHtml(matchs) {
     var lignes = matchs.map(function (m) {
       var pick = m.pronostic || '';
-      var cases = m.sansDonnee ? '<span class="tagvide">Pas de pronostic</span>' : casesChoix(pick);
+      var sauve = lireContre()[clePaire(m.domicile, m.exterieur)];
+      var cases = m.sansDonnee ? (sauve ? casesChoix(sauve) : '<span class="tagvide">Pas de pronostic</span>') : casesChoix(pick);
       var type = typeDe(pick);
       return '<li class="recap-ligne"><span class="num">' + esc(m.n) + '</span>' +
         '<span class="recap-dom">' + esc(m.domicile) + '</span>' +
@@ -3046,7 +3051,7 @@ __PWA_HEAD__
     var connus = 0, ok = 0;
     var reels = picks.filter(function (p) { return !p.m.sansDonnee; }).length;
     var lignes = picks.map(function (p) {
-      if (p.m.sansDonnee) return '<div style="border-left:4px solid var(--line);padding:6px 10px;margin-top:6px;border-radius:6px;background:var(--surface-2)"><span class="ligne-num">' + esc(p.m.n) + '</span> ' + esc(p.m.domicile) + ' – ' + esc(p.m.exterieur) + ' <span class="hint">· pas de pronostic (club hors de nos données)</span></div>';
+      if (p.m.sansDonnee) return '<div style="border-left:4px solid var(--line);padding:6px 10px;margin-top:6px;border-radius:6px;background:var(--surface-2)"><span class="ligne-num">' + esc(p.m.n) + '</span> ' + esc(p.m.domicile) + ' – ' + esc(p.m.exterieur) + ' <span class="hint">· ' + (lireContre()[clePaire(p.m.domicile, p.m.exterieur)] ? 'ton choix ' + lireContre()[clePaire(p.m.domicile, p.m.exterieur)] : 'pas de pronostic') + ' (club hors de nos données)</span></div>';
       var pub = publies[p.cle];
       var j = jeuMatch(p.pronostic, pub ? pub.issue : null);
       if (pub) { connus++; if (j.statut === 'ok') ok++; }
