@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-14T14:38:59Z",
+ "verifie_le": "2026-12-15T14:15:32Z",
  "formats": {
   "7": {
    "ok": true,
@@ -9,7 +9,6 @@
    ],
    "equipes_inconnues": [
     "Bradford",
-    "Palerme",
     "Antequera CF",
     "Carthagène",
     "Ce Europa",
@@ -27,29 +26,28 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    174,
-    175
+    175,
+    176
    ],
    "equipes_inconnues": [
-    "FC Felgueiras",
-    "Torreense",
-    "Club Eldense",
-    "FC Andorra",
     "Mamelodi",
     "Mirandes",
     "Sant Andreu",
-    "Gérone"
+    "Versailles 78",
+    "Bayonne",
+    "Ca Pontarlier",
+    "Rouen",
+    "Nîmes",
+    "Cannes"
    ],
    "erreur": null,
-   "messages": [
-    "correction 8-172 non appliquée : grille non ouverte sur le site",
-    "correction 8-173 non appliquée : grille non ouverte sur le site"
-   ]
+   "messages": []
   },
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    110
+    110,
+    111
    ],
    "equipes_inconnues": [
     "Lincoln FC",
@@ -72,20 +70,24 @@
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    103
+    103,
+    104
    ],
    "equipes_inconnues": [
     "Bradford",
-    "Palerme",
     "Antequera CF",
     "Carthagène",
     "Ce Europa",
     "Zamora CF",
     "Saragosse",
-    "Gérone",
     "Mirandes",
     "Sant Andreu",
-    "Mamelodi"
+    "Mamelodi",
+    "Sp Milizac",
+    "US Castanet",
+    "Valenciennes",
+    "Fleury 91",
+    "Concarneau"
    ],
    "erreur": null,
    "messages": []

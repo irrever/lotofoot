@@ -70,6 +70,76 @@
      "libelle": "Midtjylland – Hajduk Split"
     }
    ]
+  },
+  {
+   "numero": 111,
+   "nom": "Loto Foot 12 · grille N°111",
+   "cloture": "2026-12-20T14:55:00+01:00",
+   "validite": "dimanche 20 décembre 2026 à 14 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-12/numero-12-111-2026.html",
+   "matchs": [
+    {
+     "domicile": "La Coruna",
+     "exterieur": "Real Madrid",
+     "libelle": "La Corogne – Real Madrid"
+    },
+    {
+     "domicile": "Alaves",
+     "exterieur": "Elche",
+     "libelle": "Alaves – Elche"
+    },
+    {
+     "domicile": "Getafe",
+     "exterieur": "Levante",
+     "libelle": "Getafe – Levante"
+    },
+    {
+     "domicile": "Atalanta",
+     "exterieur": "Napoli",
+     "libelle": "Atalanta – Naples"
+    },
+    {
+     "domicile": "Torino",
+     "exterieur": "Cagliari",
+     "libelle": "Torino – Cagliari"
+    },
+    {
+     "domicile": "Venezia",
+     "exterieur": "Monza",
+     "libelle": "Venezia FC – AC Monza"
+    },
+    {
+     "domicile": "Union Berlin",
+     "exterieur": "Hoffenheim",
+     "libelle": "Union Berlin – Hoffenheim"
+    },
+    {
+     "domicile": "Freiburg",
+     "exterieur": "Stuttgart",
+     "libelle": "Fribourg – Stuttgart"
+    },
+    {
+     "domicile": "Sunderland",
+     "exterieur": "Crystal Palace",
+     "libelle": "Sunderland – Crystal Palace"
+    },
+    {
+     "domicile": "Nott'm Forest",
+     "exterieur": "Everton",
+     "libelle": "Nottingham F. – Everton"
+    },
+    {
+     "domicile": "Brighton",
+     "exterieur": "Ipswich",
+     "libelle": "Brighton Hove – Ipswich"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Man United",
+     "libelle": "Arsenal – Man. United"
+    }
+   ]
   }
  ]
 }
