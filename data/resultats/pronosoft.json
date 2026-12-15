@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-14",
+ "maj": "2026-12-15",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -3970,6 +3970,78 @@
    "vu": "2026-12-14",
    "grilles": [
     "Loto Foot 12 n109"
+   ]
+  },
+  {
+   "domicile": "Atalanta",
+   "exterieur": "Genoa",
+   "score": "3-0",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Benfica",
+   "exterieur": "Braga",
+   "score": "3-2",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Club Eldense",
+   "exterieur": "FC Andorra",
+   "score": "1-2",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Espanyol",
+   "exterieur": "Celta Vigo",
+   "score": "1-1",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "FC Felgueiras",
+   "exterieur": "Torreense",
+   "score": "1-1",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Hull City",
+   "exterieur": "Tottenham",
+   "score": "2-0",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Juventus Turin",
+   "exterieur": "AC Monza",
+   "score": "1-2",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Sochaux",
+   "exterieur": "Montpellier",
+   "score": "0-0",
+   "vu": "2026-12-15",
+   "grilles": [
+    "Loto Foot 8 n174"
    ]
   }
  ]

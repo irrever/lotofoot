@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-14",
+ "maj": "2026-12-15",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -4066,7 +4066,7 @@
   },
   "8-173": {
    "libelle": "Loto Foot 8 n173",
-   "maj": "2026-12-14",
+   "maj": "2026-12-15",
    "matchs": [
     {
      "domicile": "Paris SG",
@@ -4120,7 +4120,7 @@
   },
   "12-109": {
    "libelle": "Loto Foot 12 n109",
-   "maj": "2026-12-14",
+   "maj": "2026-12-15",
    "matchs": [
     {
      "domicile": "Lyon",
@@ -4198,7 +4198,7 @@
   },
   "7-155": {
    "libelle": "Loto Foot 7 n155",
-   "maj": "2026-12-14",
+   "maj": "2026-12-15",
    "matchs": [
     {
      "domicile": "Lyon",
@@ -4246,7 +4246,7 @@
   },
   "15-102": {
    "libelle": "Loto Foot 15 n102",
-   "maj": "2026-12-14",
+   "maj": "2026-12-15",
    "matchs": [
     {
      "domicile": "Lyon",
@@ -4336,6 +4336,60 @@
      "domicile": "Real Madrid",
      "exterieur": "Osasuna",
      "score": "5-0",
+     "issue": "1"
+    }
+   ]
+  },
+  "8-174": {
+   "libelle": "Loto Foot 8 n174",
+   "maj": "2026-12-15",
+   "matchs": [
+    {
+     "domicile": "Sochaux",
+     "exterieur": "Montpellier",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Juventus Turin",
+     "exterieur": "AC Monza",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Atalanta",
+     "exterieur": "Genoa",
+     "score": "3-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Benfica",
+     "exterieur": "Braga",
+     "score": "3-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "FC Felgueiras",
+     "exterieur": "Torreense",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Club Eldense",
+     "exterieur": "FC Andorra",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Espanyol",
+     "exterieur": "Celta Vigo",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Tottenham",
+     "score": "2-0",
      "issue": "1"
     }
    ]
