@@ -3,7 +3,7 @@
 - data/journal/grilles.jsonl : le pronostic de chaque match de grille, enregistré une fois, avant la clôture. Une ligne
   n’est jamais modifiée. Une prévision enregistrée après la clôture est « reconstituee » : affichée, elle ne compte pas
   dans le bilan. data/journal/exclusions.json liste les prévisions à ne pas compter du tout. Un match sans pronostic
-  (équipe inconnue) est recalculé tant que sa grille n’est pas close.
+  (équipe inconnue) est recalculé tant que sa grille n’est pas close ; une ligne n’est ajoutée que si son résultat change.
 - Résultats : championnats suivis (football-data) ; pour les autres matchs, page « Résultats et rapports » de
   Pronosoft (data/resultats/pronosoft.json, alimenté par src/pronosoft.py collecter).
 - Chaque match reçoit un verdict, une explication, et, quand le pronostic est faux, une raison. Les raisons sont comptées
@@ -186,7 +186,9 @@ def enregistrer_grilles(donnees, grilles, maintenant, aujourdhui, reconstituee=F
             cle_id = '%s|%s|%s' % (date_cloture, m['domicile'], m['exterieur'])
             cle_prevision = (g['format'], g['numero'], cle_id)
             ancienne = actuelles.get(cle_prevision)
-            # Une prévision déjà enregistrée n’est refaite que si la méthode a changé et que la grille n’est pas close
+            # Une prévision déjà enregistrée n’est refaite que si la méthode a changé et que la grille n’est pas close.
+            # Un match sans prévision (équipe inconnue) est recalculé tant que la grille est ouverte, mais réécrit seulement
+            # si son résultat change : sinon le journal s’allongerait à chaque passage.
             a_jour = ancienne is not None and 'proba' in ancienne and ancienne.get('version_methode', 1) == VERSION_METHODE
             if ancienne is not None and (a_jour or not ouverte):
                 continue
@@ -196,6 +198,12 @@ def enregistrer_grilles(donnees, grilles, maintenant, aujourdhui, reconstituee=F
             if reconstituee or not ouverte:
                 base['reconstituee'] = True
             entree = {**base, **pronostic_match(donnees, m['domicile'], m['exterieur']), 'version_methode': VERSION_METHODE}
+            # Toujours sans prévision, pour la même raison et dans la même version : rien de nouveau à écrire
+            sans_changement = (ancienne is not None and 'non_prevu' in ancienne and 'non_prevu' in entree
+                               and ancienne.get('version_methode', 1) == VERSION_METHODE
+                               and ancienne['non_prevu'] == entree['non_prevu'])
+            if sans_changement:
+                continue
             if ancienne is not None and 'proba' in ancienne:
                 entree['remplace'] = ancienne['enregistree_le']
             actuelles[cle_prevision] = entree

@@ -1,8 +1,11 @@
 """Contrôles des résultats de grilles (pronostic, verdict, raison, bilan), avec des données fictives."""
 import datetime as dt
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rapport  # noqa: E402
@@ -106,6 +109,66 @@ class Resultats(unittest.TestCase):
         c = {'id': 'Y', 'format': 8, 'numero': 173, 'reconstituee': True}
         d = {'id': 'Z', 'format': 8, 'numero': 172}
         self.assertEqual(rapport.prevision_du_bilan([a, b, c, d], {(8, 172, 'Z')}), {'X': a})
+
+
+MAINTENANT = '2026-11-02T10:00:00+00:00'
+PLUS_TARD = '2026-11-02T18:00:00+00:00'
+APRES_CLOTURE = '2026-11-04T10:00:00+00:00'
+PREVU = {'proba': {'1': 0.6, 'N': 0.25, '2': 0.15}, 'pronostic': '1', 'methode': 'meme_championnat', 'ligue': 'F1',
+         'contributions': {}}
+SANS = {'non_prevu': 'équipe hors des 16 championnats suivis'}
+SANS_DEUX = {'non_prevu': 'match entre deux championnats'}
+
+
+class JournalGrilles(unittest.TestCase):
+    """Le journal des grilles : un match est écrit une fois, et réécrit seulement si son résultat change."""
+
+    def setUp(self):
+        dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(dossier.cleanup)
+        self.journal = pathlib.Path(dossier.name) / 'grilles.jsonl'
+        self.calcul = {}
+        for correctif in (mock.patch.object(rapport, 'JOURNAL_GRILLES', self.journal),
+                          mock.patch.object(rapport, 'pronostic_match',
+                                            side_effect=lambda donnees, dom, ext: self.calcul[(dom, ext)])):
+            correctif.start()
+            self.addCleanup(correctif.stop)
+
+    def passage(self, maintenant, cloture=CLOTURE):
+        grille = [{'format': 15, 'numero': 91, 'cloture': cloture,
+                   'matchs': [{'domicile': 'Lens', 'exterieur': 'Lille'}, {'domicile': 'Metz', 'exterieur': 'Brest'}]}]
+        return rapport.enregistrer_grilles({}, grille, maintenant, None)
+
+    def test_meme_resultat_pas_de_nouvelle_ligne(self):
+        self.calcul = {('Lens', 'Lille'): PREVU, ('Metz', 'Brest'): SANS}
+        self.assertEqual(len(self.passage(MAINTENANT)), 2)
+        self.assertEqual(self.passage(PLUS_TARD), [])
+        self.assertEqual(len(rapport.charger_jsonl(self.journal)), 2)
+
+    def test_sans_prevision_reecrite_seulement_si_le_resultat_change(self):
+        self.calcul = {('Lens', 'Lille'): SANS, ('Metz', 'Brest'): SANS_DEUX}
+        self.passage(MAINTENANT)
+        self.assertEqual(self.passage(PLUS_TARD), [])
+        self.calcul[('Lens', 'Lille')] = PREVU          # équipe reconnue entre-temps : une ligne avec le pronostic
+        self.assertEqual([(e['domicile'], e['pronostic']) for e in self.passage(PLUS_TARD)], [('Lens', '1')])
+        self.calcul[('Metz', 'Brest')] = SANS           # autre raison d’absence de prévision : une ligne
+        self.assertEqual([e['domicile'] for e in self.passage(PLUS_TARD)], ['Metz'])
+        self.assertEqual(self.passage(PLUS_TARD), [])
+
+    def test_ancienne_methode_reecrite(self):
+        ancienne = {'id': '2026-11-03|Lens|Lille', 'format': 15, 'numero': 91,
+                    'enregistree_le': '2026-11-01T09:00:00+00:00',
+                    'non_prevu': 'équipe hors des 16 championnats suivis', 'version_methode': 2}
+        self.journal.write_text(json.dumps(ancienne, ensure_ascii=False) + '\n', encoding='utf-8')
+        self.calcul = {('Lens', 'Lille'): SANS, ('Metz', 'Brest'): SANS}
+        nouvelles = self.passage(MAINTENANT)
+        self.assertEqual([(e['domicile'], e['version_methode']) for e in nouvelles],
+                         [('Lens', rapport.VERSION_METHODE), ('Metz', rapport.VERSION_METHODE)])
+
+    def test_grille_close_rien_a_ecrire(self):
+        self.calcul = {('Lens', 'Lille'): SANS, ('Metz', 'Brest'): SANS}
+        self.passage(MAINTENANT)
+        self.assertEqual(self.passage(APRES_CLOTURE), [])
 
 
 if __name__ == '__main__':
