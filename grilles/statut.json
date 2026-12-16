@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-16T08:44:54Z",
+ "verifie_le": "2026-12-16T21:17:05Z",
  "formats": {
   "7": {
    "ok": true,
@@ -30,19 +30,26 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    175,
-    176
+    176,
+    177
    ],
    "equipes_inconnues": [
-    "Mamelodi",
-    "Mirandes",
-    "Sant Andreu",
     "Versailles 78",
     "Bayonne",
     "Ca Pontarlier",
     "Rouen",
     "Nîmes",
-    "Cannes"
+    "Cannes",
+    "US Castanet",
+    "Valenciennes",
+    "Endoume",
+    "Bourgenbresse",
+    "Saint Omer",
+    "Rcf Besancon",
+    "FC Bressuire",
+    "Genêts Anglet",
+    "Fleury 91",
+    "Concarneau"
    ],
    "erreur": null,
    "messages": []
