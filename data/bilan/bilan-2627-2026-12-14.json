@@ -9,20 +9,20 @@
  "resume": {
   "matchs": 1317,
   "precision": 0.510250569476082,
-  "brier": 0.6036803915055892,
-  "log_loss": 1.0135165058087228,
+  "brier": 0.6036803915055974,
+  "log_loss": 1.0135165058087348,
   "log_loss_reference": 1.0620076756436438,
-  "competence": 0.0456599052408283,
+  "competence": 0.04565990524081698,
   "ecart_reference": {
-   "moyenne": 0.04849116983492116,
-   "bas": 0.02598678474476032,
-   "haut": 0.070995554925082,
+   "moyenne": 0.048491169834909156,
+   "bas": 0.025986784744747086,
+   "haut": 0.07099555492507123,
    "matchs": 1317
   },
   "prevue": {
-   "H": 0.4369023464802806,
-   "D": 0.24438523843482624,
-   "A": 0.3187124150848932
+   "H": 0.43690234648029286,
+   "D": 0.24438523843482046,
+   "A": 0.3187124150848867
   },
   "observee": {
    "H": 0.45785876993166286,
@@ -35,111 +35,111 @@
    "semaine": "2026-10-05",
    "matchs": 48,
    "precision": 0.5416666666666666,
-   "log_loss": 0.960609609179616,
-   "log_loss_cumule": 0.960609609179616,
+   "log_loss": 0.9606096091797022,
+   "log_loss_cumule": 0.9606096091797022,
    "log_loss_reference_cumule": 1.0326484863412873,
    "precision_cumulee": 0.5416666666666666,
-   "competence_cumulee": 0.06976127706041357
+   "competence_cumulee": 0.06976127706033008
   },
   {
    "semaine": "2026-10-12",
    "matchs": 146,
    "precision": 0.547945205479452,
-   "log_loss": 1.0407344213189282,
-   "log_loss_cumule": 1.020909725531882,
+   "log_loss": 1.0407344213189236,
+   "log_loss_cumule": 1.0209097255318997,
    "log_loss_reference_cumule": 1.050101828743387,
    "precision_cumulee": 0.5463917525773195,
-   "competence_cumulee": 0.027799307088568703
+   "competence_cumulee": 0.027799307088551828
   },
   {
    "semaine": "2026-10-19",
    "matchs": 148,
    "precision": 0.5,
-   "log_loss": 0.9965168538795443,
-   "log_loss_cumule": 1.010353745986426,
+   "log_loss": 0.9965168538795455,
+   "log_loss_cumule": 1.0103537459864365,
    "log_loss_reference_cumule": 1.0563836449175636,
    "precision_cumulee": 0.5263157894736842,
-   "competence_cumulee": 0.043573089334159154
+   "competence_cumulee": 0.04357308933414927
   },
   {
    "semaine": "2026-10-26",
    "matchs": 164,
    "precision": 0.5670731707317073,
-   "log_loss": 0.9854726770523597,
-   "log_loss_cumule": 1.002289526015701,
+   "log_loss": 0.9854726770523965,
+   "log_loss_cumule": 1.00228952601572,
    "log_loss_reference_cumule": 1.0482735222582646,
    "precision_cumulee": 0.5395256916996047,
-   "competence_cumulee": 0.04386641011737247
+   "competence_cumulee": 0.04386641011735426
   },
   {
    "semaine": "2026-11-02",
    "matchs": 171,
    "precision": 0.52046783625731,
-   "log_loss": 0.9862812188770383,
-   "log_loss_cumule": 0.9982460688211495,
+   "log_loss": 0.9862812188770136,
+   "log_loss_cumule": 0.9982460688211574,
    "log_loss_reference_cumule": 1.0512844919889963,
    "precision_cumulee": 0.534711964549483,
-   "competence_cumulee": 0.050451065883697965
+   "competence_cumulee": 0.050451065883690416
   },
   {
    "semaine": "2026-11-09",
    "matchs": 12,
    "precision": 0.4166666666666667,
-   "log_loss": 1.1560449881166661,
-   "log_loss_cumule": 1.000994380913379,
+   "log_loss": 1.156044988116782,
+   "log_loss_cumule": 1.000994380913389,
    "log_loss_reference_cumule": 1.051814718611144,
    "precision_cumulee": 0.532656023222061,
-   "competence_cumulee": 0.0483168154985224
+   "competence_cumulee": 0.048316815498512966
   },
   {
    "semaine": "2026-11-16",
    "matchs": 132,
    "precision": 0.5606060606060606,
-   "log_loss": 0.9643859973273572,
-   "log_loss_cumule": 0.9951085019446155,
+   "log_loss": 0.9643859973273723,
+   "log_loss_cumule": 0.9951085019446263,
    "log_loss_reference_cumule": 1.050497861905253,
    "precision_cumulee": 0.5371498172959805,
-   "competence_cumulee": 0.05272677077150789
+   "competence_cumulee": 0.05272677077149768
   },
   {
    "semaine": "2026-11-23",
    "matchs": 162,
    "precision": 0.5185185185185185,
-   "log_loss": 1.018686235607649,
-   "log_loss_cumule": 0.9989941508290625,
+   "log_loss": 1.0186862356076247,
+   "log_loss_cumule": 0.9989941508290675,
    "log_loss_reference_cumule": 1.052338264059423,
    "precision_cumulee": 0.5340793489318413,
-   "competence_cumulee": 0.05069103258165686
+   "competence_cumulee": 0.050691032581652196
   },
   {
    "semaine": "2026-11-30",
    "matchs": 154,
    "precision": 0.44155844155844154,
-   "log_loss": 1.0620464103725649,
-   "log_loss_cumule": 1.0075342106089213,
+   "log_loss": 1.0620464103725773,
+   "log_loss_cumule": 1.0075342106089273,
    "log_loss_reference_cumule": 1.0589606458762186,
    "precision_cumulee": 0.5215479331574319,
-   "competence_cumulee": 0.048563122215694254
+   "competence_cumulee": 0.04856312221568859
   },
   {
    "semaine": "2026-12-07",
    "matchs": 171,
    "precision": 0.4444444444444444,
-   "log_loss": 1.0412748035781352,
-   "log_loss_cumule": 1.0119452514328782,
+   "log_loss": 1.0412748035782073,
+   "log_loss_cumule": 1.0119452514328928,
    "log_loss_reference_cumule": 1.061551519770022,
    "precision_cumulee": 0.5114678899082569,
-   "competence_cumulee": 0.046729967800235195
+   "competence_cumulee": 0.04672996780022143
   },
   {
    "semaine": "2026-12-14",
    "matchs": 9,
    "precision": 0.3333333333333333,
-   "log_loss": 1.2418721417648009,
-   "log_loss_cumule": 1.0135165058087228,
+   "log_loss": 1.241872141764436,
+   "log_loss_cumule": 1.0135165058087348,
    "log_loss_reference_cumule": 1.0620076756436438,
    "precision_cumulee": 0.510250569476082,
-   "competence_cumulee": 0.0456599052408283
+   "competence_cumulee": 0.04565990524081698
   }
  ],
  "calibration": [
@@ -148,7 +148,7 @@
    "de": 0.0,
    "a": 0.2,
    "matchs": 110,
-   "prevue": 0.14681150876560028,
+   "prevue": 0.14681150876558363,
    "observee": 0.13636363636363635
   },
   {
@@ -156,7 +156,7 @@
    "de": 0.2,
    "a": 0.3,
    "matchs": 192,
-   "prevue": 0.25701269112300823,
+   "prevue": 0.25701269112301356,
    "observee": 0.328125
   },
   {
@@ -164,7 +164,7 @@
    "de": 0.3,
    "a": 0.4,
    "matchs": 268,
-   "prevue": 0.3520036775329802,
+   "prevue": 0.3520036775329629,
    "observee": 0.40298507462686567
   },
   {
@@ -172,7 +172,7 @@
    "de": 0.4,
    "a": 0.5,
    "matchs": 284,
-   "prevue": 0.4487147881425686,
+   "prevue": 0.4487147881425879,
    "observee": 0.44366197183098594
   },
   {
@@ -180,7 +180,7 @@
    "de": 0.5,
    "a": 0.6,
    "matchs": 224,
-   "prevue": 0.5480627414570911,
+   "prevue": 0.5480627414571227,
    "observee": 0.5982142857142857
   },
   {
@@ -188,7 +188,7 @@
    "de": 0.6,
    "a": 1.0,
    "matchs": 239,
-   "prevue": 0.6919106617446835,
+   "prevue": 0.6919106617447213,
    "observee": 0.6569037656903766
   },
   {
@@ -196,7 +196,7 @@
    "de": 0.0,
    "a": 0.2,
    "matchs": 275,
-   "prevue": 0.16620415790969575,
+   "prevue": 0.1662041579096808,
    "observee": 0.2
   },
   {
@@ -204,7 +204,7 @@
    "de": 0.2,
    "a": 0.3,
    "matchs": 845,
-   "prevue": 0.24906374963136965,
+   "prevue": 0.2490637496313675,
    "observee": 0.23550295857988165
   },
   {
@@ -212,7 +212,7 @@
    "de": 0.3,
    "a": 0.4,
    "matchs": 188,
-   "prevue": 0.3275195458081864,
+   "prevue": 0.3275195458081713,
    "observee": 0.26063829787234044
   },
   {
@@ -220,7 +220,7 @@
    "de": 0.4,
    "a": 0.5,
    "matchs": 7,
-   "prevue": 0.4382528871328164,
+   "prevue": 0.4382528871329504,
    "observee": 0.14285714285714285
   },
   {
@@ -228,7 +228,7 @@
    "de": 0.5,
    "a": 0.6,
    "matchs": 2,
-   "prevue": 0.5244511665618676,
+   "prevue": 0.5244511665619656,
    "observee": 0.5
   },
   {
@@ -236,7 +236,7 @@
    "de": 0.0,
    "a": 0.2,
    "matchs": 362,
-   "prevue": 0.12930188702687576,
+   "prevue": 0.1293018870268694,
    "observee": 0.16022099447513813
   },
   {
@@ -244,7 +244,7 @@
    "de": 0.2,
    "a": 0.3,
    "matchs": 305,
-   "prevue": 0.25049144533881806,
+   "prevue": 0.25049144533880324,
    "observee": 0.26557377049180325
   },
   {
@@ -252,7 +252,7 @@
    "de": 0.3,
    "a": 0.4,
    "matchs": 267,
-   "prevue": 0.3481741368758979,
+   "prevue": 0.3481741368758969,
    "observee": 0.3146067415730337
   },
   {
@@ -260,7 +260,7 @@
    "de": 0.4,
    "a": 0.5,
    "matchs": 192,
-   "prevue": 0.4476361029931662,
+   "prevue": 0.447636102993164,
    "observee": 0.3958333333333333
   },
   {
@@ -268,7 +268,7 @@
    "de": 0.5,
    "a": 0.6,
    "matchs": 95,
-   "prevue": 0.5453558803299351,
+   "prevue": 0.5453558803299028,
    "observee": 0.47368421052631576
   },
   {
@@ -276,7 +276,7 @@
    "de": 0.6,
    "a": 1.0,
    "matchs": 96,
-   "prevue": 0.6856212685712427,
+   "prevue": 0.685621268571264,
    "observee": 0.6770833333333334
   }
  ],
@@ -286,20 +286,20 @@
    "nom": "Angleterre Championship",
    "matchs": 146,
    "precision": 0.5068493150684932,
-   "brier": 0.6344426454079795,
-   "log_loss": 1.0516365789969966,
+   "brier": 0.6344426454079424,
+   "log_loss": 1.051636578996955,
    "log_loss_reference": 1.0709025791846818,
-   "competence": 0.01799043214776186,
+   "competence": 0.017990432147800606,
    "ecart_reference": {
-    "moyenne": 0.01926600018768524,
-    "bas": -0.041695883183381854,
-    "haut": 0.08022788355875234,
+    "moyenne": 0.019266000187726888,
+    "bas": -0.04169588318335494,
+    "haut": 0.08022788355880872,
     "matchs": 146
    },
    "prevue": {
-    "H": 0.4320244176174217,
-    "D": 0.24584802469602857,
-    "A": 0.32212755768654966
+    "H": 0.43202441761745014,
+    "D": 0.24584802469603134,
+    "A": 0.3221275576865185
    },
    "observee": {
     "H": 0.4520547945205479,
@@ -312,20 +312,20 @@
    "nom": "Italie Serie B",
    "matchs": 113,
    "precision": 0.3805309734513274,
-   "brier": 0.6524970892166136,
-   "log_loss": 1.0670940940056657,
+   "brier": 0.6524970892165881,
+   "log_loss": 1.0670940940056224,
    "log_loss_reference": 1.0920715404622865,
-   "competence": 0.02287162107168139,
+   "competence": 0.022871621071721027,
    "ecart_reference": {
-    "moyenne": 0.024977446456620724,
-    "bas": -0.03127884712503971,
-    "haut": 0.08123374003828117,
+    "moyenne": 0.024977446456664026,
+    "bas": -0.03127884712500169,
+    "haut": 0.08123374003832974,
     "matchs": 113
    },
    "prevue": {
-    "H": 0.4443043011595367,
-    "D": 0.24857217368797768,
-    "A": 0.3071235251524857
+    "H": 0.4443043011594871,
+    "D": 0.24857217368801118,
+    "A": 0.3071235251525017
    },
    "observee": {
     "H": 0.4247787610619469,
@@ -338,20 +338,20 @@
    "nom": "Espagne Liga 2",
    "matchs": 107,
    "precision": 0.4672897196261682,
-   "brier": 0.6421714143928058,
-   "log_loss": 1.0740567899743718,
+   "brier": 0.6421714143928539,
+   "log_loss": 1.0740567899744313,
    "log_loss_reference": 1.072544316108568,
-   "competence": -0.0014101737737901576,
+   "competence": -0.0014101737738454467,
    "ecart_reference": {
-    "moyenne": -0.0015124738658039733,
-    "bas": -0.06494592670877856,
-    "haut": 0.061920978977170624,
+    "moyenne": -0.001512473865863542,
+    "bas": -0.0649459267088136,
+    "haut": 0.06192097897708652,
     "matchs": 107
    },
    "prevue": {
-    "H": 0.445593273537104,
-    "D": 0.26284560857689815,
-    "A": 0.29156111788599787
+    "H": 0.44559327353716577,
+    "D": 0.2628456085768572,
+    "A": 0.29156111788597694
    },
    "observee": {
     "H": 0.4766355140186916,
@@ -364,20 +364,20 @@
    "nom": "Italie Serie A",
    "matchs": 97,
    "precision": 0.5360824742268041,
-   "brier": 0.5994359439559466,
-   "log_loss": 1.013827072705223,
+   "brier": 0.5994359439559966,
+   "log_loss": 1.0138270727052792,
    "log_loss_reference": 1.0452174611733358,
-   "competence": 0.030032399605030236,
+   "competence": 0.0300323996049765,
    "ecart_reference": {
-    "moyenne": 0.031390388468112644,
-    "bas": -0.06276516706411364,
-    "haut": 0.12554594400033892,
+    "moyenne": 0.031390388468056724,
+    "bas": -0.06276516706416792,
+    "haut": 0.12554594400028135,
     "matchs": 97
    },
    "prevue": {
-    "H": 0.4315313048812025,
-    "D": 0.24350189893038796,
-    "A": 0.32496679618840957
+    "H": 0.4315313048812064,
+    "D": 0.24350189893040072,
+    "A": 0.32496679618839297
    },
    "observee": {
     "H": 0.4845360824742268,
@@ -390,20 +390,20 @@
    "nom": "Angleterre PL",
    "matchs": 94,
    "precision": 0.43617021276595747,
-   "brier": 0.6474290830242593,
-   "log_loss": 1.071060990985093,
+   "brier": 0.6474290830242773,
+   "log_loss": 1.0710609909851245,
    "log_loss_reference": 1.0833925767997512,
-   "competence": 0.011382379830480849,
+   "competence": 0.011382379830451761,
    "ecart_reference": {
-    "moyenne": 0.01233158581465798,
-    "bas": -0.05110591327030941,
-    "haut": 0.07576908489962537,
+    "moyenne": 0.012331585814626646,
+    "bas": -0.05110591327033945,
+    "haut": 0.07576908489959275,
     "matchs": 94
    },
    "prevue": {
-    "H": 0.4305730456002481,
-    "D": 0.24810399865892874,
-    "A": 0.32132295574082315
+    "H": 0.4305730456002722,
+    "D": 0.24810399865892968,
+    "A": 0.32132295574079806
    },
    "observee": {
     "H": 0.44680851063829785,
@@ -416,20 +416,20 @@
    "nom": "Espagne Liga",
    "matchs": 88,
    "precision": 0.5,
-   "brier": 0.5897070635777224,
-   "log_loss": 1.0007515594149639,
+   "brier": 0.5897070635777492,
+   "log_loss": 1.000751559414993,
    "log_loss_reference": 1.0997761489639435,
-   "competence": 0.09004067749811351,
+   "competence": 0.09004067749808697,
    "ecart_reference": {
-    "moyenne": 0.09902458954897955,
-    "bas": 0.0011756575268999786,
-    "haut": 0.19687352157105914,
+    "moyenne": 0.09902458954895059,
+    "bas": 0.001175657526876206,
+    "haut": 0.19687352157102497,
     "matchs": 88
    },
    "prevue": {
-    "H": 0.43935606087729545,
-    "D": 0.2416720568910206,
-    "A": 0.318971882231684
+    "H": 0.439356060877299,
+    "D": 0.24167205689103158,
+    "A": 0.31897188223166945
    },
    "observee": {
     "H": 0.375,
@@ -442,20 +442,20 @@
    "nom": "Turquie Super Lig",
    "matchs": 76,
    "precision": 0.7105263157894737,
-   "brier": 0.47755304978843954,
-   "log_loss": 0.8354106381058823,
+   "brier": 0.4775530497884532,
+   "log_loss": 0.8354106381059093,
    "log_loss_reference": 1.027886807803656,
-   "competence": 0.18725424651479716,
+   "competence": 0.18725424651477085,
    "ecart_reference": {
-    "moyenne": 0.19247616969777365,
-    "bas": 0.10653533255202413,
-    "haut": 0.27841700684352316,
+    "moyenne": 0.1924761696977468,
+    "bas": 0.10653533255196967,
+    "haut": 0.27841700684352394,
     "matchs": 76
    },
    "prevue": {
-    "H": 0.4313082313350057,
-    "D": 0.24391446573415543,
-    "A": 0.3247773029308389
+    "H": 0.4313082313349788,
+    "D": 0.2439144657341759,
+    "A": 0.3247773029308452
    },
    "observee": {
     "H": 0.47368421052631576,
@@ -468,20 +468,20 @@
    "nom": "Allemagne 2. Bundesliga",
    "matchs": 75,
    "precision": 0.5066666666666667,
-   "brier": 0.62488005880613,
-   "log_loss": 1.0414620485132238,
+   "brier": 0.6248800588061428,
+   "log_loss": 1.0414620485132684,
    "log_loss_reference": 1.0435443106104636,
-   "competence": 0.001995374873944522,
+   "competence": 0.0019953748739016675,
    "ecart_reference": {
-    "moyenne": 0.002082262097239989,
-    "bas": -0.06305865439140916,
-    "haut": 0.06722317858588915,
+    "moyenne": 0.002082262097195273,
+    "bas": -0.0630586543915021,
+    "haut": 0.06722317858589263,
     "matchs": 75
    },
    "prevue": {
-    "H": 0.44375709258767043,
-    "D": 0.23432516061433475,
-    "A": 0.3219177467979948
+    "H": 0.4437570925877254,
+    "D": 0.2343251606142993,
+    "A": 0.32191774679797525
    },
    "observee": {
     "H": 0.5466666666666666,
@@ -494,20 +494,20 @@
    "nom": "France L1",
    "matchs": 75,
    "precision": 0.49333333333333335,
-   "brier": 0.607894964227759,
-   "log_loss": 1.021954052412462,
+   "brier": 0.6078949642277043,
+   "log_loss": 1.021954052412368,
    "log_loss_reference": 1.043288940793991,
-   "competence": 0.02044964491360579,
+   "competence": 0.02044964491369583,
    "ecart_reference": {
-    "moyenne": 0.021334888381528996,
-    "bas": -0.06095279946552777,
-    "haut": 0.10362257622858577,
+    "moyenne": 0.02133488838162279,
+    "bas": -0.0609527994654018,
+    "haut": 0.10362257622864737,
     "matchs": 75
    },
    "prevue": {
-    "H": 0.42984897578655423,
-    "D": 0.25746051476840726,
-    "A": 0.31269050944503857
+    "H": 0.4298489757865658,
+    "D": 0.2574605147683812,
+    "A": 0.31269050944505294
    },
    "observee": {
     "H": 0.4533333333333333,
@@ -520,20 +520,20 @@
    "nom": "Allemagne Bundesliga",
    "matchs": 74,
    "precision": 0.581081081081081,
-   "brier": 0.6027689180545484,
-   "log_loss": 1.0064900105010726,
+   "brier": 0.6027689180545369,
+   "log_loss": 1.0064900105010575,
    "log_loss_reference": 1.049729082266558,
-   "competence": 0.04119069624338145,
+   "competence": 0.041190696243395775,
    "ecart_reference": {
-    "moyenne": 0.04323907176548529,
-    "bas": -0.05508348371635044,
-    "haut": 0.14156162724732102,
+    "moyenne": 0.043239071765500334,
+    "bas": -0.055083483716352785,
+    "haut": 0.14156162724735344,
     "matchs": 74
    },
    "prevue": {
-    "H": 0.43728761737534144,
-    "D": 0.23456150471931148,
-    "A": 0.3281508779053471
+    "H": 0.43728761737532473,
+    "D": 0.23456150471930307,
+    "A": 0.3281508779053722
    },
    "observee": {
     "H": 0.4864864864864865,
@@ -546,20 +546,20 @@
    "nom": "Pays-Bas Eredivisie",
    "matchs": 74,
    "precision": 0.5,
-   "brier": 0.6456782964683371,
-   "log_loss": 1.1040940552797645,
+   "brier": 0.6456782964683934,
+   "log_loss": 1.1040940552798437,
    "log_loss_reference": 1.0797984132501137,
-   "competence": -0.022500164596947814,
+   "competence": -0.02250016459702131,
    "ecart_reference": {
-    "moyenne": -0.024295642029650573,
-    "bas": -0.18032937512294317,
-    "haut": 0.13173809106364204,
+    "moyenne": -0.024295642029729836,
+    "bas": -0.18032937512300926,
+    "haut": 0.13173809106354958,
     "matchs": 74
    },
    "prevue": {
-    "H": 0.40522646181678434,
-    "D": 0.24366943197640795,
-    "A": 0.3511041062068077
+    "H": 0.4052264618167581,
+    "D": 0.24366943197640767,
+    "A": 0.3511041062068342
    },
    "observee": {
     "H": 0.3918918918918919,
@@ -572,20 +572,20 @@
    "nom": "France L2",
    "matchs": 64,
    "precision": 0.4375,
-   "brier": 0.6298633902482956,
-   "log_loss": 1.044726554128306,
+   "brier": 0.6298633902482632,
+   "log_loss": 1.0447265541282658,
    "log_loss_reference": 1.0537469701666118,
-   "competence": 0.008560324531115437,
+   "competence": 0.008560324531153629,
    "ecart_reference": {
-    "moyenne": 0.009020416038305827,
-    "bas": -0.05942722797727757,
-    "haut": 0.07746806005388923,
+    "moyenne": 0.009020416038345924,
+    "bas": -0.05942722797725057,
+    "haut": 0.07746806005394243,
     "matchs": 64
    },
    "prevue": {
-    "H": 0.4373296194447414,
-    "D": 0.2540606044024709,
-    "A": 0.3086097761527877
+    "H": 0.43732961944473053,
+    "D": 0.25406060440245826,
+    "A": 0.30860977615281115
    },
    "observee": {
     "H": 0.4375,
@@ -598,20 +598,20 @@
    "nom": "Grèce Super League",
    "matchs": 59,
    "precision": 0.6779661016949152,
-   "brier": 0.4551060253108577,
-   "log_loss": 0.7940076425634413,
+   "brier": 0.45510602531079286,
+   "log_loss": 0.7940076425633612,
    "log_loss_reference": 1.0320387859918327,
-   "competence": 0.23064166449871704,
+   "competence": 0.23064166449879453,
    "ecart_reference": {
-    "moyenne": 0.23803114342839157,
-    "bas": 0.14713883067467903,
-    "haut": 0.3289234561821041,
+    "moyenne": 0.23803114342847148,
+    "bas": 0.14713883067474753,
+    "haut": 0.32892345618219543,
     "matchs": 59
    },
    "prevue": {
-    "H": 0.4563440630168079,
-    "D": 0.24407309972255536,
-    "A": 0.2995828372606367
+    "H": 0.4563440630168842,
+    "D": 0.2440730997224969,
+    "A": 0.2995828372606189
    },
    "observee": {
     "H": 0.5254237288135594,
@@ -624,20 +624,20 @@
    "nom": "Écosse Premiership",
    "matchs": 59,
    "precision": 0.5084745762711864,
-   "brier": 0.5838758939317561,
-   "log_loss": 1.005236925246065,
+   "brier": 0.5838758939318072,
+   "log_loss": 1.0052369252461184,
    "log_loss_reference": 1.0451960763068886,
-   "competence": 0.038231248630415826,
+   "competence": 0.038231248630364645,
    "ecart_reference": {
-    "moyenne": 0.03995915106082359,
-    "bas": -0.1138370478454884,
-    "haut": 0.1937553499671356,
+    "moyenne": 0.039959151060770116,
+    "bas": -0.11383704784555237,
+    "haut": 0.1937553499670926,
     "matchs": 59
    },
    "prevue": {
-    "H": 0.4405817031500995,
-    "D": 0.2234981910408448,
-    "A": 0.3359201058090557
+    "H": 0.44058170315013456,
+    "D": 0.2234981910408737,
+    "A": 0.3359201058089917
    },
    "observee": {
     "H": 0.4406779661016949,
@@ -650,20 +650,20 @@
    "nom": "Belgique Pro League",
    "matchs": 58,
    "precision": 0.5344827586206896,
-   "brier": 0.5714552915559226,
-   "log_loss": 0.9514198443434835,
+   "brier": 0.5714552915559916,
+   "log_loss": 0.951419844343578,
    "log_loss_reference": 1.0538462931642691,
-   "competence": 0.0971929677839839,
+   "competence": 0.0971929677838943,
    "ecart_reference": {
-    "moyenne": 0.1024264488207858,
-    "bas": -0.005123793502815874,
-    "haut": 0.2099766911443875,
+    "moyenne": 0.1024264488206914,
+    "bas": -0.005123793502925911,
+    "haut": 0.2099766911443087,
     "matchs": 58
    },
    "prevue": {
-    "H": 0.4543246051625154,
-    "D": 0.22730215408853496,
-    "A": 0.3183732407489497
+    "H": 0.45432460516255724,
+    "D": 0.22730215408847335,
+    "A": 0.3183732407489695
    },
    "observee": {
     "H": 0.5,
@@ -676,20 +676,20 @@
    "nom": "Portugal Liga",
    "matchs": 58,
    "precision": 0.5172413793103449,
-   "brier": 0.5721249222644187,
-   "log_loss": 0.9661823303957957,
+   "brier": 0.5721249222644668,
+   "log_loss": 0.9661823303958824,
    "log_loss_reference": 1.048345438234174,
-   "competence": 0.07837407865939039,
+   "competence": 0.07837407865930768,
    "ecart_reference": {
-    "moyenne": 0.08216310783837841,
-    "bas": -0.03834216132446697,
-    "haut": 0.20266837700122378,
+    "moyenne": 0.08216310783829162,
+    "bas": -0.03834216132458984,
+    "haut": 0.20266837700117307,
     "matchs": 58
    },
    "prevue": {
-    "H": 0.4403406432466337,
-    "D": 0.23619286988036545,
-    "A": 0.3234664868730009
+    "H": 0.4403406432466332,
+    "D": 0.2361928698803667,
+    "A": 0.32346648687300006
    },
    "observee": {
     "H": 0.4482758620689655,
@@ -707,8 +707,8 @@
    "exterieur": "Excelsior",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.8289448617310382,
-   "proba_reel": 0.03338824449362952,
+   "proba_prevue": 0.828944861731038,
+   "proba_reel": 0.0333882444936355,
    "facteurs_pour_le_prevu": [
     "buts encaissés (visiteur) : 2,36 par match, au-dessus de la moyenne",
     "tirs cadrés obtenus (domicile) : 6,83 par match, au-dessus de la moyenne",
@@ -730,8 +730,8 @@
    "exterieur": "Utrecht",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.8327397464314493,
-   "proba_reel": 0.033842253037130135,
+   "proba_prevue": 0.8327397464314275,
+   "proba_reel": 0.033842253037131696,
    "facteurs_pour_le_prevu": [
     "tirs cadrés obtenus (domicile) : 6,31 par match, au-dessus de la moyenne",
     "buts encaissés (visiteur) : 2,51 par match, au-dessus de la moyenne",
@@ -754,7 +754,7 @@
    "prevu": "2",
    "reel": "1",
    "proba_prevue": 0.8434520537407445,
-   "proba_reel": 0.044851835400419975,
+   "proba_reel": 0.044851835400420356,
    "facteurs_pour_le_prevu": [
     "tirs cadrés concédés (domicile) : 6,28 par match, au-dessus de la moyenne",
     "tirs cadrés obtenus (visiteur) : 6,40 par match, au-dessus de la moyenne",
@@ -777,8 +777,8 @@
    "exterieur": "St Johnstone",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7639679381646481,
-   "proba_reel": 0.06631479509064671,
+   "proba_prevue": 0.7639679381647231,
+   "proba_reel": 0.06631479509066854,
    "facteurs_pour_le_prevu": [
     "tirs cadrés obtenus (domicile) : 6,09 par match, au-dessus de la moyenne",
     "corners obtenus (domicile) : 6,40 par match, au-dessus de la moyenne",
@@ -800,8 +800,8 @@
    "exterieur": "Feyenoord",
    "prevu": "2",
    "reel": "1",
-   "proba_prevue": 0.7671992000826187,
-   "proba_reel": 0.06849903811187405,
+   "proba_prevue": 0.767199200082459,
+   "proba_reel": 0.06849903811198726,
    "facteurs_pour_le_prevu": [
     "tirs cadrés concédés (domicile) : 6,45 par match, au-dessus de la moyenne",
     "buts marqués (visiteur) : 2,46 par match, au-dessus de la moyenne",
@@ -823,8 +823,8 @@
    "exterieur": "Las Palmas",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7506533649890281,
-   "proba_reel": 0.06886729566499022,
+   "proba_prevue": 0.7506533649890329,
+   "proba_reel": 0.06886729566498864,
    "facteurs_pour_le_prevu": [
     "matchs sur 30 jours (visiteur) : 4 matchs sur 30 jours, au-dessus de la moyenne",
     "cartons reçus (domicile) : 3,11 par match, au-dessus de la moyenne",
@@ -846,8 +846,8 @@
    "exterieur": "Espanol",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7530025193717509,
-   "proba_reel": 0.07079756566255885,
+   "proba_prevue": 0.753002519371746,
+   "proba_reel": 0.0707975656625544,
    "facteurs_pour_le_prevu": [
     "tirs cadrés obtenus (domicile) : 5,43 par match, au-dessus de la moyenne",
     "corners obtenus (visiteur) : 3,55 par match, sous la moyenne",
@@ -869,8 +869,8 @@
    "exterieur": "Bolton",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7407026659835435,
-   "proba_reel": 0.07882042306356912,
+   "proba_prevue": 0.7407026659837508,
+   "proba_reel": 0.07882042306353529,
    "facteurs_pour_le_prevu": [
     "matchs sur 30 jours (visiteur) : 5 matchs sur 30 jours, au-dessus de la moyenne",
     "buts encaissés (visiteur) : 1,81 par match, au-dessus de la moyenne",
@@ -893,8 +893,8 @@
    "exterieur": "Academico Viseu",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7403082739077177,
-   "proba_reel": 0.07937716354477886,
+   "proba_prevue": 0.7403082739077245,
+   "proba_reel": 0.07937716354477553,
    "facteurs_pour_le_prevu": [
     "matchs sur 30 jours (domicile) : 1 matchs sur 30 jours, sous la moyenne",
     "tirs cadrés concédés (domicile) : 3,48 par match, sous la moyenne",
@@ -916,8 +916,8 @@
    "exterieur": "Falkirk",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.6873912356924079,
-   "proba_reel": 0.07938332293570015,
+   "proba_prevue": 0.6873912356924238,
+   "proba_reel": 0.07938332293571349,
    "facteurs_pour_le_prevu": [
     "matchs sur 30 jours (visiteur) : 5 matchs sur 30 jours, au-dessus de la moyenne",
     "tirs cadrés concédés (visiteur) : 5,41 par match, au-dessus de la moyenne",
@@ -939,8 +939,8 @@
    "exterieur": "Alaves",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7444990828500716,
-   "proba_reel": 0.08122278971400246,
+   "proba_prevue": 0.7444990828500546,
+   "proba_reel": 0.08122278971406124,
    "facteurs_pour_le_prevu": [
     "tirs cadrés obtenus (domicile) : 5,84 par match, au-dessus de la moyenne",
     "forme sur 5 matchs (domicile) : 3,00 point(s) par match, au-dessus de la moyenne",
@@ -963,8 +963,8 @@
    "exterieur": "Lecce",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7936792040122492,
-   "proba_reel": 0.08334325041951854,
+   "proba_prevue": 0.7936792040123752,
+   "proba_reel": 0.0833432504194817,
    "facteurs_pour_le_prevu": [
     "buts encaissés (visiteur) : 1,90 par match, au-dessus de la moyenne",
     "tirs cadrés obtenus (domicile) : 5,92 par match, au-dessus de la moyenne",
@@ -986,8 +986,8 @@
    "exterieur": "St Mirren",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.7769958817254283,
-   "proba_reel": 0.08630127890671938,
+   "proba_prevue": 0.7769958817263155,
+   "proba_reel": 0.08630127890648444,
    "facteurs_pour_le_prevu": [
     "buts encaissés (visiteur) : 2,20 par match, au-dessus de la moyenne",
     "corners obtenus (domicile) : 6,44 par match, au-dessus de la moyenne",
@@ -1009,8 +1009,8 @@
    "exterieur": "Bayern Munich",
    "prevu": "2",
    "reel": "N",
-   "proba_prevue": 0.8435380429840935,
-   "proba_reel": 0.09384309477482637,
+   "proba_prevue": 0.8435380429841599,
+   "proba_reel": 0.09384309477479623,
    "facteurs_pour_le_prevu": [
     "tirs cadrés obtenus (visiteur) : 7,14 par match, au-dessus de la moyenne",
     "buts encaissés (domicile) : 2,09 par match, au-dessus de la moyenne",
@@ -1033,8 +1033,8 @@
    "exterieur": "Le Havre",
    "prevu": "1",
    "reel": "2",
-   "proba_prevue": 0.704297553780518,
-   "proba_reel": 0.09429139598538058,
+   "proba_prevue": 0.7042975537806314,
+   "proba_reel": 0.0942913959853713,
    "facteurs_pour_le_prevu": [
     "buts encaissés (visiteur) : 2,11 par match, au-dessus de la moyenne",
     "tirs cadrés concédés (visiteur) : 5,50 par match, au-dessus de la moyenne",
@@ -1075,7 +1075,7 @@
   "date_donnees": "2026-12-09",
   "matchs_ajoutes": 145,
   "avant": 1.008023424850538,
-  "apres": 1.0135165058087228,
+  "apres": 1.0135165058087348,
   "precision_avant": 0.5196245733788396,
   "precision_apres": 0.510250569476082
  },
@@ -1085,7 +1085,7 @@
    "de": 0.2,
    "a": 0.3,
    "matchs": 192,
-   "prevue": 0.25701269112300823,
+   "prevue": 0.25701269112301356,
    "observee": 0.328125,
    "sens": "sous-estime"
   }
