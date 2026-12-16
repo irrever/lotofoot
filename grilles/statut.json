@@ -1,24 +1,28 @@
 {
- "verifie_le": "2026-12-15T14:15:32Z",
+ "verifie_le": "2026-12-16T08:44:54Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    156,
-    157
+    157,
+    158
    ],
    "equipes_inconnues": [
-    "Bradford",
-    "Antequera CF",
-    "Carthagène",
-    "Ce Europa",
-    "Zamora CF",
-    "Saragosse",
     "Lincoln FC",
     "Etoile Rouge",
     "FC Lugano",
     "Ks Egnatia",
-    "Mjällby"
+    "Mjällby",
+    "Sp Milizac",
+    "Racing CF",
+    "Limonest",
+    "Chambly",
+    "Epinal",
+    "Sp Sthilaire",
+    "Orléans",
+    "Thaon",
+    "Quevilly Rouen",
+    "Chateaubriant"
    ],
    "erreur": null,
    "messages": []
@@ -70,19 +74,9 @@
   "15": {
    "ok": true,
    "grilles_ouvertes": [
-    103,
     104
    ],
    "equipes_inconnues": [
-    "Bradford",
-    "Antequera CF",
-    "Carthagène",
-    "Ce Europa",
-    "Zamora CF",
-    "Saragosse",
-    "Mirandes",
-    "Sant Andreu",
-    "Mamelodi",
     "Sp Milizac",
     "US Castanet",
     "Valenciennes",
