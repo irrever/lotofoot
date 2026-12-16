@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-15",
+ "maj": "2026-12-16",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -4042,6 +4042,69 @@
    "vu": "2026-12-15",
    "grilles": [
     "Loto Foot 8 n174"
+   ]
+  },
+  {
+   "domicile": "Antequera CF",
+   "exterieur": "Villarreal",
+   "score": "1-1",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
+   ]
+  },
+  {
+   "domicile": "Bologne",
+   "exterieur": "Palerme",
+   "score": "1-1",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
+   ]
+  },
+  {
+   "domicile": "CE Europa",
+   "exterieur": "Malaga",
+   "score": "1-0",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
+   ]
+  },
+  {
+   "domicile": "Carthagne",
+   "exterieur": "FC Sville",
+   "score": "1-1",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
+   ]
+  },
+  {
+   "domicile": "Man. City",
+   "exterieur": "Bradford",
+   "score": "5-0",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
+   ]
+  },
+  {
+   "domicile": "Saragosse",
+   "exterieur": "FC Barcelone",
+   "score": "0-3",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
+   ]
+  },
+  {
+   "domicile": "Zamora CF",
+   "exterieur": "Betis Sville",
+   "score": "0-3",
+   "vu": "2026-12-16",
+   "grilles": [
+    "Loto Foot 7 n156"
    ]
   }
  ]
