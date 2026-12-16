@@ -2016,17 +2016,17 @@
    },
    {
     "rang": 2,
+    "equipe": "AEK",
+    "points": 32,
+    "matchs": 13,
+    "diff": 26
+   },
+   {
+    "rang": 3,
     "equipe": "Olympiakos",
     "points": 32,
     "matchs": 13,
     "diff": 18
-   },
-   {
-    "rang": 3,
-    "equipe": "AEK",
-    "points": 29,
-    "matchs": 12,
-    "diff": 23
    },
    {
     "rang": 4,
@@ -2095,8 +2095,8 @@
     "rang": 13,
     "equipe": "Atromitos",
     "points": 7,
-    "matchs": 13,
-    "diff": -9
+    "matchs": 14,
+    "diff": -12
    },
    {
     "rang": 14,
