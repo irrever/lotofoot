@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
@@ -20,7 +20,7 @@
     "passeurs_cles": 0
    },
    "Bournemouth": {
-    "absents": 3,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -28,7 +28,7 @@
     "passeurs_cles": 0
    },
    "Brentford": {
-    "absents": 6,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -85,11 +85,11 @@
    },
    "Hull": {
     "absents": 8,
-    "buteur": false,
+    "buteur": true,
     "passeur": false,
-    "meme_joueur": false,
-    "buteurs_cles": 0,
-    "passeurs_cles": 0
+    "meme_joueur": true,
+    "buteurs_cles": 1,
+    "passeurs_cles": 1
    },
    "Ipswich": {
     "absents": 2,
@@ -100,7 +100,7 @@
     "passeurs_cles": 0
    },
    "Leeds": {
-    "absents": 4,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -132,7 +132,7 @@
     "passeurs_cles": 0
    },
    "Newcastle": {
-    "absents": 5,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 89,
+   "blessures_joueurs": 96,
    "buteurs": 20,
    "passeurs": 20
   },
