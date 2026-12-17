@@ -1,18 +1,12 @@
 {
- "verifie_le": "2026-12-17T13:35:29Z",
+ "verifie_le": "2026-12-17T22:21:03Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    157,
     158
    ],
    "equipes_inconnues": [
-    "Lincoln FC",
-    "Etoile Rouge",
-    "FC Lugano",
-    "Ks Egnatia",
-    "Mjällby",
     "Sp Milizac",
     "Racing CF",
     "Limonest",
@@ -57,24 +51,9 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    110,
     111
    ],
-   "equipes_inconnues": [
-    "Lincoln FC",
-    "Etoile Rouge",
-    "FC Lugano",
-    "Ks Egnatia",
-    "Mjällby",
-    "Uni.Craiova",
-    "FC Copenhague",
-    "SK Brann",
-    "Cska Sofia",
-    "FC Thun",
-    "Pafos FC",
-    "Midtjylland",
-    "Hajduk Split"
-   ],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   },
