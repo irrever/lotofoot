@@ -2,56 +2,6 @@
  "format": 8,
  "grilles": [
   {
-   "numero": 176,
-   "nom": "Loto Foot 8 · grille N°176",
-   "cloture": "2026-12-18T17:55:00+01:00",
-   "validite": "vendredi 18 décembre 2026 à 17 h 55",
-   "source": "ruedesjoueurs.com",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-176-2026.html",
-   "matchs": [
-    {
-     "domicile": "Nice",
-     "exterieur": "Toulouse",
-     "libelle": "Nice – Toulouse"
-    },
-    {
-     "domicile": "Versailles 78",
-     "exterieur": "Nantes",
-     "libelle": "Versailles 78 – Nantes"
-    },
-    {
-     "domicile": "Clermont",
-     "exterieur": "Red Star",
-     "libelle": "Clermont – Red Star"
-    },
-    {
-     "domicile": "Bayonne",
-     "exterieur": "Angers",
-     "libelle": "Bayonne – Angers"
-    },
-    {
-     "domicile": "Ca Pontarlier",
-     "exterieur": "St Etienne",
-     "libelle": "Ca Pontarlier – St Etienne"
-    },
-    {
-     "domicile": "Reims",
-     "exterieur": "Rouen",
-     "libelle": "Reims – Rouen"
-    },
-    {
-     "domicile": "Nîmes",
-     "exterieur": "Cannes",
-     "libelle": "Nîmes – Cannes"
-    },
-    {
-     "domicile": "Frosinone",
-     "exterieur": "Lazio",
-     "libelle": "Frosinone – Lazio Rome"
-    }
-   ]
-  },
-  {
    "numero": 177,
    "nom": "Loto Foot 8 · grille N°177",
    "cloture": "2026-12-20T14:40:00+01:00",

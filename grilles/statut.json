@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-18T13:08:31Z",
+ "verifie_le": "2026-12-18T22:15:26Z",
  "formats": {
   "7": {
    "ok": true,
@@ -24,16 +24,9 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    176,
     177
    ],
    "equipes_inconnues": [
-    "Versailles 78",
-    "Bayonne",
-    "Ca Pontarlier",
-    "Rouen",
-    "Nîmes",
-    "Cannes",
     "US Castanet",
     "Valenciennes",
     "Endoume",
