@@ -1,10 +1,10 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 1,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -20,7 +20,7 @@
     "passeurs_cles": 0
    },
    "Bournemouth": {
-    "absents": 4,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -28,7 +28,7 @@
     "passeurs_cles": 0
    },
    "Brentford": {
-    "absents": 9,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -36,7 +36,7 @@
     "passeurs_cles": 0
    },
    "Brighton": {
-    "absents": 8,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -84,7 +84,7 @@
     "passeurs_cles": 0
    },
    "Hull": {
-    "absents": 8,
+    "absents": 9,
     "buteur": true,
     "passeur": false,
     "meme_joueur": true,
@@ -108,7 +108,7 @@
     "passeurs_cles": 0
    },
    "Liverpool": {
-    "absents": 8,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -124,7 +124,7 @@
     "passeurs_cles": 0
    },
    "Man United": {
-    "absents": 7,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -132,7 +132,7 @@
     "passeurs_cles": 0
    },
    "Newcastle": {
-    "absents": 7,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -140,7 +140,7 @@
     "passeurs_cles": 0
    },
    "Nott'm Forest": {
-    "absents": 4,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -148,7 +148,7 @@
     "passeurs_cles": 0
    },
    "Sunderland": {
-    "absents": 7,
+    "absents": 11,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -156,7 +156,7 @@
     "passeurs_cles": 0
    },
    "Tottenham": {
-    "absents": 4,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 96,
+   "blessures_joueurs": 102,
    "buteurs": 20,
    "passeurs": 20
   },
