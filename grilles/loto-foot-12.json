@@ -70,6 +70,76 @@
      "libelle": "Arsenal – Man. United"
     }
    ]
+  },
+  {
+   "numero": 112,
+   "nom": "Loto Foot 12 · grille N°112",
+   "cloture": "2026-12-22T18:55:00+01:00",
+   "validite": "mardi 22 décembre 2026 à 18 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-12/numero-12-112-2026.html",
+   "matchs": [
+    {
+     "domicile": "Inter",
+     "exterieur": "Lazio",
+     "libelle": "Inter Milan – Lazio Rome"
+    },
+    {
+     "domicile": "Sp Lisbon",
+     "exterieur": "Estoril Praia",
+     "libelle": "Sporting – Estoril Praia"
+    },
+    {
+     "domicile": "Sp Braga",
+     "exterieur": "Viseu",
+     "libelle": "Braga – Viseu"
+    },
+    {
+     "domicile": "FC Porto B",
+     "exterieur": "Sporting B",
+     "libelle": "FC Porto B – Sporting B"
+    },
+    {
+     "domicile": "Uniao Leiria",
+     "exterieur": "FC Felgueiras",
+     "libelle": "Uniao Leiria – FC Felgueiras"
+    },
+    {
+     "domicile": "Portimonense",
+     "exterieur": "Lusitania",
+     "libelle": "Portimonense – Lusitania"
+    },
+    {
+     "domicile": "CD Tondela",
+     "exterieur": "Benfica B",
+     "libelle": "CD Tondela – Benfica B"
+    },
+    {
+     "domicile": "Paok Salonique",
+     "exterieur": "Ael Larissa",
+     "libelle": "Paok Salonique – Ael Larissa"
+    },
+    {
+     "domicile": "Kifisias Ae",
+     "exterieur": "Kalamata",
+     "libelle": "Kifisias Ae – Kalamata"
+    },
+    {
+     "domicile": "OFI Crete",
+     "exterieur": "Asteras T.",
+     "libelle": "Ofi Crète – Asteras T."
+    },
+    {
+     "domicile": "Aris Salonique",
+     "exterieur": "Niki Volos",
+     "libelle": "Aris Salonique – Niki Volos"
+    },
+    {
+     "domicile": "Olympiakos",
+     "exterieur": "AEK",
+     "libelle": "Olympiakos – AEK Athènes"
+    }
+   ]
   }
  ]
 }

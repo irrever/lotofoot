@@ -1,22 +1,22 @@
 {
- "verifie_le": "2026-12-19T12:37:07Z",
+ "verifie_le": "2026-12-19T21:32:51Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    158
+    159
    ],
    "equipes_inconnues": [
-    "Sp Milizac",
-    "Racing CF",
-    "Limonest",
-    "Chambly",
-    "Epinal",
-    "Sp Sthilaire",
-    "Orléans",
-    "Thaon",
-    "Quevilly Rouen",
-    "Chateaubriant"
+    "Estoril Praia",
+    "Viseu",
+    "FC Porto B",
+    "Sporting B",
+    "Uniao Leiria",
+    "FC Felgueiras",
+    "Portimonense",
+    "Lusitania",
+    "CD Tondela",
+    "Benfica B"
    ],
    "erreur": null,
    "messages": []
@@ -24,7 +24,8 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    177
+    177,
+    178
    ],
    "equipes_inconnues": [
     "US Castanet",
@@ -36,7 +37,11 @@
     "FC Bressuire",
     "Genêts Anglet",
     "Fleury 91",
-    "Concarneau"
+    "Concarneau",
+    "Uni.Craiova",
+    "Otelul Galati",
+    "Al Ittihad FC",
+    "Al Shabab"
    ],
    "erreur": null,
    "messages": []
@@ -44,24 +49,34 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    111
+    111,
+    112
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Estoril Praia",
+    "Viseu",
+    "FC Porto B",
+    "Sporting B",
+    "Uniao Leiria",
+    "FC Felgueiras",
+    "Portimonense",
+    "Lusitania",
+    "CD Tondela",
+    "Benfica B",
+    "Paok Salonique",
+    "Ael Larissa",
+    "Kifisias Ae",
+    "Asteras T.",
+    "Aris Salonique",
+    "Niki Volos"
+   ],
    "erreur": null,
    "messages": []
   },
   "15": {
    "ok": true,
-   "grilles_ouvertes": [
-    104
-   ],
-   "equipes_inconnues": [
-    "Sp Milizac",
-    "US Castanet",
-    "Valenciennes",
-    "Fleury 91",
-    "Concarneau"
-   ],
+   "grilles_ouvertes": [],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   }
