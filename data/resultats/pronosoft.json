@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18",
+ "maj": "2026-12-19",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -4307,6 +4307,78 @@
    "vu": "2026-12-18",
    "grilles": [
     "Loto Foot 12 n110"
+   ]
+  },
+  {
+   "domicile": "Bayonne",
+   "exterieur": "Angers",
+   "score": "3-0",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "CA Pontarlier",
+   "exterieur": "St Etienne",
+   "score": "1-2",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Clermont",
+   "exterieur": "Red Star",
+   "score": "6-1",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Frosinone",
+   "exterieur": "Lazio Rome",
+   "score": "2-6",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Nice",
+   "exterieur": "Toulouse",
+   "score": "3-1",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Nmes",
+   "exterieur": "Cannes",
+   "score": "1-1",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Reims",
+   "exterieur": "Rouen",
+   "score": "2-2",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Versailles 78",
+   "exterieur": "Nantes",
+   "score": "3-0",
+   "vu": "2026-12-19",
+   "grilles": [
+    "Loto Foot 8 n176"
    ]
   }
  ]

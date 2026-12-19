@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18",
+ "maj": "2026-12-19",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -4444,7 +4444,7 @@
   },
   "12-110": {
    "libelle": "Loto Foot 12 n110",
-   "maj": "2026-12-18",
+   "maj": "2026-12-19",
    "matchs": [
     {
      "domicile": "Monaco",
@@ -4522,7 +4522,7 @@
   },
   "7-157": {
    "libelle": "Loto Foot 7 n157",
-   "maj": "2026-12-18",
+   "maj": "2026-12-19",
    "matchs": [
     {
      "domicile": "Monaco",
@@ -4570,7 +4570,7 @@
   },
   "8-175": {
    "libelle": "Loto Foot 8 n175",
-   "maj": "2026-12-18",
+   "maj": "2026-12-19",
    "matchs": [
     {
      "domicile": "Paris SG",
@@ -4624,7 +4624,7 @@
   },
   "15-103": {
    "libelle": "Loto Foot 15 n103",
-   "maj": "2026-12-18",
+   "maj": "2026-12-19",
    "matchs": [
     {
      "domicile": "Man. City",
@@ -4715,6 +4715,60 @@
      "exterieur": "Mamelodi",
      "score": "2-0",
      "issue": "1"
+    }
+   ]
+  },
+  "8-176": {
+   "libelle": "Loto Foot 8 n176",
+   "maj": "2026-12-19",
+   "matchs": [
+    {
+     "domicile": "Nice",
+     "exterieur": "Toulouse",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Versailles 78",
+     "exterieur": "Nantes",
+     "score": "3-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Clermont",
+     "exterieur": "Red Star",
+     "score": "6-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Bayonne",
+     "exterieur": "Angers",
+     "score": "3-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "CA Pontarlier",
+     "exterieur": "St Etienne",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Reims",
+     "exterieur": "Rouen",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Nmes",
+     "exterieur": "Cannes",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Frosinone",
+     "exterieur": "Lazio Rome",
+     "score": "2-6",
+     "issue": "2"
     }
    ]
   }
