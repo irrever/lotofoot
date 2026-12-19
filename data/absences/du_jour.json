@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
@@ -12,7 +12,7 @@
     "passeurs_cles": 0
    },
    "Aston Villa": {
-    "absents": 1,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -28,7 +28,7 @@
     "passeurs_cles": 0
    },
    "Brentford": {
-    "absents": 8,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -60,7 +60,7 @@
     "passeurs_cles": 0
    },
    "Crystal Palace": {
-    "absents": 5,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -68,7 +68,7 @@
     "passeurs_cles": 0
    },
    "Everton": {
-    "absents": 1,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -100,7 +100,7 @@
     "passeurs_cles": 0
    },
    "Leeds": {
-    "absents": 5,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -140,7 +140,7 @@
     "passeurs_cles": 0
    },
    "Nott'm Forest": {
-    "absents": 5,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -156,7 +156,7 @@
     "passeurs_cles": 0
    },
    "Tottenham": {
-    "absents": 5,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 102,
+   "blessures_joueurs": 109,
    "buteurs": 20,
    "passeurs": 20
   },
@@ -322,7 +322,7 @@
    "blessures_clubs": 18,
    "blessures_joueurs": 75,
    "buteurs": 143,
-   "passeurs": 136
+   "passeurs": 138
   }
  }
 }
