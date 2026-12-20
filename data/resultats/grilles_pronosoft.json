@@ -4819,6 +4819,60 @@
      "issue": "2"
     }
    ]
+  },
+  "8-177": {
+   "libelle": "Loto Foot 8 n177",
+   "maj": "2026-12-20",
+   "matchs": [
+    {
+     "domicile": "Lyon",
+     "exterieur": "Nancy",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "US Castanet",
+     "exterieur": "Marseille",
+     "score": "0-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Valenciennes",
+     "exterieur": "Lille",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Endoume",
+     "exterieur": "Bourgenbresse",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Saint Omer",
+     "exterieur": "RCF Besancon",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "FC Bressuire",
+     "exterieur": "Gents Anglet",
+     "score": "2-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fleury 91",
+     "exterieur": "Concarneau",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Paris FC",
+     "exterieur": "Sochaux",
+     "score": "2-3",
+     "issue": "2"
+    }
+   ]
   }
  }
 }

@@ -4400,12 +4400,57 @@
    ]
   },
   {
+   "domicile": "Endoume",
+   "exterieur": "Bourgenbresse",
+   "score": "1-0",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
+   ]
+  },
+  {
+   "domicile": "FC Bressuire",
+   "exterieur": "Gents Anglet",
+   "score": "2-3",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
+   ]
+  },
+  {
+   "domicile": "Fleury 91",
+   "exterieur": "Concarneau",
+   "score": "1-2",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
+   ]
+  },
+  {
    "domicile": "Limonest",
    "exterieur": "Annecy FC",
    "score": "1-1",
    "vu": "2026-12-20",
    "grilles": [
     "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "Lyon",
+   "exterieur": "Nancy",
+   "score": "2-2",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
+   ]
+  },
+  {
+   "domicile": "Paris FC",
+   "exterieur": "Sochaux",
+   "score": "2-3",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
    ]
   },
   {
@@ -4436,12 +4481,39 @@
    ]
   },
   {
+   "domicile": "Saint Omer",
+   "exterieur": "RCF Besancon",
+   "score": "1-3",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
+   ]
+  },
+  {
    "domicile": "Thaon",
    "exterieur": "Quevilly Rouen",
    "score": "2-1",
    "vu": "2026-12-20",
    "grilles": [
     "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "US Castanet",
+   "exterieur": "Marseille",
+   "score": "0-5",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
+   ]
+  },
+  {
+   "domicile": "Valenciennes",
+   "exterieur": "Lille",
+   "score": "1-3",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 8 n177"
    ]
   }
  ]
