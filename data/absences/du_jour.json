@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
@@ -28,7 +28,7 @@
     "passeurs_cles": 0
    },
    "Brentford": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -36,7 +36,7 @@
     "passeurs_cles": 0
    },
    "Brighton": {
-    "absents": 7,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -44,7 +44,7 @@
     "passeurs_cles": 0
    },
    "Chelsea": {
-    "absents": 4,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -76,7 +76,7 @@
     "passeurs_cles": 0
    },
    "Fulham": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -84,7 +84,7 @@
     "passeurs_cles": 0
    },
    "Hull": {
-    "absents": 9,
+    "absents": 8,
     "buteur": true,
     "passeur": false,
     "meme_joueur": true,
@@ -100,7 +100,7 @@
     "passeurs_cles": 0
    },
    "Leeds": {
-    "absents": 4,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -108,12 +108,12 @@
     "passeurs_cles": 0
    },
    "Liverpool": {
-    "absents": 9,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
     "buteurs_cles": 0,
-    "passeurs_cles": 1
+    "passeurs_cles": 0
    },
    "Man City": {
     "absents": 1,
@@ -132,7 +132,7 @@
     "passeurs_cles": 0
    },
    "Newcastle": {
-    "absents": 5,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 109,
+   "blessures_joueurs": 103,
    "buteurs": 20,
    "passeurs": 20
   },
