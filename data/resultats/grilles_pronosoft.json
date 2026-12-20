@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19",
+ "maj": "2026-12-20",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -4444,7 +4444,7 @@
   },
   "12-110": {
    "libelle": "Loto Foot 12 n110",
-   "maj": "2026-12-19",
+   "maj": "2026-12-20",
    "matchs": [
     {
      "domicile": "Monaco",
@@ -4522,7 +4522,7 @@
   },
   "7-157": {
    "libelle": "Loto Foot 7 n157",
-   "maj": "2026-12-19",
+   "maj": "2026-12-20",
    "matchs": [
     {
      "domicile": "Monaco",
@@ -4570,7 +4570,7 @@
   },
   "8-175": {
    "libelle": "Loto Foot 8 n175",
-   "maj": "2026-12-19",
+   "maj": "2026-12-20",
    "matchs": [
     {
      "domicile": "Paris SG",
@@ -4720,7 +4720,7 @@
   },
   "8-176": {
    "libelle": "Loto Foot 8 n176",
-   "maj": "2026-12-19",
+   "maj": "2026-12-20",
    "matchs": [
     {
      "domicile": "Nice",
@@ -4768,6 +4768,54 @@
      "domicile": "Frosinone",
      "exterieur": "Lazio Rome",
      "score": "2-6",
+     "issue": "2"
+    }
+   ]
+  },
+  "7-158": {
+   "libelle": "Loto Foot 7 n158",
+   "maj": "2026-12-20",
+   "matchs": [
+    {
+     "domicile": "SP Milizac",
+     "exterieur": "Paris SG",
+     "score": "0-6",
+     "issue": "2"
+    },
+    {
+     "domicile": "Racing CF",
+     "exterieur": "Le Havre",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Limonest",
+     "exterieur": "Annecy FC",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Chambly",
+     "exterieur": "Epinal",
+     "score": "4-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "SP Sthilaire",
+     "exterieur": "Orlans",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Thaon",
+     "exterieur": "Quevilly Rouen",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Chateaubriant",
+     "exterieur": "Brest",
+     "score": "0-1",
      "issue": "2"
     }
    ]

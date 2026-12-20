@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19",
+ "maj": "2026-12-20",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -4379,6 +4379,69 @@
    "vu": "2026-12-19",
    "grilles": [
     "Loto Foot 8 n176"
+   ]
+  },
+  {
+   "domicile": "Chambly",
+   "exterieur": "Epinal",
+   "score": "4-0",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "Chateaubriant",
+   "exterieur": "Brest",
+   "score": "0-1",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "Limonest",
+   "exterieur": "Annecy FC",
+   "score": "1-1",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "Racing CF",
+   "exterieur": "Le Havre",
+   "score": "1-2",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "SP Milizac",
+   "exterieur": "Paris SG",
+   "score": "0-6",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "SP Sthilaire",
+   "exterieur": "Orlans",
+   "score": "1-1",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
+   ]
+  },
+  {
+   "domicile": "Thaon",
+   "exterieur": "Quevilly Rouen",
+   "score": "2-1",
+   "vu": "2026-12-20",
+   "grilles": [
+    "Loto Foot 7 n158"
    ]
   }
  ]
