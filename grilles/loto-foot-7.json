@@ -45,6 +45,51 @@
      "libelle": "CD Tondela – Benfica B"
     }
    ]
+  },
+  {
+   "numero": 160,
+   "nom": "Loto Foot 7 · grille N°160",
+   "cloture": "2026-12-27T14:55:00+01:00",
+   "validite": "dimanche 27 décembre 2026 à 14 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-7/numero-7-160-2026.html",
+   "matchs": [
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Arsenal",
+     "libelle": "Crystal Palace – Arsenal"
+    },
+    {
+     "domicile": "Man United",
+     "exterieur": "Nott'm Forest",
+     "libelle": "Man. United – Nottingham F."
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Chelsea",
+     "libelle": "Coventry – Chelsea"
+    },
+    {
+     "domicile": "Kv Mechelen",
+     "exterieur": "Zulte Waregem",
+     "libelle": "Kv Mechelen – Zulte Waregem"
+    },
+    {
+     "domicile": "RC Genk",
+     "exterieur": "Lommel United",
+     "libelle": "RC Genk – Lommel United"
+    },
+    {
+     "domicile": "Gent",
+     "exterieur": "Royal Antwerp",
+     "libelle": "La Gantoise – Royal Antwerp"
+    },
+    {
+     "domicile": "Sampdoria",
+     "exterieur": "Hellas Vérone",
+     "libelle": "Sampdoria – Hellas Vérone"
+    }
+   ]
   }
  ]
 }
