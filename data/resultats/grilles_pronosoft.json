@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20",
+ "maj": "2026-12-21",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -4720,7 +4720,7 @@
   },
   "8-176": {
    "libelle": "Loto Foot 8 n176",
-   "maj": "2026-12-20",
+   "maj": "2026-12-21",
    "matchs": [
     {
      "domicile": "Nice",
@@ -4774,7 +4774,7 @@
   },
   "7-158": {
    "libelle": "Loto Foot 7 n158",
-   "maj": "2026-12-20",
+   "maj": "2026-12-21",
    "matchs": [
     {
      "domicile": "SP Milizac",
@@ -4822,7 +4822,7 @@
   },
   "8-177": {
    "libelle": "Loto Foot 8 n177",
-   "maj": "2026-12-20",
+   "maj": "2026-12-21",
    "matchs": [
     {
      "domicile": "Lyon",
@@ -4871,6 +4871,180 @@
      "exterieur": "Sochaux",
      "score": "2-3",
      "issue": "2"
+    }
+   ]
+  },
+  "12-111": {
+   "libelle": "Loto Foot 12 n111",
+   "maj": "2026-12-21",
+   "matchs": [
+    {
+     "domicile": "La Corogne",
+     "exterieur": "Real Madrid",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Alaves",
+     "exterieur": "Elche",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Getafe",
+     "exterieur": "Levante",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Atalanta",
+     "exterieur": "Naples",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Torino",
+     "exterieur": "Cagliari",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Venezia FC",
+     "exterieur": "AC Monza",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Union Berlin",
+     "exterieur": "Hoffenheim",
+     "score": "1-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fribourg",
+     "exterieur": "Stuttgart",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Sunderland",
+     "exterieur": "Crystal Palace",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Nottingham F.",
+     "exterieur": "Everton",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Brighton Hove",
+     "exterieur": "Ipswich",
+     "score": "4-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Man. United",
+     "score": "3-2",
+     "issue": "1"
+    }
+   ]
+  },
+  "15-104": {
+   "libelle": "Loto Foot 15 n104",
+   "maj": "2026-12-21",
+   "matchs": [
+    {
+     "domicile": "SP Milizac",
+     "exterieur": "Paris SG",
+     "score": "0-6",
+     "issue": "2"
+    },
+    {
+     "domicile": "US Castanet",
+     "exterieur": "Marseille",
+     "score": "0-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Valenciennes",
+     "exterieur": "Lille",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Lyon",
+     "exterieur": "Nancy",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Fleury 91",
+     "exterieur": "Concarneau",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "FC Barcelone",
+     "exterieur": "Real Sociedad",
+     "score": "3-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Celta Vigo",
+     "exterieur": "Atl. Madrid",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "La Corogne",
+     "exterieur": "Real Madrid",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "AS Rome",
+     "exterieur": "Juventus Turin",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fiorentina",
+     "exterieur": "Bologne",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Atalanta",
+     "exterieur": "Naples",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "RB Leipzig",
+     "exterieur": "Dortmund",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Nottingham F.",
+     "exterieur": "Everton",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Liverpool",
+     "exterieur": "Tottenham",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Arsenal",
+     "exterieur": "Man. United",
+     "score": "3-2",
+     "issue": "1"
     }
    ]
   }

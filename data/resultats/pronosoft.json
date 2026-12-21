@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20",
+ "maj": "2026-12-21",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -4423,7 +4423,8 @@
    "score": "1-2",
    "vu": "2026-12-20",
    "grilles": [
-    "Loto Foot 8 n177"
+    "Loto Foot 8 n177",
+    "Loto Foot 15 n104"
    ]
   },
   {
@@ -4441,7 +4442,8 @@
    "score": "2-2",
    "vu": "2026-12-20",
    "grilles": [
-    "Loto Foot 8 n177"
+    "Loto Foot 8 n177",
+    "Loto Foot 15 n104"
    ]
   },
   {
@@ -4468,7 +4470,8 @@
    "score": "0-6",
    "vu": "2026-12-20",
    "grilles": [
-    "Loto Foot 7 n158"
+    "Loto Foot 7 n158",
+    "Loto Foot 15 n104"
    ]
   },
   {
@@ -4504,7 +4507,8 @@
    "score": "0-5",
    "vu": "2026-12-20",
    "grilles": [
-    "Loto Foot 8 n177"
+    "Loto Foot 8 n177",
+    "Loto Foot 15 n104"
    ]
   },
   {
@@ -4513,7 +4517,174 @@
    "score": "1-3",
    "vu": "2026-12-20",
    "grilles": [
-    "Loto Foot 8 n177"
+    "Loto Foot 8 n177",
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "AS Rome",
+   "exterieur": "Juventus Turin",
+   "score": "0-3",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Alaves",
+   "exterieur": "Elche",
+   "score": "2-0",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "Arsenal",
+   "exterieur": "Man. United",
+   "score": "3-2",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111",
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Atalanta",
+   "exterieur": "Naples",
+   "score": "2-2",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111",
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Brighton Hove",
+   "exterieur": "Ipswich",
+   "score": "4-0",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "Celta Vigo",
+   "exterieur": "Atl. Madrid",
+   "score": "0-2",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "FC Barcelone",
+   "exterieur": "Real Sociedad",
+   "score": "3-0",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Fiorentina",
+   "exterieur": "Bologne",
+   "score": "1-3",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Fribourg",
+   "exterieur": "Stuttgart",
+   "score": "2-1",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "Getafe",
+   "exterieur": "Levante",
+   "score": "1-0",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "La Corogne",
+   "exterieur": "Real Madrid",
+   "score": "0-3",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111",
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Liverpool",
+   "exterieur": "Tottenham",
+   "score": "2-1",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Nottingham F.",
+   "exterieur": "Everton",
+   "score": "2-1",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111",
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "RB Leipzig",
+   "exterieur": "Dortmund",
+   "score": "2-0",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 15 n104"
+   ]
+  },
+  {
+   "domicile": "Sunderland",
+   "exterieur": "Crystal Palace",
+   "score": "2-2",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "Torino",
+   "exterieur": "Cagliari",
+   "score": "1-0",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "Union Berlin",
+   "exterieur": "Hoffenheim",
+   "score": "1-5",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
+   ]
+  },
+  {
+   "domicile": "Venezia FC",
+   "exterieur": "AC Monza",
+   "score": "1-2",
+   "vu": "2026-12-21",
+   "grilles": [
+    "Loto Foot 12 n111"
    ]
   }
  ]
