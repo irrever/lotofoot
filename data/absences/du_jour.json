@@ -1,10 +1,10 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 2,
+    "absents": 1,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -60,7 +60,7 @@
     "passeurs_cles": 0
    },
    "Crystal Palace": {
-    "absents": 8,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -124,7 +124,7 @@
     "passeurs_cles": 0
    },
    "Man United": {
-    "absents": 9,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -140,7 +140,7 @@
     "passeurs_cles": 0
    },
    "Nott'm Forest": {
-    "absents": 6,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -148,7 +148,7 @@
     "passeurs_cles": 0
    },
    "Sunderland": {
-    "absents": 11,
+    "absents": 10,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 103,
+   "blessures_joueurs": 96,
    "buteurs": 20,
    "passeurs": 20
   },
