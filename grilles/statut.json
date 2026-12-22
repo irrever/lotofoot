@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-21T15:54:42Z",
+ "verifie_le": "2026-12-22T00:54:33Z",
  "formats": {
   "7": {
    "ok": true,
@@ -31,14 +31,10 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    178,
-    179
+    179,
+    180
    ],
    "equipes_inconnues": [
-    "Uni.Craiova",
-    "Otelul Galati",
-    "Al Ittihad FC",
-    "Al Shabab",
     "Paok Salonique",
     "Ael Larissa",
     "Kifisias Ae",
