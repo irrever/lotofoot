@@ -1,0 +1,3055 @@
+{
+ "meta": {
+  "saison": "2627",
+  "saison_libelle": "2026-27",
+  "date_donnees": "2026-12-21",
+  "genere_le": "2026-12-22",
+  "journees": 59
+ },
+ "resume": {
+  "matchs": 1446,
+  "precision": 0.5103734439834025,
+  "brier": 0.6005014158092735,
+  "log_loss": 1.0079941168272315,
+  "log_loss_reference": 1.0637110760792874,
+  "competence": 0.05237978667799714,
+  "ecart_reference": {
+   "moyenne": 0.0557169592520559,
+   "bas": 0.034634651258849306,
+   "haut": 0.0767992672452625,
+   "matchs": 1446
+  },
+  "prevue": {
+   "H": 0.43780551219069186,
+   "D": 0.2455038825561508,
+   "A": 0.3166906052531574
+  },
+  "observee": {
+   "H": 0.4557399723374827,
+   "D": 0.23582295988934993,
+   "A": 0.3084370677731674
+  }
+ },
+ "semaines": [
+  {
+   "semaine": "2026-10-05",
+   "matchs": 48,
+   "precision": 0.5416666666666666,
+   "log_loss": 0.9606096091797022,
+   "log_loss_cumule": 0.9606096091797022,
+   "log_loss_reference_cumule": 1.0326484863412873,
+   "precision_cumulee": 0.5416666666666666,
+   "competence_cumulee": 0.06976127706033008
+  },
+  {
+   "semaine": "2026-10-12",
+   "matchs": 146,
+   "precision": 0.547945205479452,
+   "log_loss": 1.0407344213189236,
+   "log_loss_cumule": 1.0209097255318997,
+   "log_loss_reference_cumule": 1.050101828743387,
+   "precision_cumulee": 0.5463917525773195,
+   "competence_cumulee": 0.027799307088551828
+  },
+  {
+   "semaine": "2026-10-19",
+   "matchs": 148,
+   "precision": 0.5,
+   "log_loss": 0.9965168538795455,
+   "log_loss_cumule": 1.0103537459864365,
+   "log_loss_reference_cumule": 1.0563836449175636,
+   "precision_cumulee": 0.5263157894736842,
+   "competence_cumulee": 0.04357308933414927
+  },
+  {
+   "semaine": "2026-10-26",
+   "matchs": 164,
+   "precision": 0.5670731707317073,
+   "log_loss": 0.9854726770523965,
+   "log_loss_cumule": 1.00228952601572,
+   "log_loss_reference_cumule": 1.0482735222582646,
+   "precision_cumulee": 0.5395256916996047,
+   "competence_cumulee": 0.04386641011735426
+  },
+  {
+   "semaine": "2026-11-02",
+   "matchs": 171,
+   "precision": 0.52046783625731,
+   "log_loss": 0.9862812188770136,
+   "log_loss_cumule": 0.9982460688211574,
+   "log_loss_reference_cumule": 1.0512844919889963,
+   "precision_cumulee": 0.534711964549483,
+   "competence_cumulee": 0.050451065883690416
+  },
+  {
+   "semaine": "2026-11-09",
+   "matchs": 12,
+   "precision": 0.4166666666666667,
+   "log_loss": 1.156044988116782,
+   "log_loss_cumule": 1.000994380913389,
+   "log_loss_reference_cumule": 1.051814718611144,
+   "precision_cumulee": 0.532656023222061,
+   "competence_cumulee": 0.048316815498512966
+  },
+  {
+   "semaine": "2026-11-16",
+   "matchs": 132,
+   "precision": 0.5606060606060606,
+   "log_loss": 0.9643859973273723,
+   "log_loss_cumule": 0.9951085019446263,
+   "log_loss_reference_cumule": 1.050497861905253,
+   "precision_cumulee": 0.5371498172959805,
+   "competence_cumulee": 0.05272677077149768
+  },
+  {
+   "semaine": "2026-11-23",
+   "matchs": 162,
+   "precision": 0.5185185185185185,
+   "log_loss": 1.0186862356076247,
+   "log_loss_cumule": 0.9989941508290675,
+   "log_loss_reference_cumule": 1.052338264059423,
+   "precision_cumulee": 0.5340793489318413,
+   "competence_cumulee": 0.050691032581652196
+  },
+  {
+   "semaine": "2026-11-30",
+   "matchs": 154,
+   "precision": 0.44155844155844154,
+   "log_loss": 1.0620464103725773,
+   "log_loss_cumule": 1.0075342106089273,
+   "log_loss_reference_cumule": 1.0589606458762186,
+   "precision_cumulee": 0.5215479331574319,
+   "competence_cumulee": 0.04856312221568859
+  },
+  {
+   "semaine": "2026-12-07",
+   "matchs": 171,
+   "precision": 0.4444444444444444,
+   "log_loss": 1.0412748035782073,
+   "log_loss_cumule": 1.0119452514328928,
+   "log_loss_reference_cumule": 1.061551519770022,
+   "precision_cumulee": 0.5114678899082569,
+   "competence_cumulee": 0.04672996780022143
+  },
+  {
+   "semaine": "2026-12-14",
+   "matchs": 132,
+   "precision": 0.5,
+   "log_loss": 0.9745462015561077,
+   "log_loss_cumule": 1.0085170051941874,
+   "log_loss_reference_cumule": 1.0635540952463043,
+   "precision_cumulee": 0.5104166666666666,
+   "competence_cumulee": 0.05174827523876069
+  },
+  {
+   "semaine": "2026-12-21",
+   "matchs": 6,
+   "precision": 0.5,
+   "log_loss": 0.8825009087578096,
+   "log_loss_cumule": 1.0079941168272315,
+   "log_loss_reference_cumule": 1.0637110760792874,
+   "precision_cumulee": 0.5103734439834025,
+   "competence_cumulee": 0.05237978667799714
+  }
+ ],
+ "calibration": [
+  {
+   "resultat": "H",
+   "de": 0.0,
+   "a": 0.2,
+   "matchs": 119,
+   "prevue": 0.14676485598300976,
+   "observee": 0.13445378151260504
+  },
+  {
+   "resultat": "H",
+   "de": 0.2,
+   "a": 0.3,
+   "matchs": 203,
+   "prevue": 0.25682545667969975,
+   "observee": 0.32019704433497537
+  },
+  {
+   "resultat": "H",
+   "de": 0.3,
+   "a": 0.4,
+   "matchs": 300,
+   "prevue": 0.35225038706039763,
+   "observee": 0.39
+  },
+  {
+   "resultat": "H",
+   "de": 0.4,
+   "a": 0.5,
+   "matchs": 312,
+   "prevue": 0.44919885921521285,
+   "observee": 0.44551282051282054
+  },
+  {
+   "resultat": "H",
+   "de": 0.5,
+   "a": 0.6,
+   "matchs": 252,
+   "prevue": 0.5472660059495151,
+   "observee": 0.5912698412698413
+  },
+  {
+   "resultat": "H",
+   "de": 0.6,
+   "a": 1.0,
+   "matchs": 260,
+   "prevue": 0.6912691975663064,
+   "observee": 0.6653846153846154
+  },
+  {
+   "resultat": "D",
+   "de": 0.0,
+   "a": 0.2,
+   "matchs": 295,
+   "prevue": 0.16646746852187388,
+   "observee": 0.2
+  },
+  {
+   "resultat": "D",
+   "de": 0.2,
+   "a": 0.3,
+   "matchs": 928,
+   "prevue": 0.24949061793163577,
+   "observee": 0.23706896551724138
+  },
+  {
+   "resultat": "D",
+   "de": 0.3,
+   "a": 0.4,
+   "matchs": 214,
+   "prevue": 0.3282558176571433,
+   "observee": 0.2803738317757009
+  },
+  {
+   "resultat": "D",
+   "de": 0.4,
+   "a": 0.5,
+   "matchs": 7,
+   "prevue": 0.4382528871329504,
+   "observee": 0.14285714285714285
+  },
+  {
+   "resultat": "D",
+   "de": 0.5,
+   "a": 0.6,
+   "matchs": 2,
+   "prevue": 0.5244511665619656,
+   "observee": 0.5
+  },
+  {
+   "resultat": "A",
+   "de": 0.0,
+   "a": 0.2,
+   "matchs": 397,
+   "prevue": 0.1293062788874741,
+   "observee": 0.1486146095717884
+  },
+  {
+   "resultat": "A",
+   "de": 0.2,
+   "a": 0.3,
+   "matchs": 348,
+   "prevue": 0.25061160316675524,
+   "observee": 0.26436781609195403
+  },
+  {
+   "resultat": "A",
+   "de": 0.3,
+   "a": 0.4,
+   "matchs": 291,
+   "prevue": 0.3477784313563484,
+   "observee": 0.31958762886597936
+  },
+  {
+   "resultat": "A",
+   "de": 0.4,
+   "a": 0.5,
+   "matchs": 203,
+   "prevue": 0.4477272280765828,
+   "observee": 0.4039408866995074
+  },
+  {
+   "resultat": "A",
+   "de": 0.5,
+   "a": 0.6,
+   "matchs": 105,
+   "prevue": 0.5446709605396183,
+   "observee": 0.47619047619047616
+  },
+  {
+   "resultat": "A",
+   "de": 0.6,
+   "a": 1.0,
+   "matchs": 102,
+   "prevue": 0.6872998323019995,
+   "observee": 0.6862745098039216
+  }
+ ],
+ "ligues": [
+  {
+   "ligue": "E1",
+   "nom": "Angleterre Championship",
+   "matchs": 158,
+   "precision": 0.5126582278481012,
+   "brier": 0.6288936550750994,
+   "log_loss": 1.0436456143644142,
+   "log_loss_reference": 1.0710964912297092,
+   "competence": 0.025628761824977198,
+   "ecart_reference": {
+    "moyenne": 0.02745087686529518,
+    "bas": -0.029733712980762477,
+    "haut": 0.08463546671135283,
+    "matchs": 158
+   },
+   "prevue": {
+    "H": 0.4323524189555944,
+    "D": 0.2485209323856667,
+    "A": 0.31912664865873885
+   },
+   "observee": {
+    "H": 0.45569620253164556,
+    "D": 0.25949367088607594,
+    "A": 0.2848101265822785
+   }
+  },
+  {
+   "ligue": "I2",
+   "nom": "Italie Serie B",
+   "matchs": 123,
+   "precision": 0.37398373983739835,
+   "brier": 0.6531597081139421,
+   "log_loss": 1.0667127935132963,
+   "log_loss_reference": 1.0924683635978856,
+   "competence": 0.02357557522285314,
+   "ecart_reference": {
+    "moyenne": 0.025755570084589258,
+    "bas": -0.02743094591637117,
+    "haut": 0.07894208608554969,
+    "matchs": 123
+   },
+   "prevue": {
+    "H": 0.44511424100204144,
+    "D": 0.2503921775860442,
+    "A": 0.30449358141191435
+   },
+   "observee": {
+    "H": 0.42276422764227645,
+    "D": 0.3089430894308943,
+    "A": 0.2682926829268293
+   }
+  },
+  {
+   "ligue": "SP2",
+   "nom": "Espagne Liga 2",
+   "matchs": 118,
+   "precision": 0.4661016949152542,
+   "brier": 0.6360027369083494,
+   "log_loss": 1.0640175271204066,
+   "log_loss_reference": 1.0725362270204324,
+   "competence": 0.007942575444459532,
+   "ecart_reference": {
+    "moyenne": 0.008518699900025739,
+    "bas": -0.04976760282875369,
+    "haut": 0.06680500262880518,
+    "matchs": 118
+   },
+   "prevue": {
+    "H": 0.4467318148647723,
+    "D": 0.2638758607602609,
+    "A": 0.28939232437496676
+   },
+   "observee": {
+    "H": 0.4745762711864407,
+    "D": 0.2796610169491525,
+    "A": 0.2457627118644068
+   }
+  },
+  {
+   "ligue": "I1",
+   "nom": "Italie Serie A",
+   "matchs": 107,
+   "precision": 0.514018691588785,
+   "brier": 0.6106212228873459,
+   "log_loss": 1.0300330492709036,
+   "log_loss_reference": 1.053716898402322,
+   "competence": 0.0224764822195872,
+   "ecart_reference": {
+    "moyenne": 0.023683849131418615,
+    "bas": -0.06331440970712443,
+    "haut": 0.11068210796996167,
+    "matchs": 107
+   },
+   "prevue": {
+    "H": 0.4305796303158619,
+    "D": 0.24545885415367963,
+    "A": 0.32396151553045843
+   },
+   "observee": {
+    "H": 0.45794392523364486,
+    "D": 0.205607476635514,
+    "A": 0.3364485981308411
+   }
+  },
+  {
+   "ligue": "E0",
+   "nom": "Angleterre PL",
+   "matchs": 104,
+   "precision": 0.4519230769230769,
+   "brier": 0.6325908255407265,
+   "log_loss": 1.0487217200145869,
+   "log_loss_reference": 1.0759887869708256,
+   "competence": 0.025341404377458465,
+   "ecart_reference": {
+    "moyenne": 0.027267066956238598,
+    "bas": -0.032481827529141666,
+    "haut": 0.08701596144161886,
+    "matchs": 104
+   },
+   "prevue": {
+    "H": 0.4414384330792116,
+    "D": 0.2501008358919052,
+    "A": 0.3084607310288833
+   },
+   "observee": {
+    "H": 0.46153846153846156,
+    "D": 0.27884615384615385,
+    "A": 0.25961538461538464
+   }
+  },
+  {
+   "ligue": "SP1",
+   "nom": "Espagne Liga",
+   "matchs": 98,
+   "precision": 0.5306122448979592,
+   "brier": 0.5699834900251519,
+   "log_loss": 0.9720691927138737,
+   "log_loss_reference": 1.0848904617679132,
+   "competence": 0.10399323528956872,
+   "ecart_reference": {
+    "moyenne": 0.11282126905403937,
+    "bas": 0.022678520165933774,
+    "haut": 0.20296401794214497,
+    "matchs": 98
+   },
+   "prevue": {
+    "H": 0.4383338307560022,
+    "D": 0.24358808370405335,
+    "A": 0.3180780855399444
+   },
+   "observee": {
+    "H": 0.3979591836734694,
+    "D": 0.25510204081632654,
+    "A": 0.3469387755102041
+   }
+  },
+  {
+   "ligue": "T1",
+   "nom": "Turquie Super Lig",
+   "matchs": 85,
+   "precision": 0.6823529411764706,
+   "brier": 0.4981163294959785,
+   "log_loss": 0.8595317719867291,
+   "log_loss_reference": 1.0378530145017442,
+   "competence": 0.1718174346688428,
+   "ecart_reference": {
+    "moyenne": 0.1783212425150149,
+    "bas": 0.09844683623533915,
+    "haut": 0.2581956487946907,
+    "matchs": 85
+   },
+   "prevue": {
+    "H": 0.4440353308267687,
+    "D": 0.244423286478908,
+    "A": 0.3115413826943233
+   },
+   "observee": {
+    "H": 0.47058823529411764,
+    "D": 0.16470588235294117,
+    "A": 0.36470588235294116
+   }
+  },
+  {
+   "ligue": "D2",
+   "nom": "Allemagne 2. Bundesliga",
+   "matchs": 84,
+   "precision": 0.5,
+   "brier": 0.6260727765988722,
+   "log_loss": 1.0411066540027816,
+   "log_loss_reference": 1.045727029812887,
+   "competence": 0.004418338321934834,
+   "ecart_reference": {
+    "moyenne": 0.0046203758101053165,
+    "bas": -0.056846401333573784,
+    "haut": 0.06608715295378442,
+    "matchs": 84
+   },
+   "prevue": {
+    "H": 0.43962870438244306,
+    "D": 0.23497725991135998,
+    "A": 0.325394035706197
+   },
+   "observee": {
+    "H": 0.5357142857142857,
+    "D": 0.25,
+    "A": 0.21428571428571427
+   }
+  },
+  {
+   "ligue": "D1",
+   "nom": "Allemagne Bundesliga",
+   "matchs": 83,
+   "precision": 0.6024096385542169,
+   "brier": 0.5874266009683163,
+   "log_loss": 0.985407736315622,
+   "log_loss_reference": 1.0433007042000673,
+   "competence": 0.055490203017579454,
+   "ecart_reference": {
+    "moyenne": 0.057892967884445416,
+    "bas": -0.031870508688860204,
+    "haut": 0.14765644445775103,
+    "matchs": 83
+   },
+   "prevue": {
+    "H": 0.44016970721162385,
+    "D": 0.23627966559992794,
+    "A": 0.32355062718844824
+   },
+   "observee": {
+    "H": 0.5060240963855421,
+    "D": 0.21686746987951808,
+    "A": 0.27710843373493976
+   }
+  },
+  {
+   "ligue": "N1",
+   "nom": "Pays-Bas Eredivisie",
+   "matchs": 83,
+   "precision": 0.5060240963855421,
+   "brier": 0.6395106625759366,
+   "log_loss": 1.093835220606069,
+   "log_loss_reference": 1.0818893638854785,
+   "competence": -0.01104166203990431,
+   "ecart_reference": {
+    "moyenne": -0.011945856720590415,
+    "bas": -0.15389733749199364,
+    "haut": 0.13000562405081278,
+    "matchs": 83
+   },
+   "prevue": {
+    "H": 0.4022601365831227,
+    "D": 0.24226878182453032,
+    "A": 0.35547108159234697
+   },
+   "observee": {
+    "H": 0.3855421686746988,
+    "D": 0.2289156626506024,
+    "A": 0.3855421686746988
+   }
+  },
+  {
+   "ligue": "F1",
+   "nom": "France L1",
+   "matchs": 75,
+   "precision": 0.49333333333333335,
+   "brier": 0.6078949642277043,
+   "log_loss": 1.021954052412368,
+   "log_loss_reference": 1.043288940793991,
+   "competence": 0.02044964491369583,
+   "ecart_reference": {
+    "moyenne": 0.02133488838162279,
+    "bas": -0.0609527994654018,
+    "haut": 0.10362257622864737,
+    "matchs": 75
+   },
+   "prevue": {
+    "H": 0.4298489757865658,
+    "D": 0.2574605147683812,
+    "A": 0.31269050944505294
+   },
+   "observee": {
+    "H": 0.4533333333333333,
+    "D": 0.16,
+    "A": 0.38666666666666666
+   }
+  },
+  {
+   "ligue": "B1",
+   "nom": "Belgique Pro League",
+   "matchs": 67,
+   "precision": 0.4925373134328358,
+   "brier": 0.5990468652087555,
+   "log_loss": 0.9912662057141669,
+   "log_loss_reference": 1.0678002512354312,
+   "competence": 0.0716744966417786,
+   "ecart_reference": {
+    "moyenne": 0.07653404552126426,
+    "bas": -0.024097359164595947,
+    "haut": 0.1771654502071245,
+    "matchs": 67
+   },
+   "prevue": {
+    "H": 0.4559855894428232,
+    "D": 0.2289511772204257,
+    "A": 0.31506323333675107
+   },
+   "observee": {
+    "H": 0.47761194029850745,
+    "D": 0.26865671641791045,
+    "A": 0.2537313432835821
+   }
+  },
+  {
+   "ligue": "G1",
+   "nom": "Grèce Super League",
+   "matchs": 67,
+   "precision": 0.6865671641791045,
+   "brier": 0.44376871841513493,
+   "log_loss": 0.7764906472578157,
+   "log_loss_reference": 1.0343806020192061,
+   "competence": 0.24931824345696885,
+   "ecart_reference": {
+    "moyenne": 0.2578899547613904,
+    "bas": 0.1738881165073496,
+    "haut": 0.34189179301543127,
+    "matchs": 67
+   },
+   "prevue": {
+    "H": 0.4531438869305817,
+    "D": 0.24302708056150002,
+    "A": 0.30382903250791826
+   },
+   "observee": {
+    "H": 0.5223880597014925,
+    "D": 0.19402985074626866,
+    "A": 0.2835820895522388
+   }
+  },
+  {
+   "ligue": "P1",
+   "nom": "Portugal Liga",
+   "matchs": 65,
+   "precision": 0.49230769230769234,
+   "brier": 0.5745542550672946,
+   "log_loss": 0.9677822910510364,
+   "log_loss_reference": 1.0753207988614977,
+   "competence": 0.10000597768063102,
+   "ecart_reference": {
+    "moyenne": 0.10753850781046119,
+    "bas": -0.0042684271047596645,
+    "haut": 0.21934544272568204,
+    "matchs": 65
+   },
+   "prevue": {
+    "H": 0.43163338850836086,
+    "D": 0.24015803768583488,
+    "A": 0.3282085738058043
+   },
+   "observee": {
+    "H": 0.4,
+    "D": 0.2153846153846154,
+    "A": 0.38461538461538464
+   }
+  },
+  {
+   "ligue": "SC0",
+   "nom": "Écosse Premiership",
+   "matchs": 65,
+   "precision": 0.5230769230769231,
+   "brier": 0.5646883059495261,
+   "log_loss": 0.9756220242863037,
+   "log_loss_reference": 1.0478843311666641,
+   "competence": 0.0689601941083583,
+   "ecart_reference": {
+    "moyenne": 0.07226230688036064,
+    "bas": -0.07085813446588282,
+    "haut": 0.2153827482266041,
+    "matchs": 65
+   },
+   "prevue": {
+    "H": 0.4394499140839612,
+    "D": 0.22484119363722652,
+    "A": 0.33570889227881223
+   },
+   "observee": {
+    "H": 0.4461538461538462,
+    "D": 0.18461538461538463,
+    "A": 0.36923076923076925
+   }
+  },
+  {
+   "ligue": "F2",
+   "nom": "France L2",
+   "matchs": 64,
+   "precision": 0.4375,
+   "brier": 0.6298633902482632,
+   "log_loss": 1.0447265541282658,
+   "log_loss_reference": 1.0537469701666118,
+   "competence": 0.008560324531153629,
+   "ecart_reference": {
+    "moyenne": 0.009020416038345924,
+    "bas": -0.05942722797725057,
+    "haut": 0.07746806005394243,
+    "matchs": 64
+   },
+   "prevue": {
+    "H": 0.43732961944473053,
+    "D": 0.25406060440245826,
+    "A": 0.30860977615281115
+   },
+   "observee": {
+    "H": 0.4375,
+    "D": 0.1875,
+    "A": 0.375
+   }
+  }
+ ],
+ "ecarts": [
+  {
+   "date": "2026-11-21",
+   "ligue": "N1",
+   "nom_ligue": "Pays-Bas Eredivisie",
+   "domicile": "Feyenoord",
+   "exterieur": "Excelsior",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.828944861731038,
+   "proba_reel": 0.0333882444936355,
+   "facteurs_pour_le_prevu": [
+    "buts encaissés (visiteur) : 2,36 par match, au-dessus de la moyenne",
+    "tirs cadrés obtenus (domicile) : 6,83 par match, au-dessus de la moyenne",
+    "tirs cadrés concédés (visiteur) : 5,60 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 2–3",
+    "tirs cadrés 3–5",
+    "tirs 16–9",
+    "corners 8–4"
+   ],
+   "lecture": "le résultat réel suit la domination en tirs cadrés, que le modèle n’avait pas anticipée : ses variables (forme, buts, résultats récents) ont davantage pesé que les tirs de ce match."
+  },
+  {
+   "date": "2026-10-18",
+   "ligue": "N1",
+   "nom_ligue": "Pays-Bas Eredivisie",
+   "domicile": "Twente",
+   "exterieur": "Utrecht",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.8327397464314275,
+   "proba_reel": 0.033842253037131696,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés obtenus (domicile) : 6,31 par match, au-dessus de la moyenne",
+    "buts encaissés (visiteur) : 2,51 par match, au-dessus de la moyenne",
+    "tirs cadrés concédés (visiteur) : 6,25 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 1–2",
+    "tirs cadrés 5–5",
+    "tirs 24–16",
+    "corners 5–4"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-10-17",
+   "ligue": "N1",
+   "nom_ligue": "Pays-Bas Eredivisie",
+   "domicile": "Den Haag",
+   "exterieur": "PSV Eindhoven",
+   "prevu": "2",
+   "reel": "1",
+   "proba_prevue": 0.8434520537407445,
+   "proba_reel": 0.044851835400420356,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés concédés (domicile) : 6,28 par match, au-dessus de la moyenne",
+    "tirs cadrés obtenus (visiteur) : 6,40 par match, au-dessus de la moyenne",
+    "corners obtenus (visiteur) : 6,16 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 2–1",
+    "tirs cadrés 5–4",
+    "tirs 16–15",
+    "corners 3–2",
+    "expulsion(s) à l’extérieur : 1"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-11-28",
+   "ligue": "SC0",
+   "nom_ligue": "Écosse Premiership",
+   "domicile": "Dundee United",
+   "exterieur": "St Johnstone",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7639679381647231,
+   "proba_reel": 0.06631479509066854,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés obtenus (domicile) : 6,09 par match, au-dessus de la moyenne",
+    "corners obtenus (domicile) : 6,40 par match, au-dessus de la moyenne",
+    "tirs cadrés concédés (visiteur) : 5,53 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 2–7",
+    "tirs cadrés 8–10",
+    "tirs 15–23",
+    "corners 12–10"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-12-05",
+   "ligue": "N1",
+   "nom_ligue": "Pays-Bas Eredivisie",
+   "domicile": "Willem II",
+   "exterieur": "Feyenoord",
+   "prevu": "2",
+   "reel": "1",
+   "proba_prevue": 0.767199200082459,
+   "proba_reel": 0.06849903811198726,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés concédés (domicile) : 6,45 par match, au-dessus de la moyenne",
+    "buts marqués (visiteur) : 2,46 par match, au-dessus de la moyenne",
+    "buts encaissés (domicile) : 2,51 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 1–0",
+    "tirs cadrés 6–5",
+    "tirs 18–18",
+    "corners 2–7"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-11-02",
+   "ligue": "SP2",
+   "nom_ligue": "Espagne Liga 2",
+   "domicile": "Oviedo",
+   "exterieur": "Las Palmas",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7506533649890329,
+   "proba_reel": 0.06886729566498864,
+   "facteurs_pour_le_prevu": [
+    "matchs sur 30 jours (visiteur) : 4 matchs sur 30 jours, au-dessus de la moyenne",
+    "cartons reçus (domicile) : 3,11 par match, au-dessus de la moyenne",
+    "tirs cadrés obtenus (visiteur) : 3,81 par match, sous la moyenne"
+   ],
+   "faits": [
+    "score 2–3",
+    "tirs cadrés 7–5",
+    "tirs 22–10",
+    "corners 7–4"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-10-30",
+   "ligue": "SP1",
+   "nom_ligue": "Espagne Liga",
+   "domicile": "Villarreal",
+   "exterieur": "Espanol",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.753002519371746,
+   "proba_reel": 0.0707975656625544,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés obtenus (domicile) : 5,43 par match, au-dessus de la moyenne",
+    "corners obtenus (visiteur) : 3,55 par match, sous la moyenne",
+    "corners obtenus (domicile) : 6,22 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 0–1",
+    "tirs cadrés 4–3",
+    "tirs 14–5",
+    "corners 7–3"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-11-28",
+   "ligue": "E1",
+   "nom_ligue": "Angleterre Championship",
+   "domicile": "Birmingham",
+   "exterieur": "Bolton",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7407026659837508,
+   "proba_reel": 0.07882042306353529,
+   "facteurs_pour_le_prevu": [
+    "matchs sur 30 jours (visiteur) : 5 matchs sur 30 jours, au-dessus de la moyenne",
+    "buts encaissés (visiteur) : 1,81 par match, au-dessus de la moyenne",
+    "buts encaissés (domicile) : 0,98 par match, sous la moyenne"
+   ],
+   "faits": [
+    "score 2–4",
+    "tirs cadrés 3–8",
+    "tirs 7–25",
+    "corners 3–5",
+    "expulsion(s) à domicile : 1"
+   ],
+   "lecture": "le résultat réel suit la domination en tirs cadrés, que le modèle n’avait pas anticipée : ses variables (forme, buts, résultats récents) ont davantage pesé que les tirs de ce match."
+  },
+  {
+   "date": "2026-10-25",
+   "ligue": "P1",
+   "nom_ligue": "Portugal Liga",
+   "domicile": "Sp Lisbon",
+   "exterieur": "Academico Viseu",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7403082739077245,
+   "proba_reel": 0.07937716354477553,
+   "facteurs_pour_le_prevu": [
+    "matchs sur 30 jours (domicile) : 1 matchs sur 30 jours, sous la moyenne",
+    "tirs cadrés concédés (domicile) : 3,48 par match, sous la moyenne",
+    "corners obtenus (visiteur) : 3,53 par match, sous la moyenne"
+   ],
+   "faits": [
+    "score 1–2",
+    "tirs cadrés 4–3",
+    "tirs 28–9",
+    "corners 10–0"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-11-08",
+   "ligue": "SC0",
+   "nom_ligue": "Écosse Premiership",
+   "domicile": "Hearts",
+   "exterieur": "Falkirk",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.6873912356924238,
+   "proba_reel": 0.07938332293571349,
+   "facteurs_pour_le_prevu": [
+    "matchs sur 30 jours (visiteur) : 5 matchs sur 30 jours, au-dessus de la moyenne",
+    "tirs cadrés concédés (visiteur) : 5,41 par match, au-dessus de la moyenne",
+    "corners obtenus (domicile) : 6,16 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 2–5",
+    "tirs cadrés 6–7",
+    "tirs 16–14",
+    "corners 4–5"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-11-28",
+   "ligue": "SP1",
+   "nom_ligue": "Espagne Liga",
+   "domicile": "Real Madrid",
+   "exterieur": "Alaves",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7444990828500546,
+   "proba_reel": 0.08122278971406124,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés obtenus (domicile) : 5,84 par match, au-dessus de la moyenne",
+    "forme sur 5 matchs (domicile) : 3,00 point(s) par match, au-dessus de la moyenne",
+    "buts encaissés (domicile) : 1,14 par match, sous la moyenne"
+   ],
+   "faits": [
+    "score 1–2",
+    "tirs cadrés 7–2",
+    "tirs 24–8",
+    "corners 13–1",
+    "expulsion(s) à domicile : 1"
+   ],
+   "lecture": "le favori a eu la plus grande part des tirs cadrés, sans que cela se traduise au score : efficacité insuffisante ou réussite adverse."
+  },
+  {
+   "date": "2026-12-05",
+   "ligue": "I1",
+   "nom_ligue": "Italie Serie A",
+   "domicile": "Napoli",
+   "exterieur": "Lecce",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7936792040123752,
+   "proba_reel": 0.0833432504194817,
+   "facteurs_pour_le_prevu": [
+    "buts encaissés (visiteur) : 1,90 par match, au-dessus de la moyenne",
+    "tirs cadrés obtenus (domicile) : 5,92 par match, au-dessus de la moyenne",
+    "corners obtenus (domicile) : 5,80 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 0–1",
+    "tirs cadrés 4–3",
+    "tirs 24–5",
+    "corners 12–3"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-12-12",
+   "ligue": "SC0",
+   "nom_ligue": "Écosse Premiership",
+   "domicile": "Dundee United",
+   "exterieur": "St Mirren",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7769958817263155,
+   "proba_reel": 0.08630127890648444,
+   "facteurs_pour_le_prevu": [
+    "buts encaissés (visiteur) : 2,20 par match, au-dessus de la moyenne",
+    "corners obtenus (domicile) : 6,44 par match, au-dessus de la moyenne",
+    "tirs cadrés obtenus (domicile) : 6,09 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 0–2",
+    "tirs cadrés 2–6",
+    "tirs 11–17",
+    "corners 8–6"
+   ],
+   "lecture": "le résultat réel suit la domination en tirs cadrés, que le modèle n’avait pas anticipée : ses variables (forme, buts, résultats récents) ont davantage pesé que les tirs de ce match."
+  },
+  {
+   "date": "2026-11-28",
+   "ligue": "D1",
+   "nom_ligue": "Allemagne Bundesliga",
+   "domicile": "Hamburg",
+   "exterieur": "Bayern Munich",
+   "prevu": "2",
+   "reel": "N",
+   "proba_prevue": 0.8435380429841599,
+   "proba_reel": 0.09384309477479623,
+   "facteurs_pour_le_prevu": [
+    "tirs cadrés obtenus (visiteur) : 7,14 par match, au-dessus de la moyenne",
+    "buts encaissés (domicile) : 2,09 par match, au-dessus de la moyenne",
+    "buts marqués (visiteur) : 2,43 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 0–0",
+    "tirs cadrés 3–0",
+    "tirs 9–11",
+    "corners 4–4",
+    "expulsion(s) à l’extérieur : 1"
+   ],
+   "lecture": "les statistiques de tirs ne désignent pas de cause nette : l’écart relève surtout de la variance d’un match."
+  },
+  {
+   "date": "2026-12-05",
+   "ligue": "F1",
+   "nom_ligue": "France L1",
+   "domicile": "Lens",
+   "exterieur": "Le Havre",
+   "prevu": "1",
+   "reel": "2",
+   "proba_prevue": 0.7042975537806314,
+   "proba_reel": 0.0942913959853713,
+   "facteurs_pour_le_prevu": [
+    "buts encaissés (visiteur) : 2,11 par match, au-dessus de la moyenne",
+    "tirs cadrés concédés (visiteur) : 5,50 par match, au-dessus de la moyenne",
+    "tirs cadrés obtenus (domicile) : 5,11 par match, au-dessus de la moyenne"
+   ],
+   "faits": [
+    "score 0–1",
+    "tirs cadrés 5–3",
+    "tirs 25–9",
+    "corners 9–4"
+   ],
+   "lecture": "le favori a eu la plus grande part des tirs cadrés, sans que cela se traduise au score : efficacité insuffisante ou réussite adverse."
+  }
+ ],
+ "journal": {
+  "enregistrees": 129,
+  "evaluees": 129,
+  "en_attente": 0,
+  "precision": 0.5193798449612403,
+  "log_loss": 0.9516547496098413,
+  "brier": 0.5677435430603566,
+  "entrees": [
+   {
+    "date": "2026-12-16",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Atromitos",
+    "exterieur": "AEK",
+    "proba": {
+     "1": 0.072997,
+     "N": 0.16802,
+     "2": 0.758983
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Antwerp",
+    "exterieur": "Oud-Heverlee Leuven",
+    "proba": {
+     "1": 0.161064,
+     "N": 0.256377,
+     "2": 0.582559
+    },
+    "pronostic": "2",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Bayern Munich",
+    "exterieur": "Werder Bremen",
+    "proba": {
+     "1": 0.70379,
+     "N": 0.161953,
+     "2": 0.134257
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Cottbus",
+    "exterieur": "Holstein Kiel",
+    "proba": {
+     "1": 0.240951,
+     "N": 0.220312,
+     "2": 0.538738
+    },
+    "pronostic": "2",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Nurnberg",
+    "exterieur": "Osnabruck",
+    "proba": {
+     "1": 0.544096,
+     "N": 0.24308,
+     "2": 0.212824
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "West Brom",
+    "exterieur": "Sheffield United",
+    "proba": {
+     "1": 0.598553,
+     "N": 0.191816,
+     "2": 0.209631
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Frosinone",
+    "exterieur": "Lazio",
+    "proba": {
+     "1": 0.502586,
+     "N": 0.180682,
+     "2": 0.316732
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Lecce",
+    "exterieur": "Inter",
+    "proba": {
+     "1": 0.319495,
+     "N": 0.228566,
+     "2": 0.45194
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Verona",
+    "exterieur": "Cremonese",
+    "proba": {
+     "1": 0.60111,
+     "N": 0.23654,
+     "2": 0.16235
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Telstar",
+    "exterieur": "Willem II",
+    "proba": {
+     "1": 0.463436,
+     "N": 0.293923,
+     "2": 0.242641
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Amedspor",
+    "exterieur": "Goztep",
+    "proba": {
+     "1": 0.518225,
+     "N": 0.275528,
+     "2": 0.206247
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-18",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Kasimpasa",
+    "exterieur": "Fenerbahce",
+    "proba": {
+     "1": 0.248887,
+     "N": 0.27478,
+     "2": 0.476333
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Beveren",
+    "exterieur": "Mechelen",
+    "proba": {
+     "1": 0.67712,
+     "N": 0.211422,
+     "2": 0.111458
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Cercle Brugge",
+    "exterieur": "Waregem",
+    "proba": {
+     "1": 0.498428,
+     "N": 0.275943,
+     "2": 0.225629
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Charleroi",
+    "exterieur": "Genk",
+    "proba": {
+     "1": 0.42589,
+     "N": 0.283969,
+     "2": 0.290141
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Lommel SK",
+    "exterieur": "RAAL La Louviere",
+    "proba": {
+     "1": 0.436011,
+     "N": 0.280638,
+     "2": 0.283351
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Augsburg",
+    "exterieur": "Paderborn",
+    "proba": {
+     "1": 0.546222,
+     "N": 0.241692,
+     "2": 0.212086
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Elversberg",
+    "exterieur": "Hamburg",
+    "proba": {
+     "1": 0.530709,
+     "N": 0.22393,
+     "2": 0.245362
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Leverkusen",
+    "exterieur": "Ein Frankfurt",
+    "proba": {
+     "1": 0.647658,
+     "N": 0.210487,
+     "2": 0.141855
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Mainz",
+    "exterieur": "FC Koln",
+    "proba": {
+     "1": 0.302989,
+     "N": 0.299091,
+     "2": 0.39792
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "RB Leipzig",
+    "exterieur": "Dortmund",
+    "proba": {
+     "1": 0.428112,
+     "N": 0.230802,
+     "2": 0.341087
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Bochum",
+    "exterieur": "Magdeburg",
+    "proba": {
+     "1": 0.436838,
+     "N": 0.197263,
+     "2": 0.365898
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Karlsruhe",
+    "exterieur": "Dresden",
+    "proba": {
+     "1": 0.273584,
+     "N": 0.267663,
+     "2": 0.458753
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "St Pauli",
+    "exterieur": "Hertha",
+    "proba": {
+     "1": 0.344833,
+     "N": 0.178625,
+     "2": 0.476542
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Wolfsburg",
+    "exterieur": "Bielefeld",
+    "proba": {
+     "1": 0.519539,
+     "N": 0.241145,
+     "2": 0.239316
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Bournemouth",
+    "exterieur": "Coventry",
+    "proba": {
+     "1": 0.641335,
+     "N": 0.233783,
+     "2": 0.124882
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Brentford",
+    "exterieur": "Newcastle",
+    "proba": {
+     "1": 0.404896,
+     "N": 0.334431,
+     "2": 0.260672
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Leeds",
+    "exterieur": "Fulham",
+    "proba": {
+     "1": 0.505563,
+     "N": 0.270449,
+     "2": 0.223988
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Liverpool",
+    "exterieur": "Tottenham",
+    "proba": {
+     "1": 0.500663,
+     "N": 0.227678,
+     "2": 0.27166
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Man City",
+    "exterieur": "Hull",
+    "proba": {
+     "1": 0.595794,
+     "N": 0.237939,
+     "2": 0.166267
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Birmingham",
+    "exterieur": "West Ham",
+    "proba": {
+     "1": 0.410124,
+     "N": 0.264088,
+     "2": 0.325788
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Bristol City",
+    "exterieur": "Cardiff",
+    "proba": {
+     "1": 0.289074,
+     "N": 0.310202,
+     "2": 0.400724
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Burnley",
+    "exterieur": "Stoke",
+    "proba": {
+     "1": 0.322402,
+     "N": 0.230372,
+     "2": 0.447225
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Derby",
+    "exterieur": "Lincoln",
+    "proba": {
+     "1": 0.389905,
+     "N": 0.331445,
+     "2": 0.27865
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Middlesbrough",
+    "exterieur": "Portsmouth",
+    "proba": {
+     "1": 0.676844,
+     "N": 0.209015,
+     "2": 0.114142
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Millwall",
+    "exterieur": "Charlton",
+    "proba": {
+     "1": 0.352295,
+     "N": 0.349052,
+     "2": 0.298653
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Norwich",
+    "exterieur": "Wolves",
+    "proba": {
+     "1": 0.371719,
+     "N": 0.264483,
+     "2": 0.363798
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Southampton",
+    "exterieur": "Blackburn",
+    "proba": {
+     "1": 0.536603,
+     "N": 0.273154,
+     "2": 0.190244
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Swansea",
+    "exterieur": "Preston",
+    "proba": {
+     "1": 0.519354,
+     "N": 0.279072,
+     "2": 0.201574
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Watford",
+    "exterieur": "Bolton",
+    "proba": {
+     "1": 0.369344,
+     "N": 0.31043,
+     "2": 0.320226
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Wrexham",
+    "exterieur": "QPR",
+    "proba": {
+     "1": 0.389011,
+     "N": 0.332788,
+     "2": 0.278201
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Asteras Tripolis",
+    "exterieur": "PAOK",
+    "proba": {
+     "1": 0.21752,
+     "N": 0.272284,
+     "2": 0.510195
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Kifisia",
+    "exterieur": "Atromitos",
+    "proba": {
+     "1": 0.648552,
+     "N": 0.270181,
+     "2": 0.081267
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Volos NFC",
+    "exterieur": "Levadeiakos",
+    "proba": {
+     "1": 0.176977,
+     "N": 0.29205,
+     "2": 0.530973
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Milan",
+    "exterieur": "Como",
+    "proba": {
+     "1": 0.379676,
+     "N": 0.27407,
+     "2": 0.346254
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Roma",
+    "exterieur": "Juventus",
+    "proba": {
+     "1": 0.535307,
+     "N": 0.267137,
+     "2": 0.197556
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Sassuolo",
+    "exterieur": "Parma",
+    "proba": {
+     "1": 0.323519,
+     "N": 0.336498,
+     "2": 0.339983
+    },
+    "pronostic": "2",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Ascoli",
+    "exterieur": "Modena",
+    "proba": {
+     "1": 0.326919,
+     "N": 0.229987,
+     "2": 0.443093
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Benevento",
+    "exterieur": "Pisa",
+    "proba": {
+     "1": 0.471776,
+     "N": 0.252607,
+     "2": 0.275618
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Carrarese",
+    "exterieur": "Avellino",
+    "proba": {
+     "1": 0.524005,
+     "N": 0.283864,
+     "2": 0.192131
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Empoli",
+    "exterieur": "Sampdoria",
+    "proba": {
+     "1": 0.29399,
+     "N": 0.243486,
+     "2": 0.462524
+    },
+    "pronostic": "2",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Juve Stabia",
+    "exterieur": "Mantova",
+    "proba": {
+     "1": 0.371174,
+     "N": 0.258814,
+     "2": 0.370012
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Padova",
+    "exterieur": "Cesena",
+    "proba": {
+     "1": 0.305926,
+     "N": 0.362043,
+     "2": 0.332031
+    },
+    "pronostic": "N",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Vicenza",
+    "exterieur": "Sudtirol",
+    "proba": {
+     "1": 0.361982,
+     "N": 0.335821,
+     "2": 0.302197
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Excelsior",
+    "exterieur": "AZ Alkmaar",
+    "proba": {
+     "1": 0.255412,
+     "N": 0.231329,
+     "2": 0.513258
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "For Sittard",
+    "exterieur": "Sparta Rotterdam",
+    "proba": {
+     "1": 0.384691,
+     "N": 0.310457,
+     "2": 0.304852
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Utrecht",
+    "exterieur": "Heerenveen",
+    "proba": {
+     "1": 0.156998,
+     "N": 0.177475,
+     "2": 0.665527
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Alverca",
+    "exterieur": "Gil Vicente",
+    "proba": {
+     "1": 0.481942,
+     "N": 0.266934,
+     "2": 0.251124
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Arouca",
+    "exterieur": "Casa Pia",
+    "proba": {
+     "1": 0.5474,
+     "N": 0.295553,
+     "2": 0.157047
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Dundee United",
+    "exterieur": "Kilmarnock",
+    "proba": {
+     "1": 0.522268,
+     "N": 0.20895,
+     "2": 0.268782
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Hibernian",
+    "exterieur": "St Johnstone",
+    "proba": {
+     "1": 0.402158,
+     "N": 0.345609,
+     "2": 0.252232
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Motherwell",
+    "exterieur": "Dundee",
+    "proba": {
+     "1": 0.63346,
+     "N": 0.261534,
+     "2": 0.105005
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "St Mirren",
+    "exterieur": "Falkirk",
+    "proba": {
+     "1": 0.342428,
+     "N": 0.276715,
+     "2": 0.380856
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Barcelona",
+    "exterieur": "Sociedad",
+    "proba": {
+     "1": 0.730766,
+     "N": 0.208214,
+     "2": 0.06102
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Osasuna",
+    "exterieur": "Villarreal",
+    "proba": {
+     "1": 0.225345,
+     "N": 0.22909,
+     "2": 0.545565
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Sevilla",
+    "exterieur": "Santander",
+    "proba": {
+     "1": 0.462638,
+     "N": 0.291952,
+     "2": 0.24541
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Valencia",
+    "exterieur": "Espanol",
+    "proba": {
+     "1": 0.328376,
+     "N": 0.36924,
+     "2": 0.302385
+    },
+    "pronostic": "N",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Almeria",
+    "exterieur": "Valladolid",
+    "proba": {
+     "1": 0.345195,
+     "N": 0.349005,
+     "2": 0.3058
+    },
+    "pronostic": "N",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Burgos",
+    "exterieur": "Girona",
+    "proba": {
+     "1": 0.53402,
+     "N": 0.225669,
+     "2": 0.240311
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Ceuta",
+    "exterieur": "Eibar",
+    "proba": {
+     "1": 0.449756,
+     "N": 0.268904,
+     "2": 0.28134
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Sabadell",
+    "exterieur": "Las Palmas",
+    "proba": {
+     "1": 0.482716,
+     "N": 0.238003,
+     "2": 0.279281
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Sociedad B",
+    "exterieur": "Cordoba",
+    "proba": {
+     "1": 0.25936,
+     "N": 0.227637,
+     "2": 0.513003
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Buyuksehyr",
+    "exterieur": "Erzurumspor",
+    "proba": {
+     "1": 0.634954,
+     "N": 0.247087,
+     "2": 0.117959
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Galatasaray",
+    "exterieur": "Alanyaspor",
+    "proba": {
+     "1": 0.786181,
+     "N": 0.1572,
+     "2": 0.056619
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-19",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Konyaspor",
+    "exterieur": "Eyupspor",
+    "proba": {
+     "1": 0.645897,
+     "N": 0.275668,
+     "2": 0.078435
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "St Truiden",
+    "exterieur": "Kortrijk",
+    "proba": {
+     "1": 0.716472,
+     "N": 0.166256,
+     "2": 0.117272
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "St. Gilloise",
+    "exterieur": "Club Brugge",
+    "proba": {
+     "1": 0.556725,
+     "N": 0.189653,
+     "2": 0.253622
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Standard",
+    "exterieur": "Anderlecht",
+    "proba": {
+     "1": 0.38334,
+     "N": 0.217211,
+     "2": 0.399449
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "B1",
+    "nom_ligue": "Belgique Pro League",
+    "domicile": "Westerlo",
+    "exterieur": "Gent",
+    "proba": {
+     "1": 0.335228,
+     "N": 0.251803,
+     "2": 0.412968
+    },
+    "pronostic": "2",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Freiburg",
+    "exterieur": "Stuttgart",
+    "proba": {
+     "1": 0.467003,
+     "N": 0.278671,
+     "2": 0.254326
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Schalke 04",
+    "exterieur": "M'gladbach",
+    "proba": {
+     "1": 0.364697,
+     "N": 0.312425,
+     "2": 0.322877
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "D1",
+    "nom_ligue": "Allemagne Bundesliga",
+    "domicile": "Union Berlin",
+    "exterieur": "Hoffenheim",
+    "proba": {
+     "1": 0.174959,
+     "N": 0.268816,
+     "2": 0.556225
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Darmstadt",
+    "exterieur": "Greuther Furth",
+    "proba": {
+     "1": 0.367825,
+     "N": 0.356682,
+     "2": 0.275493
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Hannover",
+    "exterieur": "Kaiserslautern",
+    "proba": {
+     "1": 0.43749,
+     "N": 0.248914,
+     "2": 0.313596
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "D2",
+    "nom_ligue": "Allemagne 2. Bundesliga",
+    "domicile": "Heidenheim",
+    "exterieur": "Braunschweig",
+    "proba": {
+     "1": 0.476524,
+     "N": 0.182227,
+     "2": 0.341249
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Arsenal",
+    "exterieur": "Man United",
+    "proba": {
+     "1": 0.705756,
+     "N": 0.21169,
+     "2": 0.082553
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Brighton",
+    "exterieur": "Ipswich",
+    "proba": {
+     "1": 0.684083,
+     "N": 0.235515,
+     "2": 0.080401
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Nott'm Forest",
+    "exterieur": "Everton",
+    "proba": {
+     "1": 0.497665,
+     "N": 0.277201,
+     "2": 0.225134
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Sunderland",
+    "exterieur": "Crystal Palace",
+    "proba": {
+     "1": 0.424995,
+     "N": 0.387685,
+     "2": 0.18732
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Aris",
+    "exterieur": "AEK",
+    "proba": {
+     "1": 0.287603,
+     "N": 0.270693,
+     "2": 0.441704
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "OFI Crete",
+    "exterieur": "Kalamata",
+    "proba": {
+     "1": 0.479129,
+     "N": 0.279968,
+     "2": 0.240903
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Olympiakos",
+    "exterieur": "Panetolikos",
+    "proba": {
+     "1": 0.776885,
+     "N": 0.184672,
+     "2": 0.038443
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "G1",
+    "nom_ligue": "Grèce Super League",
+    "domicile": "Panathinaikos",
+    "exterieur": "Iraklis",
+    "proba": {
+     "1": 0.81395,
+     "N": 0.150385,
+     "2": 0.035664
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Atalanta",
+    "exterieur": "Napoli",
+    "proba": {
+     "1": 0.389967,
+     "N": 0.202929,
+     "2": 0.407104
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Fiorentina",
+    "exterieur": "Bologna",
+    "proba": {
+     "1": 0.345217,
+     "N": 0.199014,
+     "2": 0.45577
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Genoa",
+    "exterieur": "Udinese",
+    "proba": {
+     "1": 0.4755,
+     "N": 0.307502,
+     "2": 0.216997
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Torino",
+    "exterieur": "Cagliari",
+    "proba": {
+     "1": 0.528596,
+     "N": 0.291011,
+     "2": 0.180393
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Venezia",
+    "exterieur": "Monza",
+    "proba": {
+     "1": 0.407763,
+     "N": 0.327785,
+     "2": 0.264452
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Catanzaro",
+    "exterieur": "Arezzo",
+    "proba": {
+     "1": 0.585552,
+     "N": 0.256747,
+     "2": 0.157701
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "I2",
+    "nom_ligue": "Italie Serie B",
+    "domicile": "Palermo",
+    "exterieur": "Virtus Entella",
+    "proba": {
+     "1": 0.673514,
+     "N": 0.228946,
+     "2": 0.097541
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Cambuur",
+    "exterieur": "Groningen",
+    "proba": {
+     "1": 0.453644,
+     "N": 0.284313,
+     "2": 0.262043
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Feyenoord",
+    "exterieur": "Twente",
+    "proba": {
+     "1": 0.191874,
+     "N": 0.108465,
+     "2": 0.699661
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Go Ahead Eagles",
+    "exterieur": "Ajax",
+    "proba": {
+     "1": 0.345892,
+     "N": 0.14524,
+     "2": 0.508868
+    },
+    "pronostic": "2",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "Nijmegen",
+    "exterieur": "Den Haag",
+    "proba": {
+     "1": 0.600904,
+     "N": 0.202395,
+     "2": 0.196701
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "N1",
+    "nom_ligue": "Pays-Bas Eredivisie",
+    "domicile": "PSV Eindhoven",
+    "exterieur": "Zwolle",
+    "proba": {
+     "1": 0.55765,
+     "N": 0.314474,
+     "2": 0.127876
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Estrela",
+    "exterieur": "Maritimo",
+    "proba": {
+     "1": 0.472722,
+     "N": 0.30982,
+     "2": 0.217458
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Nacional",
+    "exterieur": "Moreirense",
+    "proba": {
+     "1": 0.377842,
+     "N": 0.317024,
+     "2": 0.305133
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Santa Clara",
+    "exterieur": "Guimaraes",
+    "proba": {
+     "1": 0.349111,
+     "N": 0.314641,
+     "2": 0.336248
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Aberdeen",
+    "exterieur": "Celtic",
+    "proba": {
+     "1": 0.070395,
+     "N": 0.095693,
+     "2": 0.833913
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Rangers",
+    "exterieur": "Hearts",
+    "proba": {
+     "1": 0.60825,
+     "N": 0.222677,
+     "2": 0.169073
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Alaves",
+    "exterieur": "Elche",
+    "proba": {
+     "1": 0.418845,
+     "N": 0.283094,
+     "2": 0.298061
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Celta",
+    "exterieur": "Ath Madrid",
+    "proba": {
+     "1": 0.328387,
+     "N": 0.267984,
+     "2": 0.403629
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Getafe",
+    "exterieur": "Levante",
+    "proba": {
+     "1": 0.338901,
+     "N": 0.31209,
+     "2": 0.34901
+    },
+    "pronostic": "2",
+    "reel": "1",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "La Coruna",
+    "exterieur": "Real Madrid",
+    "proba": {
+     "1": 0.20825,
+     "N": 0.176906,
+     "2": 0.614845
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Vallecano",
+    "exterieur": "Malaga",
+    "proba": {
+     "1": 0.67439,
+     "N": 0.226224,
+     "2": 0.099386
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Albacete",
+    "exterieur": "Mallorca",
+    "proba": {
+     "1": 0.508724,
+     "N": 0.318293,
+     "2": 0.172984
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Andorra",
+    "exterieur": "Cadiz",
+    "proba": {
+     "1": 0.545487,
+     "N": 0.247585,
+     "2": 0.206928
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Castellon",
+    "exterieur": "Granada",
+    "proba": {
+     "1": 0.640758,
+     "N": 0.272727,
+     "2": 0.086515
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Sp Gijon",
+    "exterieur": "Leganes",
+    "proba": {
+     "1": 0.495918,
+     "N": 0.27315,
+     "2": 0.230932
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Tenerife",
+    "exterieur": "Oviedo",
+    "proba": {
+     "1": 0.437711,
+     "N": 0.262825,
+     "2": 0.299464
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Besiktas",
+    "exterieur": "Rizespor",
+    "proba": {
+     "1": 0.657113,
+     "N": 0.203381,
+     "2": 0.139506
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Genclerbirligi",
+    "exterieur": "Corum",
+    "proba": {
+     "1": 0.43742,
+     "N": 0.275731,
+     "2": 0.286849
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-20",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Samsunspor",
+    "exterieur": "Gaziantep",
+    "proba": {
+     "1": 0.479355,
+     "N": 0.300157,
+     "2": 0.220488
+    },
+    "pronostic": "1",
+    "reel": "N",
+    "juste": false
+   },
+   {
+    "date": "2026-12-21",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Chelsea",
+    "exterieur": "Aston Villa",
+    "proba": {
+     "1": 0.469654,
+     "N": 0.261371,
+     "2": 0.268975
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-21",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Famalicao",
+    "exterieur": "Porto",
+    "proba": {
+     "1": 0.202195,
+     "N": 0.205474,
+     "2": 0.59233
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-21",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Rio Ave",
+    "exterieur": "Benfica",
+    "proba": {
+     "1": 0.112639,
+     "N": 0.16804,
+     "2": 0.719321
+    },
+    "pronostic": "2",
+    "reel": "2",
+    "juste": true
+   },
+   {
+    "date": "2026-12-21",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Ath Bilbao",
+    "exterieur": "Betis",
+    "proba": {
+     "1": 0.566461,
+     "N": 0.257318,
+     "2": 0.176221
+    },
+    "pronostic": "1",
+    "reel": "1",
+    "juste": true
+   },
+   {
+    "date": "2026-12-21",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Celta B",
+    "exterieur": "Eldense",
+    "proba": {
+     "1": 0.365015,
+     "N": 0.270891,
+     "2": 0.364094
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   },
+   {
+    "date": "2026-12-21",
+    "ligue": "T1",
+    "nom_ligue": "Turquie Super Lig",
+    "domicile": "Trabzonspor",
+    "exterieur": "Kocaelispor",
+    "proba": {
+     "1": 0.546255,
+     "N": 0.254615,
+     "2": 0.19913
+    },
+    "pronostic": "1",
+    "reel": "2",
+    "juste": false
+   }
+  ]
+ },
+ "depuis_precedent": {
+  "date_donnees": "2026-12-16",
+  "matchs_ajoutes": 128,
+  "avant": 1.0129567637566896,
+  "apres": 1.0079941168272315,
+  "precision_avant": 0.5106221547799696,
+  "precision_apres": 0.5103734439834025
+ },
+ "attention": [
+  {
+   "resultat": "H",
+   "de": 0.2,
+   "a": 0.3,
+   "matchs": 203,
+   "prevue": 0.25682545667969975,
+   "observee": 0.32019704433497537,
+   "sens": "sous-estime"
+  }
+ ],
+ "facteurs_recurrents": {
+  "ecarts": 315,
+  "items": [
+   [
+    "tirs cadrés obtenus (domicile)",
+    123
+   ],
+   [
+    "tirs cadrés concédés (domicile)",
+    105
+   ],
+   [
+    "buts encaissés (visiteur)",
+    92
+   ],
+   [
+    "matchs sur 30 jours (visiteur)",
+    72
+   ],
+   [
+    "corners obtenus (domicile)",
+    71
+   ],
+   [
+    "corners obtenus (visiteur)",
+    63
+   ]
+  ]
+ }
+}

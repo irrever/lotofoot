@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
@@ -44,12 +44,12 @@
     "passeurs_cles": 0
    },
    "Chelsea": {
-    "absents": 6,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
-    "buteurs_cles": 1,
-    "passeurs_cles": 1
+    "buteurs_cles": 0,
+    "passeurs_cles": 0
    },
    "Coventry": {
     "absents": 3,
@@ -87,9 +87,9 @@
     "absents": 8,
     "buteur": true,
     "passeur": false,
-    "meme_joueur": true,
+    "meme_joueur": false,
     "buteurs_cles": 1,
-    "passeurs_cles": 1
+    "passeurs_cles": 0
    },
    "Ipswich": {
     "absents": 2,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 96,
+   "blessures_joueurs": 95,
    "buteurs": 20,
    "passeurs": 20
   },
