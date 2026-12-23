@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-23T14:09:26Z",
+ "verifie_le": "2026-12-23T23:21:19Z",
  "formats": {
   "7": {
    "ok": true,
@@ -23,23 +23,9 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    179,
     180
    ],
-   "equipes_inconnues": [
-    "Paok Salonique",
-    "Ael Larissa",
-    "Kifisias Ae",
-    "Asteras T.",
-    "Ajman",
-    "Al Wasl",
-    "FK Partizani",
-    "Af Elbasani",
-    "Portimonense",
-    "Lusitania",
-    "CD Tondela",
-    "Benfica B"
-   ],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   },

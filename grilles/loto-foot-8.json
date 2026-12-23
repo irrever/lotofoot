@@ -2,56 +2,6 @@
  "format": 8,
  "grilles": [
   {
-   "numero": 179,
-   "nom": "Loto Foot 8 · grille N°179",
-   "cloture": "2026-12-23T15:55:00+01:00",
-   "validite": "mercredi 23 décembre 2026 à 15 h 55",
-   "source": "ruedesjoueurs.com",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-179-2026.html",
-   "matchs": [
-    {
-     "domicile": "Olympiakos",
-     "exterieur": "AEK",
-     "libelle": "Olympiakos – AEK Athènes"
-    },
-    {
-     "domicile": "Paok Salonique",
-     "exterieur": "Ael Larissa",
-     "libelle": "Paok Salonique – Ael Larissa"
-    },
-    {
-     "domicile": "Kifisias Ae",
-     "exterieur": "Kalamata",
-     "libelle": "Kifisias Ae – Kalamata"
-    },
-    {
-     "domicile": "OFI Crete",
-     "exterieur": "Asteras T.",
-     "libelle": "Ofi Crète – Asteras T."
-    },
-    {
-     "domicile": "Ajman",
-     "exterieur": "Al Wasl",
-     "libelle": "Ajman – Al Wasl"
-    },
-    {
-     "domicile": "FK Partizani",
-     "exterieur": "Af Elbasani",
-     "libelle": "FK Partizani – Af Elbasani"
-    },
-    {
-     "domicile": "Portimonense",
-     "exterieur": "Lusitania",
-     "libelle": "Portimonense – Lusitania"
-    },
-    {
-     "domicile": "CD Tondela",
-     "exterieur": "Benfica B",
-     "libelle": "CD Tondela – Benfica B"
-    }
-   ]
-  },
-  {
    "numero": 180,
    "nom": "Loto Foot 8 · grille N°180",
    "cloture": "2026-12-26T15:55:00+01:00",
