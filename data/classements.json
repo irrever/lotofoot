@@ -1,6 +1,6 @@
 {
  "saison": "2627",
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "par_championnat": {
   "E0": [
    {
@@ -1554,9 +1554,9 @@
    {
     "rang": 3,
     "equipe": "Sp Lisbon",
-    "points": 30,
-    "matchs": 14,
-    "diff": 16
+    "points": 33,
+    "matchs": 15,
+    "diff": 18
    },
    {
     "rang": 4,
@@ -1567,31 +1567,31 @@
    },
    {
     "rang": 5,
+    "equipe": "Sp Braga",
+    "points": 24,
+    "matchs": 15,
+    "diff": 3
+   },
+   {
+    "rang": 6,
     "equipe": "Gil Vicente",
     "points": 24,
     "matchs": 15,
     "diff": 1
    },
    {
-    "rang": 6,
+    "rang": 7,
     "equipe": "Arouca",
     "points": 23,
     "matchs": 15,
     "diff": 4
    },
    {
-    "rang": 7,
-    "equipe": "Sp Braga",
-    "points": 21,
-    "matchs": 14,
-    "diff": 2
-   },
-   {
     "rang": 8,
     "equipe": "Academico Viseu",
     "points": 21,
-    "matchs": 14,
-    "diff": -1
+    "matchs": 15,
+    "diff": -2
    },
    {
     "rang": 9,
@@ -1660,8 +1660,8 @@
     "rang": 18,
     "equipe": "Estoril",
     "points": 6,
-    "matchs": 13,
-    "diff": -15
+    "matchs": 14,
+    "diff": -17
    }
   ],
   "B1": [
@@ -2017,15 +2017,15 @@
    {
     "rang": 2,
     "equipe": "Olympiakos",
-    "points": 35,
-    "matchs": 14,
+    "points": 36,
+    "matchs": 15,
     "diff": 22
    },
    {
     "rang": 3,
     "equipe": "AEK",
-    "points": 33,
-    "matchs": 14,
+    "points": 34,
+    "matchs": 15,
     "diff": 26
    },
    {
