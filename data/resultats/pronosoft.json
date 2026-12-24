@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -4757,6 +4757,137 @@
    "vu": "2026-12-22",
    "grilles": [
     "Loto Foot 8 n178"
+   ]
+  },
+  {
+   "domicile": "Ajman",
+   "exterieur": "Al Wasl",
+   "score": "2-2",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179"
+   ]
+  },
+  {
+   "domicile": "Aris Salonique",
+   "exterieur": "Niki Volos",
+   "score": "2-0",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "Braga",
+   "exterieur": "Viseu",
+   "score": "3-2",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "CD Tondela",
+   "exterieur": "Benfica B",
+   "score": "2-2",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "FC Porto B",
+   "exterieur": "Sporting B",
+   "score": "1-2",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "Inter Milan",
+   "exterieur": "Lazio Rome",
+   "score": "1-2",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "Kifisias AE",
+   "exterieur": "Kalamata",
+   "score": "0-1",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "OFI Crte",
+   "exterieur": "Asteras T.",
+   "score": "0-3",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "Olympiakos",
+   "exterieur": "AEK Athnes",
+   "score": "1-1",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "PAOK Salonique",
+   "exterieur": "AEL Larissa",
+   "score": "4-0",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "Portimonense",
+   "exterieur": "Lusitania",
+   "score": "1-0",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "RS Berkane",
+   "exterieur": "Wydad Temara",
+   "score": "1-1",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 8 n179",
+    "Loto Foot 12 n112"
+   ]
+  },
+  {
+   "domicile": "Sporting",
+   "exterieur": "Estoril Praia",
+   "score": "3-1",
+   "vu": "2026-12-24",
+   "grilles": [
+    "Loto Foot 7 n159",
+    "Loto Foot 12 n112"
    ]
   }
  ]

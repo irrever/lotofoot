@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -4876,7 +4876,7 @@
   },
   "12-111": {
    "libelle": "Loto Foot 12 n111",
-   "maj": "2026-12-23",
+   "maj": "2026-12-24",
    "matchs": [
     {
      "domicile": "La Corogne",
@@ -5050,7 +5050,7 @@
   },
   "8-178": {
    "libelle": "Loto Foot 8 n178",
-   "maj": "2026-12-23",
+   "maj": "2026-12-24",
    "matchs": [
     {
      "domicile": "Chelsea",
@@ -5099,6 +5099,186 @@
      "exterieur": "FC Porto",
      "score": "3-4",
      "issue": "2"
+    }
+   ]
+  },
+  "8-179": {
+   "libelle": "Loto Foot 8 n179",
+   "maj": "2026-12-24",
+   "matchs": [
+    {
+     "domicile": "Olympiakos",
+     "exterieur": "AEK Athnes",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "PAOK Salonique",
+     "exterieur": "AEL Larissa",
+     "score": "4-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Kifisias AE",
+     "exterieur": "Kalamata",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "OFI Crte",
+     "exterieur": "Asteras T.",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Ajman",
+     "exterieur": "Al Wasl",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "RS Berkane",
+     "exterieur": "Wydad Temara",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Portimonense",
+     "exterieur": "Lusitania",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "CD Tondela",
+     "exterieur": "Benfica B",
+     "score": "2-2",
+     "issue": "N"
+    }
+   ]
+  },
+  "7-159": {
+   "libelle": "Loto Foot 7 n159",
+   "maj": "2026-12-24",
+   "matchs": [
+    {
+     "domicile": "Inter Milan",
+     "exterieur": "Lazio Rome",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Sporting",
+     "exterieur": "Estoril Praia",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Braga",
+     "exterieur": "Viseu",
+     "score": "3-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "FC Porto B",
+     "exterieur": "Sporting B",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Portimonense",
+     "exterieur": "Lusitania",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "CD Tondela",
+     "exterieur": "Benfica B",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "PAOK Salonique",
+     "exterieur": "AEL Larissa",
+     "score": "4-0",
+     "issue": "1"
+    }
+   ]
+  },
+  "12-112": {
+   "libelle": "Loto Foot 12 n112",
+   "maj": "2026-12-24",
+   "matchs": [
+    {
+     "domicile": "Inter Milan",
+     "exterieur": "Lazio Rome",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Sporting",
+     "exterieur": "Estoril Praia",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Braga",
+     "exterieur": "Viseu",
+     "score": "3-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "FC Porto B",
+     "exterieur": "Sporting B",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Portimonense",
+     "exterieur": "Lusitania",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "CD Tondela",
+     "exterieur": "Benfica B",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "PAOK Salonique",
+     "exterieur": "AEL Larissa",
+     "score": "4-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Kifisias AE",
+     "exterieur": "Kalamata",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "OFI Crte",
+     "exterieur": "Asteras T.",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Aris Salonique",
+     "exterieur": "Niki Volos",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "RS Berkane",
+     "exterieur": "Wydad Temara",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Olympiakos",
+     "exterieur": "AEK Athnes",
+     "score": "1-1",
+     "issue": "N"
     }
    ]
   }
