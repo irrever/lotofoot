@@ -1,24 +1,9 @@
 {
- "verifie_le": "2026-12-24T06:31:04Z",
+ "verifie_le": "2026-12-24T19:02:41Z",
  "formats": {
   "7": {
-   "ok": true,
-   "grilles_ouvertes": [
-    160,
-    161
-   ],
-   "equipes_inconnues": [
-    "Kv Mechelen",
-    "Zulte Waregem",
-    "RC Genk",
-    "Lommel United",
-    "Royal Antwerp",
-    "Hellas Vérone"
-   ],
-   "erreur": null,
-   "messages": [
-    "n°160 et n°161 : mêmes matchs sur le site, à vérifier sur l'application FDJ"
-   ]
+   "ok": false,
+   "erreur": "grille 161 : 8 matchs trouvés pour un format de 7"
   },
   "8": {
    "ok": true,
