@@ -5281,6 +5281,42 @@
      "issue": "N"
     }
    ]
+  },
+  "7-160": {
+   "libelle": "Loto Foot 7 n160",
+   "maj": "2026-12-25",
+   "matchs": [
+    {
+     "domicile": "RajaCasablanca",
+     "exterieur": "Wydad",
+     "score": "3-2",
+     "issue": "1"
+    },
+    {
+     "domicile": "Kawbab",
+     "exterieur": "FUS Rabat",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Al Jazira",
+     "exterieur": "Al Dhafra",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Shabab Al Ahli",
+     "exterieur": "Al Wahda",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "USM Alger",
+     "exterieur": "MC Alger",
+     "score": "2-0",
+     "issue": "1"
+    }
+   ]
   }
  }
 }
