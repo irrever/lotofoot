@@ -1,15 +1,18 @@
 {
- "verifie_le": "2026-12-26T13:32:44Z",
+ "verifie_le": "2026-12-26T20:17:31Z",
  "formats": {
   "7": {
-   "ok": false,
-   "erreur": "grille 161 : 8 matchs trouvés pour un format de 7"
+   "ok": true,
+   "grilles_ouvertes": [
+    161
+   ],
+   "equipes_inconnues": [],
+   "erreur": null,
+   "messages": []
   },
   "8": {
    "ok": true,
-   "grilles_ouvertes": [
-    180
-   ],
+   "grilles_ouvertes": [],
    "equipes_inconnues": [],
    "erreur": null,
    "messages": []
@@ -17,26 +20,9 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    113,
     114
    ],
-   "equipes_inconnues": [
-    "Louvain",
-    "Kv Kortrijk",
-    "Cercle Bruges",
-    "Standard Liège",
-    "Kv Mechelen",
-    "Zulte Waregem",
-    "RC Genk",
-    "Lommel United",
-    "Royal Antwerp",
-    "Hellas Vérone",
-    "AC Pisa 1909",
-    "Padoue",
-    "US Cremonese",
-    "FC Sudtirol",
-    "Carrarese C."
-   ],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   },
