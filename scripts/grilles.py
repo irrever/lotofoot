@@ -90,6 +90,8 @@ def lire_grille(format_, href):
     for l in texte[debut:fin]:
         # Selon le gabarit de la page, la ligne porte le préfixe « Pronostic », « Prono », ou aucun
         m = re.match(r'^(?:Pronostic |Prono )?(.+?) – (.+)$', l)
+        if m and re.match(r'n°\s*\d', m.group(1)):
+            continue  # « n°160 – 24 déc. » : lien vers une autre grille de la rubrique, pas un match
         if m and len(m.group(1)) < 40 and len(m.group(2)) < 40 and m.group(1).strip() not in [a for a, _ in matchs]:
             matchs.append((m.group(1).strip(), m.group(2).strip()))
     if len(matchs) != format_:
