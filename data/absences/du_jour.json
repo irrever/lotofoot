@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
@@ -92,7 +92,7 @@
     "passeurs_cles": 0
    },
    "Ipswich": {
-    "absents": 4,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 116,
+   "blessures_joueurs": 114,
    "buteurs": 20,
    "passeurs": 20
   },
