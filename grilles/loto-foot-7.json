@@ -45,6 +45,51 @@
      "libelle": "Sampdoria – Hellas Vérone"
     }
    ]
+  },
+  {
+   "numero": 162,
+   "nom": "Loto Foot 7 · grille N°162",
+   "cloture": "2026-12-29T19:40:00+01:00",
+   "validite": "mardi 29 décembre 2026 à 19 h 40",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-7/numero-7-162-2026.html",
+   "matchs": [
+    {
+     "domicile": "Everton",
+     "exterieur": "Man City",
+     "libelle": "Everton – Man. City"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Brighton",
+     "libelle": "Tottenham – Brighton Hove"
+    },
+    {
+     "domicile": "Hull",
+     "exterieur": "Leeds",
+     "libelle": "Hull City – Leeds Utd"
+    },
+    {
+     "domicile": "Southampton",
+     "exterieur": "West Ham",
+     "libelle": "Southampton – West Ham"
+    },
+    {
+     "domicile": "Swansea",
+     "exterieur": "QPR",
+     "libelle": "Swansea – Queens Park R."
+    },
+    {
+     "domicile": "Casa Pia",
+     "exterieur": "Famalicao",
+     "libelle": "Casa Pia – Famalicao"
+    },
+    {
+     "domicile": "Benfica",
+     "exterieur": "Sp Lisbon",
+     "libelle": "Benfica – Sporting"
+    }
+   ]
   }
  ]
 }

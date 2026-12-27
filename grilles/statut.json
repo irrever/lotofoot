@@ -1,10 +1,11 @@
 {
- "verifie_le": "2026-12-26T22:13:01Z",
+ "verifie_le": "2026-12-27T06:12:54Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    161
+    161,
+    162
    ],
    "equipes_inconnues": [],
    "erreur": null,
@@ -20,9 +21,14 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    114
+    114,
+    115
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "CD Nacional",
+    "Cs Maritimo",
+    "Stoke City"
+   ],
    "erreur": null,
    "messages": []
   },
