@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
@@ -12,7 +12,7 @@
     "passeurs_cles": 0
    },
    "Aston Villa": {
-    "absents": 5,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -28,7 +28,7 @@
     "passeurs_cles": 0
    },
    "Brentford": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -36,7 +36,7 @@
     "passeurs_cles": 0
    },
    "Brighton": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -68,7 +68,7 @@
     "passeurs_cles": 0
    },
    "Everton": {
-    "absents": 3,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -76,7 +76,7 @@
     "passeurs_cles": 0
    },
    "Fulham": {
-    "absents": 8,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -100,7 +100,7 @@
     "passeurs_cles": 0
    },
    "Leeds": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -132,7 +132,7 @@
     "passeurs_cles": 0
    },
    "Newcastle": {
-    "absents": 5,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -148,7 +148,7 @@
     "passeurs_cles": 0
    },
    "Sunderland": {
-    "absents": 11,
+    "absents": 8,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -156,7 +156,7 @@
     "passeurs_cles": 0
    },
    "Tottenham": {
-    "absents": 6,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 114,
+   "blessures_joueurs": 101,
    "buteurs": 20,
    "passeurs": 20
   },
