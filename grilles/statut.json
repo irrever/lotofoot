@@ -1,28 +1,45 @@
 {
- "verifie_le": "2026-12-27T13:46:14Z",
+ "verifie_le": "2026-12-27T22:32:31Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    161,
-    162
+    162,
+    163
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Al Ittihad FC",
+    "Al Taawon",
+    "Al Nassr",
+    "Al Hilal",
+    "Neom SC",
+    "Al Ahli SC",
+    "Abha",
+    "Al Fateh",
+    "West. Sydney",
+    "Macarthur FC",
+    "Auckland FC",
+    "Adelaide FC"
+   ],
    "erreur": null,
    "messages": []
   },
   "8": {
    "ok": true,
-   "grilles_ouvertes": [],
-   "equipes_inconnues": [],
+   "grilles_ouvertes": [
+    181
+   ],
+   "equipes_inconnues": [
+    "Estoril Praia"
+   ],
    "erreur": null,
    "messages": []
   },
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    114,
-    115
+    115,
+    116
    ],
    "equipes_inconnues": [
     "CD Nacional",

@@ -2,51 +2,6 @@
  "format": 7,
  "grilles": [
   {
-   "numero": 161,
-   "nom": "Loto Foot 7 · grille N°161",
-   "cloture": "2026-12-27T14:55:00+01:00",
-   "validite": "dimanche 27 décembre 2026 à 14 h 55",
-   "source": "ruedesjoueurs.com",
-   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-7/numero-7-161-2026.html",
-   "matchs": [
-    {
-     "domicile": "Crystal Palace",
-     "exterieur": "Arsenal",
-     "libelle": "Crystal Palace – Arsenal"
-    },
-    {
-     "domicile": "Man United",
-     "exterieur": "Nott'm Forest",
-     "libelle": "Man. United – Nottingham F."
-    },
-    {
-     "domicile": "Coventry",
-     "exterieur": "Chelsea",
-     "libelle": "Coventry – Chelsea"
-    },
-    {
-     "domicile": "Mechelen",
-     "exterieur": "Waregem",
-     "libelle": "Kv Mechelen – Zulte Waregem"
-    },
-    {
-     "domicile": "Genk",
-     "exterieur": "Lommel SK",
-     "libelle": "RC Genk – Lommel United"
-    },
-    {
-     "domicile": "Gent",
-     "exterieur": "Antwerp",
-     "libelle": "La Gantoise – Royal Antwerp"
-    },
-    {
-     "domicile": "Sampdoria",
-     "exterieur": "Verona",
-     "libelle": "Sampdoria – Hellas Vérone"
-    }
-   ]
-  },
-  {
    "numero": 162,
    "nom": "Loto Foot 7 · grille N°162",
    "cloture": "2026-12-29T19:40:00+01:00",
@@ -88,6 +43,51 @@
      "domicile": "Benfica",
      "exterieur": "Sp Lisbon",
      "libelle": "Benfica – Sporting"
+    }
+   ]
+  },
+  {
+   "numero": 163,
+   "nom": "Loto Foot 7 · grille N°163",
+   "cloture": "2026-12-31T17:55:00+01:00",
+   "validite": "jeudi 31 décembre 2026 à 17 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-7/numero-7-163-2026.html",
+   "matchs": [
+    {
+     "domicile": "Al Ittihad FC",
+     "exterieur": "Al Taawon",
+     "libelle": "Al Ittihad FC – Al Taawon"
+    },
+    {
+     "domicile": "Al Nassr",
+     "exterieur": "Al Hilal",
+     "libelle": "Al Nassr – Al Hilal"
+    },
+    {
+     "domicile": "Neom SC",
+     "exterieur": "Al Ahli SC",
+     "libelle": "Neom SC – Al Ahli SC"
+    },
+    {
+     "domicile": "Abha",
+     "exterieur": "Al Fateh",
+     "libelle": "Abha – Al Fateh"
+    },
+    {
+     "domicile": "West. Sydney",
+     "exterieur": "Macarthur FC",
+     "libelle": "West. Sydney – Macarthur FC"
+    },
+    {
+     "domicile": "Auckland FC",
+     "exterieur": "Adelaide FC",
+     "libelle": "Auckland FC – Adelaide FC"
+    },
+    {
+     "domicile": "Leeds",
+     "exterieur": "Everton",
+     "libelle": "Leeds Utd – Everton"
     }
    ]
   }
