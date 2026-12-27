@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26",
+ "maj": "2026-12-27",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -4933,6 +4933,122 @@
    "vu": "2026-12-25",
    "grilles": [
     "Loto Foot 7 n160"
+   ]
+  },
+  {
+   "domicile": "Celtic",
+   "exterieur": "Motherwell",
+   "score": "1-1",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Everton",
+   "exterieur": "Sunderland",
+   "score": "0-2",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Fulham",
+   "exterieur": "Brighton Hove",
+   "score": "0-4",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Hull City",
+   "exterieur": "Liverpool",
+   "score": "1-1",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Ipswich",
+   "exterieur": "Brentford",
+   "score": "0-0",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "KV Kortrijk",
+   "exterieur": "Cercle Bruges",
+   "score": "0-1",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Kilmarnock",
+   "exterieur": "Rangers",
+   "score": "1-4",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Louvain",
+   "exterieur": "Westerlo",
+   "score": "0-0",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Newcastle",
+   "exterieur": "Man. City",
+   "score": "1-2",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "St Johnstone",
+   "exterieur": "Aberdeen",
+   "score": "2-3",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Standard Lige",
+   "exterieur": "Saint-Gilloise",
+   "score": "0-3",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Tottenham",
+   "exterieur": "Bournemouth",
+   "score": "1-0",
+   "vu": "2026-12-27",
+   "grilles": [
+    "Loto Foot 8 n180",
+    "Loto Foot 12 n113"
    ]
   }
  ]

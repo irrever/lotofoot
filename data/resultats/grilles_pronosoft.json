@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26",
+ "maj": "2026-12-27",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -5104,7 +5104,7 @@
   },
   "8-179": {
    "libelle": "Loto Foot 8 n179",
-   "maj": "2026-12-26",
+   "maj": "2026-12-27",
    "matchs": [
     {
      "domicile": "Olympiakos",
@@ -5158,7 +5158,7 @@
   },
   "7-159": {
    "libelle": "Loto Foot 7 n159",
-   "maj": "2026-12-26",
+   "maj": "2026-12-27",
    "matchs": [
     {
      "domicile": "Inter Milan",
@@ -5284,7 +5284,7 @@
   },
   "7-160": {
    "libelle": "Loto Foot 7 n160",
-   "maj": "2026-12-26",
+   "maj": "2026-12-27",
    "matchs": [
     {
      "domicile": "RajaCasablanca",
@@ -5315,6 +5315,138 @@
      "exterieur": "MC Alger",
      "score": "2-0",
      "issue": "1"
+    }
+   ]
+  },
+  "8-180": {
+   "libelle": "Loto Foot 8 n180",
+   "maj": "2026-12-27",
+   "matchs": [
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Man. City",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Liverpool",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Ipswich",
+     "exterieur": "Brentford",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Everton",
+     "exterieur": "Sunderland",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fulham",
+     "exterieur": "Brighton Hove",
+     "score": "0-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Bournemouth",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Kilmarnock",
+     "exterieur": "Rangers",
+     "score": "1-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Celtic",
+     "exterieur": "Motherwell",
+     "score": "1-1",
+     "issue": "N"
+    }
+   ]
+  },
+  "12-113": {
+   "libelle": "Loto Foot 12 n113",
+   "maj": "2026-12-27",
+   "matchs": [
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Man. City",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Liverpool",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Ipswich",
+     "exterieur": "Brentford",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Everton",
+     "exterieur": "Sunderland",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fulham",
+     "exterieur": "Brighton Hove",
+     "score": "0-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Bournemouth",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Kilmarnock",
+     "exterieur": "Rangers",
+     "score": "1-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Celtic",
+     "exterieur": "Motherwell",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "St Johnstone",
+     "exterieur": "Aberdeen",
+     "score": "2-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Louvain",
+     "exterieur": "Westerlo",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "KV Kortrijk",
+     "exterieur": "Cercle Bruges",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Standard Lige",
+     "exterieur": "Saint-Gilloise",
+     "score": "0-3",
+     "issue": "2"
     }
    ]
   }
