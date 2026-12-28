@@ -36,6 +36,10 @@ CORRESPONDANCES = {
     'US Cremonese': 'Cremonese',
     'FC Sudtirol': 'Sudtirol',
     'Carrarese C.': 'Carrarese',
+    'Cs Maritimo': 'Maritimo',
+    'CD Nacional': 'Nacional',
+    'Stoke City': 'Stoke',
+    'Estoril Praia': 'Estoril',
 }
 
 
