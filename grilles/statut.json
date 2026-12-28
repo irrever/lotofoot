@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-28T07:08:25Z",
+ "verifie_le": "2026-12-28T15:41:31Z",
  "formats": {
   "7": {
    "ok": true,
@@ -29,9 +29,7 @@
    "grilles_ouvertes": [
     181
    ],
-   "equipes_inconnues": [
-    "Estoril Praia"
-   ],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   },
@@ -41,11 +39,7 @@
     115,
     116
    ],
-   "equipes_inconnues": [
-    "CD Nacional",
-    "Cs Maritimo",
-    "Stoke City"
-   ],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   },

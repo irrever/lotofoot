@@ -11,11 +11,11 @@
    "matchs": [
     {
      "domicile": "Porto",
-     "exterieur": "CD Nacional",
+     "exterieur": "Nacional",
      "libelle": "FC Porto – CD Nacional"
     },
     {
-     "domicile": "Cs Maritimo",
+     "domicile": "Maritimo",
      "exterieur": "Sp Braga",
      "libelle": "Cs Maritimo – Braga"
     },
@@ -51,7 +51,7 @@
     },
     {
      "domicile": "Bristol City",
-     "exterieur": "Stoke City",
+     "exterieur": "Stoke",
      "libelle": "Bristol City – Stoke City"
     },
     {
