@@ -1,10 +1,10 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "source": "foot-actu.com",
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 2,
+    "absents": 1,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -61,10 +61,10 @@
    },
    "Crystal Palace": {
     "absents": 9,
-    "buteur": true,
+    "buteur": false,
     "passeur": false,
     "meme_joueur": false,
-    "buteurs_cles": 1,
+    "buteurs_cles": 0,
     "passeurs_cles": 0
    },
    "Everton": {
@@ -84,7 +84,7 @@
     "passeurs_cles": 0
    },
    "Hull": {
-    "absents": 8,
+    "absents": 11,
     "buteur": true,
     "passeur": false,
     "meme_joueur": false,
@@ -124,7 +124,7 @@
     "passeurs_cles": 0
    },
    "Man United": {
-    "absents": 7,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -140,7 +140,7 @@
     "passeurs_cles": 0
    },
    "Nott'm Forest": {
-    "absents": 5,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -156,7 +156,7 @@
     "passeurs_cles": 0
    },
    "Tottenham": {
-    "absents": 5,
+    "absents": 6,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
