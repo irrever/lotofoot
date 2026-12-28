@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-28",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "matchs": [
   {
@@ -5049,6 +5049,121 @@
    "grilles": [
     "Loto Foot 8 n180",
     "Loto Foot 12 n113"
+   ]
+  },
+  {
+   "domicile": "Cesena",
+   "exterieur": "AC Pisa 1909",
+   "score": "2-0",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114"
+   ]
+  },
+  {
+   "domicile": "Coventry",
+   "exterieur": "Chelsea",
+   "score": "1-3",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "Crystal Palace",
+   "exterieur": "Arsenal",
+   "score": "1-1",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "FC Sudtirol",
+   "exterieur": "Carrarese C.",
+   "score": "0-3",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114"
+   ]
+  },
+  {
+   "domicile": "KV Mechelen",
+   "exterieur": "Zulte Waregem",
+   "score": "2-1",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "La Gantoise",
+   "exterieur": "Royal Antwerp",
+   "score": "3-0",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "Man. United",
+   "exterieur": "Nottingham F.",
+   "score": "2-0",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "Mantova",
+   "exterieur": "Padoue",
+   "score": "1-0",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114"
+   ]
+  },
+  {
+   "domicile": "RC Genk",
+   "exterieur": "Lommel United",
+   "score": "0-1",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "Sampdoria",
+   "exterieur": "Hellas Vrone",
+   "score": "2-3",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114",
+    "Loto Foot 7 n161"
+   ]
+  },
+  {
+   "domicile": "US Cremonese",
+   "exterieur": "Ascoli",
+   "score": "1-1",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114"
+   ]
+  },
+  {
+   "domicile": "Virtus Entella",
+   "exterieur": "Benevento",
+   "score": "1-0",
+   "vu": "2026-12-28",
+   "grilles": [
+    "Loto Foot 12 n114"
    ]
   }
  ]

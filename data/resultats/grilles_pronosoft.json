@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-28",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -5284,7 +5284,7 @@
   },
   "7-160": {
    "libelle": "Loto Foot 7 n160",
-   "maj": "2026-12-27",
+   "maj": "2026-12-28",
    "matchs": [
     {
      "domicile": "RajaCasablanca",
@@ -5320,7 +5320,7 @@
   },
   "8-180": {
    "libelle": "Loto Foot 8 n180",
-   "maj": "2026-12-27",
+   "maj": "2026-12-28",
    "matchs": [
     {
      "domicile": "Newcastle",
@@ -5374,7 +5374,7 @@
   },
   "12-113": {
    "libelle": "Loto Foot 12 n113",
-   "maj": "2026-12-27",
+   "maj": "2026-12-28",
    "matchs": [
     {
      "domicile": "Newcastle",
@@ -5446,6 +5446,132 @@
      "domicile": "Standard Lige",
      "exterieur": "Saint-Gilloise",
      "score": "0-3",
+     "issue": "2"
+    }
+   ]
+  },
+  "12-114": {
+   "libelle": "Loto Foot 12 n114",
+   "maj": "2026-12-28",
+   "matchs": [
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Man. United",
+     "exterieur": "Nottingham F.",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Chelsea",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "KV Mechelen",
+     "exterieur": "Zulte Waregem",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "RC Genk",
+     "exterieur": "Lommel United",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "La Gantoise",
+     "exterieur": "Royal Antwerp",
+     "score": "3-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Sampdoria",
+     "exterieur": "Hellas Vrone",
+     "score": "2-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Cesena",
+     "exterieur": "AC Pisa 1909",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Virtus Entella",
+     "exterieur": "Benevento",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Mantova",
+     "exterieur": "Padoue",
+     "score": "1-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "US Cremonese",
+     "exterieur": "Ascoli",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "FC Sudtirol",
+     "exterieur": "Carrarese C.",
+     "score": "0-3",
+     "issue": "2"
+    }
+   ]
+  },
+  "7-161": {
+   "libelle": "Loto Foot 7 n161",
+   "maj": "2026-12-28",
+   "matchs": [
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Arsenal",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Man. United",
+     "exterieur": "Nottingham F.",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Chelsea",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "KV Mechelen",
+     "exterieur": "Zulte Waregem",
+     "score": "2-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "RC Genk",
+     "exterieur": "Lommel United",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "La Gantoise",
+     "exterieur": "Royal Antwerp",
+     "score": "3-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Sampdoria",
+     "exterieur": "Hellas Vrone",
+     "score": "2-3",
      "issue": "2"
     }
    ]
