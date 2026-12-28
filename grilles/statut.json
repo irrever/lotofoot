@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-28T15:41:31Z",
+ "verifie_le": "2026-12-28T22:49:17Z",
  "formats": {
   "7": {
    "ok": true,
@@ -36,10 +36,13 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    115,
-    116
+    116,
+    117
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Dundee Utd",
+    "Dundee FC"
+   ],
    "erreur": null,
    "messages": []
   },
