@@ -5575,6 +5575,132 @@
      "issue": "2"
     }
    ]
+  },
+  "7-162": {
+   "libelle": "Loto Foot 7 n162",
+   "maj": "2026-12-29",
+   "matchs": [
+    {
+     "domicile": "Everton",
+     "exterieur": "Man. City",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Brighton Hove",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Leeds Utd",
+     "score": "0-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Southampton",
+     "exterieur": "West Ham",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Swansea",
+     "exterieur": "Queens Park R.",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Casa Pia",
+     "exterieur": "Famalicao",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Benfica",
+     "exterieur": "Sporting",
+     "score": "3-1",
+     "issue": "1"
+    }
+   ]
+  },
+  "12-115": {
+   "libelle": "Loto Foot 12 n115",
+   "maj": "2026-12-29",
+   "matchs": [
+    {
+     "domicile": "FC Porto",
+     "exterieur": "CD Nacional",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "CS Maritimo",
+     "exterieur": "Braga",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Benfica",
+     "exterieur": "Sporting",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Gil Vicente",
+     "exterieur": "Arouca",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Casa Pia",
+     "exterieur": "Famalicao",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Southampton",
+     "exterieur": "West Ham",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Swansea",
+     "exterieur": "Queens Park R.",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Derby",
+     "exterieur": "Sheffield Utd",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Bristol City",
+     "exterieur": "Stoke City",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Leeds Utd",
+     "score": "0-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Brighton Hove",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Everton",
+     "exterieur": "Man. City",
+     "score": "0-0",
+     "issue": "N"
+    }
+   ]
   }
  }
 }

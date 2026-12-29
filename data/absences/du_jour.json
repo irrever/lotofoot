@@ -36,7 +36,7 @@
     "passeurs_cles": 0
    },
    "Brighton": {
-    "absents": 6,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -68,7 +68,7 @@
     "passeurs_cles": 0
    },
    "Everton": {
-    "absents": 3,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -84,7 +84,7 @@
     "passeurs_cles": 0
    },
    "Hull": {
-    "absents": 11,
+    "absents": 10,
     "buteur": true,
     "passeur": false,
     "meme_joueur": false,
@@ -100,7 +100,7 @@
     "passeurs_cles": 0
    },
    "Leeds": {
-    "absents": 6,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -140,7 +140,7 @@
     "passeurs_cles": 0
    },
    "Nott'm Forest": {
-    "absents": 5,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 118,
+   "blessures_joueurs": 115,
    "buteurs": 20,
    "passeurs": 20
   },
