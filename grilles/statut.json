@@ -1,11 +1,11 @@
 {
- "verifie_le": "2026-12-29T07:30:20Z",
+ "verifie_le": "2026-12-29T20:15:40Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    162,
-    163
+    163,
+    1
    ],
    "equipes_inconnues": [
     "Al Ittihad FC",
@@ -36,8 +36,8 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    116,
-    117
+    117,
+    1
    ],
    "equipes_inconnues": [
     "Dundee Utd",
