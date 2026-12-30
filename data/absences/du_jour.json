@@ -4,7 +4,7 @@
  "championnats": {
   "E0": {
    "Arsenal": {
-    "absents": 3,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -28,7 +28,7 @@
     "passeurs_cles": 0
    },
    "Brentford": {
-    "absents": 6,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -44,7 +44,7 @@
     "passeurs_cles": 0
    },
    "Chelsea": {
-    "absents": 7,
+    "absents": 6,
     "buteur": true,
     "passeur": false,
     "meme_joueur": false,
@@ -60,7 +60,7 @@
     "passeurs_cles": 0
    },
    "Crystal Palace": {
-    "absents": 9,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -76,7 +76,7 @@
     "passeurs_cles": 0
    },
    "Fulham": {
-    "absents": 6,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -92,7 +92,7 @@
     "passeurs_cles": 0
    },
    "Ipswich": {
-    "absents": 3,
+    "absents": 2,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -108,7 +108,7 @@
     "passeurs_cles": 0
    },
    "Liverpool": {
-    "absents": 10,
+    "absents": 9,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -132,7 +132,7 @@
     "passeurs_cles": 0
    },
    "Newcastle": {
-    "absents": 5,
+    "absents": 3,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -140,7 +140,7 @@
     "passeurs_cles": 0
    },
    "Nott'm Forest": {
-    "absents": 7,
+    "absents": 5,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -314,7 +314,7 @@
  "suivi": {
   "E0": {
    "blessures_clubs": 20,
-   "blessures_joueurs": 115,
+   "blessures_joueurs": 104,
    "buteurs": 20,
    "passeurs": 20
   },
