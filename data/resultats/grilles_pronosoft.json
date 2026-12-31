@@ -5701,6 +5701,216 @@
      "issue": "N"
     }
    ]
+  },
+  "8-181": {
+   "libelle": "Loto Foot 8 n181",
+   "maj": "2026-12-31",
+   "matchs": [
+    {
+     "domicile": "Aston Villa",
+     "exterieur": "Liverpool",
+     "score": "2-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Man. United",
+     "exterieur": "Sunderland",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Ipswich",
+     "exterieur": "Chelsea",
+     "score": "0-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Nottingham F.",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Brentford",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Bournemouth",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fulham",
+     "exterieur": "Arsenal",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Estoril Praia",
+     "exterieur": "Alverca FC",
+     "score": "1-1",
+     "issue": "N"
+    }
+   ]
+  },
+  "12-117": {
+   "libelle": "Loto Foot 12 n117",
+   "maj": "2026-12-31",
+   "matchs": [
+    {
+     "domicile": "Aston Villa",
+     "exterieur": "Liverpool",
+     "score": "2-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Man. United",
+     "exterieur": "Sunderland",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Ipswich",
+     "exterieur": "Chelsea",
+     "score": "0-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Newcastle",
+     "exterieur": "Nottingham F.",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Brentford",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Crystal Palace",
+     "exterieur": "Bournemouth",
+     "score": "0-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fulham",
+     "exterieur": "Arsenal",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Estoril Praia",
+     "exterieur": "Alverca FC",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Aberdeen",
+     "exterieur": "Motherwell",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "St Johnstone",
+     "exterieur": "Hearts",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Dundee Utd",
+     "exterieur": "Celtic",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Rangers",
+     "exterieur": "Dundee FC",
+     "score": "3-0",
+     "issue": "1"
+    }
+   ]
+  },
+  "12-116": {
+   "libelle": "Loto Foot 12 n116",
+   "maj": "2026-12-31",
+   "matchs": [
+    {
+     "domicile": "Everton",
+     "exterieur": "Man. City",
+     "score": "0-0",
+     "issue": "N"
+    },
+    {
+     "domicile": "Tottenham",
+     "exterieur": "Brighton Hove",
+     "score": "1-1",
+     "issue": "N"
+    },
+    {
+     "domicile": "Hull City",
+     "exterieur": "Leeds Utd",
+     "score": "0-5",
+     "issue": "2"
+    },
+    {
+     "domicile": "Southampton",
+     "exterieur": "West Ham",
+     "score": "0-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Swansea",
+     "exterieur": "Queens Park R.",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Casa Pia",
+     "exterieur": "Famalicao",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Benfica",
+     "exterieur": "Sporting",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Coventry",
+     "exterieur": "Brentford",
+     "score": "1-3",
+     "issue": "2"
+    },
+    {
+     "domicile": "Man. United",
+     "exterieur": "Sunderland",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "Ipswich",
+     "exterieur": "Chelsea",
+     "score": "0-4",
+     "issue": "2"
+    },
+    {
+     "domicile": "Fulham",
+     "exterieur": "Arsenal",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Aston Villa",
+     "exterieur": "Liverpool",
+     "score": "2-5",
+     "issue": "2"
+    }
+   ]
   }
  }
 }
