@@ -1070,9 +1070,9 @@
   }
  ],
  "journal": {
-  "enregistrees": 214,
+  "enregistrees": 295,
   "evaluees": 214,
-  "en_attente": 0,
+  "en_attente": 81,
   "precision": 0.5093457943925234,
   "log_loss": 0.9922988332682046,
   "brier": 0.5965719302913551,
@@ -4286,6 +4286,1221 @@
     "pronostic": "2",
     "reel": "N",
     "juste": false
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Leeds",
+    "exterieur": "Everton",
+    "proba": {
+     "1": 0.550709,
+     "N": 0.304996,
+     "2": 0.144295
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Birmingham",
+    "exterieur": "Portsmouth",
+    "proba": {
+     "1": 0.471786,
+     "N": 0.291904,
+     "2": 0.23631
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Bristol City",
+    "exterieur": "West Ham",
+    "proba": {
+     "1": 0.156584,
+     "N": 0.202606,
+     "2": 0.64081
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Burnley",
+    "exterieur": "Sheffield United",
+    "proba": {
+     "1": 0.259987,
+     "N": 0.264879,
+     "2": 0.475134
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Derby",
+    "exterieur": "Blackburn",
+    "proba": {
+     "1": 0.433622,
+     "N": 0.333756,
+     "2": 0.232623
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Middlesbrough",
+    "exterieur": "Preston",
+    "proba": {
+     "1": 0.515875,
+     "N": 0.313439,
+     "2": 0.170686
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Millwall",
+    "exterieur": "Wolves",
+    "proba": {
+     "1": 0.291784,
+     "N": 0.291082,
+     "2": 0.417134
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Norwich",
+    "exterieur": "Lincoln",
+    "proba": {
+     "1": 0.528203,
+     "N": 0.348452,
+     "2": 0.123345
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Southampton",
+    "exterieur": "Cardiff",
+    "proba": {
+     "1": 0.331946,
+     "N": 0.295144,
+     "2": 0.37291
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Swansea",
+    "exterieur": "Charlton",
+    "proba": {
+     "1": 0.476937,
+     "N": 0.293171,
+     "2": 0.229892
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Watford",
+    "exterieur": "QPR",
+    "proba": {
+     "1": 0.332891,
+     "N": 0.357414,
+     "2": 0.309695
+    },
+    "pronostic": "N",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "West Brom",
+    "exterieur": "Stoke",
+    "proba": {
+     "1": 0.659428,
+     "N": 0.192348,
+     "2": 0.148224
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-01",
+    "ligue": "E1",
+    "nom_ligue": "Angleterre Championship",
+    "domicile": "Wrexham",
+    "exterieur": "Bolton",
+    "proba": {
+     "1": 0.397381,
+     "N": 0.326815,
+     "2": 0.275804
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Arsenal",
+    "exterieur": "Ipswich",
+    "proba": {
+     "1": 0.807191,
+     "N": 0.156674,
+     "2": 0.036134
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Bournemouth",
+    "exterieur": "Aston Villa",
+    "proba": {
+     "1": 0.507686,
+     "N": 0.209166,
+     "2": 0.283148
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Brentford",
+    "exterieur": "Crystal Palace",
+    "proba": {
+     "1": 0.567697,
+     "N": 0.323758,
+     "2": 0.108545
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Brighton",
+    "exterieur": "Man United",
+    "proba": {
+     "1": 0.658241,
+     "N": 0.24107,
+     "2": 0.100688
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Liverpool",
+    "exterieur": "Coventry",
+    "proba": {
+     "1": 0.741985,
+     "N": 0.200436,
+     "2": 0.057579
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Nott'm Forest",
+    "exterieur": "Fulham",
+    "proba": {
+     "1": 0.611172,
+     "N": 0.265061,
+     "2": 0.123767
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Sunderland",
+    "exterieur": "Hull",
+    "proba": {
+     "1": 0.34412,
+     "N": 0.370261,
+     "2": 0.285618
+    },
+    "pronostic": "N",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Brest",
+    "exterieur": "Marseille",
+    "proba": {
+     "1": 0.430161,
+     "N": 0.293809,
+     "2": 0.27603
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Lorient",
+    "exterieur": "Auxerre",
+    "proba": {
+     "1": 0.531271,
+     "N": 0.282708,
+     "2": 0.186022
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Monaco",
+    "exterieur": "Nice",
+    "proba": {
+     "1": 0.422483,
+     "N": 0.240086,
+     "2": 0.337431
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Toulouse",
+    "exterieur": "Angers",
+    "proba": {
+     "1": 0.697451,
+     "N": 0.219362,
+     "2": 0.083186
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Troyes",
+    "exterieur": "Rennes",
+    "proba": {
+     "1": 0.39957,
+     "N": 0.265666,
+     "2": 0.334764
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Clermont",
+    "exterieur": "Pau FC",
+    "proba": {
+     "1": 0.33633,
+     "N": 0.279973,
+     "2": 0.383697
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Dijon",
+    "exterieur": "Nantes",
+    "proba": {
+     "1": 0.395426,
+     "N": 0.258977,
+     "2": 0.345597
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Dunkerque",
+    "exterieur": "Boulogne",
+    "proba": {
+     "1": 0.335473,
+     "N": 0.316532,
+     "2": 0.347995
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Grenoble",
+    "exterieur": "Sochaux",
+    "proba": {
+     "1": 0.331414,
+     "N": 0.33911,
+     "2": 0.329476
+    },
+    "pronostic": "N",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Montpellier",
+    "exterieur": "Guingamp",
+    "proba": {
+     "1": 0.574264,
+     "N": 0.210345,
+     "2": 0.215391
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Rodez",
+    "exterieur": "Red Star",
+    "proba": {
+     "1": 0.395439,
+     "N": 0.211506,
+     "2": 0.393055
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Cagliari",
+    "exterieur": "Genoa",
+    "proba": {
+     "1": 0.385233,
+     "N": 0.267949,
+     "2": 0.346818
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Fiorentina",
+    "exterieur": "Lazio",
+    "proba": {
+     "1": 0.256474,
+     "N": 0.1796,
+     "2": 0.563927
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Monza",
+    "exterieur": "Milan",
+    "proba": {
+     "1": 0.303336,
+     "N": 0.296238,
+     "2": 0.400426
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Roma",
+    "exterieur": "Frosinone",
+    "proba": {
+     "1": 0.54078,
+     "N": 0.243523,
+     "2": 0.215697
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Torino",
+    "exterieur": "Venezia",
+    "proba": {
+     "1": 0.441598,
+     "N": 0.312931,
+     "2": 0.245471
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Sp Lisbon",
+    "exterieur": "Santa Clara",
+    "proba": {
+     "1": 0.53298,
+     "N": 0.211598,
+     "2": 0.255422
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Dundee",
+    "exterieur": "Dundee United",
+    "proba": {
+     "1": 0.20034,
+     "N": 0.232924,
+     "2": 0.566736
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Falkirk",
+    "exterieur": "Hibernian",
+    "proba": {
+     "1": 0.309026,
+     "N": 0.306804,
+     "2": 0.38417
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Hearts",
+    "exterieur": "Kilmarnock",
+    "proba": {
+     "1": 0.668814,
+     "N": 0.208435,
+     "2": 0.12275
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Motherwell",
+    "exterieur": "St Johnstone",
+    "proba": {
+     "1": 0.417036,
+     "N": 0.375109,
+     "2": 0.207854
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Espanol",
+    "exterieur": "Barcelona",
+    "proba": {
+     "1": 0.192981,
+     "N": 0.238327,
+     "2": 0.568692
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Levante",
+    "exterieur": "Valencia",
+    "proba": {
+     "1": 0.438069,
+     "N": 0.259378,
+     "2": 0.302553
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Sociedad",
+    "exterieur": "Osasuna",
+    "proba": {
+     "1": 0.5693,
+     "N": 0.220831,
+     "2": 0.209869
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Vallecano",
+    "exterieur": "Ath Madrid",
+    "proba": {
+     "1": 0.498998,
+     "N": 0.203624,
+     "2": 0.297378
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Eibar",
+    "exterieur": "Sociedad B",
+    "proba": {
+     "1": 0.539185,
+     "N": 0.219141,
+     "2": 0.241674
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Girona",
+    "exterieur": "Sabadell",
+    "proba": {
+     "1": 0.428028,
+     "N": 0.315622,
+     "2": 0.256349
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Granada",
+    "exterieur": "Almeria",
+    "proba": {
+     "1": 0.422513,
+     "N": 0.303811,
+     "2": 0.273677
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-02",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Valladolid",
+    "exterieur": "Burgos",
+    "proba": {
+     "1": 0.442184,
+     "N": 0.2957,
+     "2": 0.262116
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Chelsea",
+    "exterieur": "Newcastle",
+    "proba": {
+     "1": 0.555827,
+     "N": 0.235139,
+     "2": 0.209034
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "E0",
+    "nom_ligue": "Angleterre PL",
+    "domicile": "Man City",
+    "exterieur": "Tottenham",
+    "proba": {
+     "1": 0.45719,
+     "N": 0.247457,
+     "2": 0.295353
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Le Mans",
+    "exterieur": "Lyon",
+    "proba": {
+     "1": 0.403333,
+     "N": 0.274693,
+     "2": 0.321974
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Lens",
+    "exterieur": "Paris SG",
+    "proba": {
+     "1": 0.294116,
+     "N": 0.190014,
+     "2": 0.515871
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Lille",
+    "exterieur": "Strasbourg",
+    "proba": {
+     "1": 0.531332,
+     "N": 0.218066,
+     "2": 0.250602
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "F1",
+    "nom_ligue": "France L1",
+    "domicile": "Paris FC",
+    "exterieur": "Le Havre",
+    "proba": {
+     "1": 0.788508,
+     "N": 0.137784,
+     "2": 0.073708
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Bologna",
+    "exterieur": "Juventus",
+    "proba": {
+     "1": 0.410738,
+     "N": 0.251771,
+     "2": 0.337491
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Como",
+    "exterieur": "Lecce",
+    "proba": {
+     "1": 0.741076,
+     "N": 0.150534,
+     "2": 0.10839
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Inter",
+    "exterieur": "Sassuolo",
+    "proba": {
+     "1": 0.775042,
+     "N": 0.164065,
+     "2": 0.060893
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Parma",
+    "exterieur": "Napoli",
+    "proba": {
+     "1": 0.167088,
+     "N": 0.223373,
+     "2": 0.609539
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "I1",
+    "nom_ligue": "Italie Serie A",
+    "domicile": "Udinese",
+    "exterieur": "Atalanta",
+    "proba": {
+     "1": 0.340367,
+     "N": 0.266744,
+     "2": 0.392889
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Guimaraes",
+    "exterieur": "Rio Ave",
+    "proba": {
+     "1": 0.656859,
+     "N": 0.232187,
+     "2": 0.110954
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Moreirense",
+    "exterieur": "Academico Viseu",
+    "proba": {
+     "1": 0.422421,
+     "N": 0.311615,
+     "2": 0.265963
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "Rangers",
+    "exterieur": "Celtic",
+    "proba": {
+     "1": 0.551573,
+     "N": 0.212595,
+     "2": 0.235833
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SC0",
+    "nom_ligue": "Écosse Premiership",
+    "domicile": "St Mirren",
+    "exterieur": "Aberdeen",
+    "proba": {
+     "1": 0.451733,
+     "N": 0.285283,
+     "2": 0.262984
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Celta",
+    "exterieur": "La Coruna",
+    "proba": {
+     "1": 0.419803,
+     "N": 0.259192,
+     "2": 0.321006
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Malaga",
+    "exterieur": "Elche",
+    "proba": {
+     "1": 0.27463,
+     "N": 0.240212,
+     "2": 0.485157
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Real Madrid",
+    "exterieur": "Getafe",
+    "proba": {
+     "1": 0.846914,
+     "N": 0.124929,
+     "2": 0.028157
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Santander",
+    "exterieur": "Ath Bilbao",
+    "proba": {
+     "1": 0.407014,
+     "N": 0.223814,
+     "2": 0.369172
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Villarreal",
+    "exterieur": "Sevilla",
+    "proba": {
+     "1": 0.557529,
+     "N": 0.267628,
+     "2": 0.174843
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Cadiz",
+    "exterieur": "Albacete",
+    "proba": {
+     "1": 0.206402,
+     "N": 0.324132,
+     "2": 0.469466
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Cordoba",
+    "exterieur": "Andorra",
+    "proba": {
+     "1": 0.714575,
+     "N": 0.198399,
+     "2": 0.087026
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Las Palmas",
+    "exterieur": "Tenerife",
+    "proba": {
+     "1": 0.520219,
+     "N": 0.288938,
+     "2": 0.190844
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Mallorca",
+    "exterieur": "Sp Gijon",
+    "proba": {
+     "1": 0.570748,
+     "N": 0.248053,
+     "2": 0.181199
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-03",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Oviedo",
+    "exterieur": "Castellon",
+    "proba": {
+     "1": 0.298229,
+     "N": 0.251107,
+     "2": 0.450664
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Annecy",
+    "exterieur": "St Etienne",
+    "proba": {
+     "1": 0.436404,
+     "N": 0.192778,
+     "2": 0.370818
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Metz",
+    "exterieur": "Nancy",
+    "proba": {
+     "1": 0.380185,
+     "N": 0.223332,
+     "2": 0.396483
+    },
+    "pronostic": "2",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "F2",
+    "nom_ligue": "France L2",
+    "domicile": "Reims",
+    "exterieur": "Laval",
+    "proba": {
+     "1": 0.527444,
+     "N": 0.215172,
+     "2": 0.257384
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "P1",
+    "nom_ligue": "Portugal Liga",
+    "domicile": "Estoril",
+    "exterieur": "Maritimo",
+    "proba": {
+     "1": 0.452379,
+     "N": 0.235188,
+     "2": 0.312433
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "SP1",
+    "nom_ligue": "Espagne Liga",
+    "domicile": "Betis",
+    "exterieur": "Alaves",
+    "proba": {
+     "1": 0.497605,
+     "N": 0.208449,
+     "2": 0.293946
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Eldense",
+    "exterieur": "Ceuta",
+    "proba": {
+     "1": 0.606954,
+     "N": 0.24862,
+     "2": 0.144425
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
+   },
+   {
+    "date": "2027-01-04",
+    "ligue": "SP2",
+    "nom_ligue": "Espagne Liga 2",
+    "domicile": "Leganes",
+    "exterieur": "Celta B",
+    "proba": {
+     "1": 0.556717,
+     "N": 0.280011,
+     "2": 0.163272
+    },
+    "pronostic": "1",
+    "reel": null,
+    "juste": null
    }
   ]
  },
