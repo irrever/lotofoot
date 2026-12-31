@@ -1,317 +1,317 @@
 {
  "saison": "2627",
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "par_championnat": {
   "E0": [
    {
     "rang": 1,
     "equipe": "Arsenal",
-    "points": 38,
-    "matchs": 17,
-    "diff": 14
+    "points": 41,
+    "matchs": 18,
+    "diff": 15
    },
    {
     "rang": 2,
     "equipe": "Man City",
-    "points": 34,
-    "matchs": 17,
+    "points": 35,
+    "matchs": 18,
     "diff": 12
    },
    {
     "rang": 3,
     "equipe": "Brighton",
-    "points": 33,
-    "matchs": 17,
+    "points": 34,
+    "matchs": 18,
     "diff": 25
    },
    {
     "rang": 4,
     "equipe": "Liverpool",
-    "points": 30,
-    "matchs": 17,
-    "diff": 7
+    "points": 33,
+    "matchs": 18,
+    "diff": 10
    },
    {
     "rang": 5,
-    "equipe": "Aston Villa",
-    "points": 28,
-    "matchs": 17,
-    "diff": 8
+    "equipe": "Leeds",
+    "points": 30,
+    "matchs": 18,
+    "diff": 13
    },
    {
     "rang": 6,
-    "equipe": "Leeds",
-    "points": 27,
-    "matchs": 17,
-    "diff": 8
+    "equipe": "Brentford",
+    "points": 29,
+    "matchs": 18,
+    "diff": 14
    },
    {
     "rang": 7,
-    "equipe": "Brentford",
-    "points": 26,
-    "matchs": 17,
-    "diff": 12
+    "equipe": "Chelsea",
+    "points": 29,
+    "matchs": 18,
+    "diff": 7
    },
    {
     "rang": 8,
-    "equipe": "Chelsea",
-    "points": 26,
-    "matchs": 17,
-    "diff": 3
+    "equipe": "Aston Villa",
+    "points": 28,
+    "matchs": 18,
+    "diff": 5
    },
    {
     "rang": 9,
-    "equipe": "Hull",
-    "points": 25,
-    "matchs": 17,
-    "diff": 6
-   },
-   {
-    "rang": 10,
     "equipe": "Newcastle",
-    "points": 25,
-    "matchs": 17,
+    "points": 26,
+    "matchs": 18,
     "diff": 3
    },
    {
+    "rang": 10,
+    "equipe": "Bournemouth",
+    "points": 26,
+    "matchs": 18,
+    "diff": 1
+   },
+   {
     "rang": 11,
-    "equipe": "Tottenham",
-    "points": 23,
-    "matchs": 17,
+    "equipe": "Hull",
+    "points": 25,
+    "matchs": 18,
     "diff": 1
    },
    {
     "rang": 12,
-    "equipe": "Bournemouth",
-    "points": 23,
-    "matchs": 17,
-    "diff": -1
+    "equipe": "Tottenham",
+    "points": 24,
+    "matchs": 18,
+    "diff": 1
    },
    {
     "rang": 13,
     "equipe": "Nott'm Forest",
-    "points": 18,
-    "matchs": 17,
+    "points": 19,
+    "matchs": 18,
     "diff": -6
    },
    {
     "rang": 14,
     "equipe": "Everton",
-    "points": 18,
-    "matchs": 17,
+    "points": 19,
+    "matchs": 18,
     "diff": -7
    },
    {
     "rang": 15,
-    "equipe": "Sunderland",
+    "equipe": "Man United",
     "points": 17,
-    "matchs": 17,
-    "diff": -9
+    "matchs": 18,
+    "diff": -10
    },
    {
     "rang": 16,
-    "equipe": "Coventry",
-    "points": 16,
-    "matchs": 17,
-    "diff": -19
+    "equipe": "Sunderland",
+    "points": 17,
+    "matchs": 18,
+    "diff": -11
    },
    {
     "rang": 17,
-    "equipe": "Man United",
-    "points": 14,
-    "matchs": 17,
-    "diff": -12
+    "equipe": "Coventry",
+    "points": 16,
+    "matchs": 18,
+    "diff": -21
    },
    {
     "rang": 18,
     "equipe": "Fulham",
     "points": 13,
-    "matchs": 17,
-    "diff": -12
+    "matchs": 18,
+    "diff": -13
    },
    {
     "rang": 19,
     "equipe": "Crystal Palace",
     "points": 13,
-    "matchs": 17,
-    "diff": -16
+    "matchs": 18,
+    "diff": -18
    },
    {
     "rang": 20,
     "equipe": "Ipswich",
     "points": 13,
-    "matchs": 17,
-    "diff": -17
+    "matchs": 18,
+    "diff": -21
    }
   ],
   "E1": [
    {
     "rang": 1,
     "equipe": "Middlesbrough",
-    "points": 45,
-    "matchs": 23,
-    "diff": 16
+    "points": 48,
+    "matchs": 24,
+    "diff": 17
    },
    {
     "rang": 2,
-    "equipe": "Wolves",
-    "points": 43,
-    "matchs": 23,
-    "diff": 14
+    "equipe": "Stoke",
+    "points": 45,
+    "matchs": 24,
+    "diff": 9
    },
    {
     "rang": 3,
-    "equipe": "West Brom",
-    "points": 43,
-    "matchs": 23,
+    "equipe": "Wolves",
+    "points": 44,
+    "matchs": 24,
     "diff": 14
    },
    {
     "rang": 4,
-    "equipe": "Stoke",
-    "points": 42,
-    "matchs": 23,
-    "diff": 6
+    "equipe": "West Brom",
+    "points": 43,
+    "matchs": 24,
+    "diff": 8
    },
    {
     "rang": 5,
     "equipe": "Birmingham",
     "points": 39,
-    "matchs": 23,
-    "diff": 13
+    "matchs": 24,
+    "diff": 12
    },
    {
     "rang": 6,
     "equipe": "Southampton",
     "points": 39,
-    "matchs": 23,
-    "diff": 12
+    "matchs": 24,
+    "diff": 9
    },
    {
     "rang": 7,
-    "equipe": "Swansea",
-    "points": 36,
-    "matchs": 23,
-    "diff": 7
+    "equipe": "West Ham",
+    "points": 38,
+    "matchs": 24,
+    "diff": 19
    },
    {
     "rang": 8,
-    "equipe": "West Ham",
-    "points": 35,
-    "matchs": 23,
-    "diff": 16
+    "equipe": "Swansea",
+    "points": 37,
+    "matchs": 24,
+    "diff": 7
    },
    {
     "rang": 9,
-    "equipe": "Sheffield United",
-    "points": 35,
-    "matchs": 23,
-    "diff": 8
+    "equipe": "Norwich",
+    "points": 36,
+    "matchs": 24,
+    "diff": 12
    },
    {
     "rang": 10,
-    "equipe": "Wrexham",
-    "points": 35,
-    "matchs": 23,
-    "diff": 3
+    "equipe": "Sheffield United",
+    "points": 36,
+    "matchs": 24,
+    "diff": 8
    },
    {
     "rang": 11,
-    "equipe": "Norwich",
-    "points": 33,
-    "matchs": 23,
-    "diff": 11
+    "equipe": "Wrexham",
+    "points": 35,
+    "matchs": 24,
+    "diff": 2
    },
    {
     "rang": 12,
     "equipe": "QPR",
-    "points": 33,
-    "matchs": 23,
+    "points": 34,
+    "matchs": 24,
     "diff": 5
    },
    {
     "rang": 13,
     "equipe": "Bolton",
     "points": 33,
-    "matchs": 23,
-    "diff": -5
+    "matchs": 24,
+    "diff": -6
    },
    {
     "rang": 14,
-    "equipe": "Portsmouth",
-    "points": 30,
-    "matchs": 23,
-    "diff": -1
+    "equipe": "Blackburn",
+    "points": 32,
+    "matchs": 24,
+    "diff": -4
    },
    {
     "rang": 15,
-    "equipe": "Blackburn",
-    "points": 29,
-    "matchs": 23,
-    "diff": -5
+    "equipe": "Cardiff",
+    "points": 31,
+    "matchs": 24,
+    "diff": -1
    },
    {
     "rang": 16,
-    "equipe": "Cardiff",
-    "points": 28,
-    "matchs": 23,
-    "diff": -2
+    "equipe": "Millwall",
+    "points": 30,
+    "matchs": 24,
+    "diff": -3
    },
    {
     "rang": 17,
-    "equipe": "Charlton",
-    "points": 28,
-    "matchs": 23,
-    "diff": -8
+    "equipe": "Portsmouth",
+    "points": 30,
+    "matchs": 24,
+    "diff": -3
    },
    {
     "rang": 18,
-    "equipe": "Millwall",
-    "points": 27,
-    "matchs": 23,
-    "diff": -5
+    "equipe": "Charlton",
+    "points": 28,
+    "matchs": 24,
+    "diff": -9
    },
    {
     "rang": 19,
-    "equipe": "Lincoln",
+    "equipe": "Watford",
     "points": 22,
-    "matchs": 23,
-    "diff": -15
+    "matchs": 24,
+    "diff": -16
    },
    {
     "rang": 20,
-    "equipe": "Watford",
-    "points": 21,
-    "matchs": 23,
+    "equipe": "Lincoln",
+    "points": 22,
+    "matchs": 24,
     "diff": -16
    },
    {
     "rang": 21,
     "equipe": "Derby",
-    "points": 20,
-    "matchs": 23,
+    "points": 21,
+    "matchs": 24,
     "diff": -17
    },
    {
     "rang": 22,
-    "equipe": "Bristol City",
+    "equipe": "Burnley",
     "points": 20,
-    "matchs": 23,
-    "diff": -21
+    "matchs": 24,
+    "diff": -13
    },
    {
     "rang": 23,
-    "equipe": "Burnley",
-    "points": 17,
-    "matchs": 23,
-    "diff": -14
+    "equipe": "Bristol City",
+    "points": 20,
+    "matchs": 24,
+    "diff": -24
    },
    {
     "rang": 24,
     "equipe": "Preston",
-    "points": 16,
-    "matchs": 23,
-    "diff": -16
+    "points": 19,
+    "matchs": 24,
+    "diff": -10
    }
   ],
   "SP1": [
@@ -1547,16 +1547,16 @@
    {
     "rang": 2,
     "equipe": "Benfica",
-    "points": 40,
-    "matchs": 15,
-    "diff": 32
+    "points": 43,
+    "matchs": 16,
+    "diff": 34
    },
    {
     "rang": 3,
     "equipe": "Sp Lisbon",
     "points": 33,
-    "matchs": 15,
-    "diff": 18
+    "matchs": 16,
+    "diff": 16
    },
    {
     "rang": 4,
@@ -1596,15 +1596,15 @@
    {
     "rang": 9,
     "equipe": "Alverca",
-    "points": 18,
-    "matchs": 15,
+    "points": 19,
+    "matchs": 16,
     "diff": 0
    },
    {
     "rang": 10,
     "equipe": "Famalicao",
-    "points": 17,
-    "matchs": 15,
+    "points": 18,
+    "matchs": 16,
     "diff": -2
    },
    {
@@ -1637,17 +1637,17 @@
    },
    {
     "rang": 15,
+    "equipe": "Casa Pia",
+    "points": 12,
+    "matchs": 16,
+    "diff": -15
+   },
+   {
+    "rang": 16,
     "equipe": "Rio Ave",
     "points": 12,
     "matchs": 15,
     "diff": -17
-   },
-   {
-    "rang": 16,
-    "equipe": "Casa Pia",
-    "points": 11,
-    "matchs": 15,
-    "diff": -15
    },
    {
     "rang": 17,
@@ -1659,8 +1659,8 @@
    {
     "rang": 18,
     "equipe": "Estoril",
-    "points": 6,
-    "matchs": 14,
+    "points": 7,
+    "matchs": 15,
     "diff": -17
    }
   ],
@@ -1924,86 +1924,86 @@
    {
     "rang": 1,
     "equipe": "Rangers",
-    "points": 48,
-    "matchs": 19,
-    "diff": 25
+    "points": 51,
+    "matchs": 20,
+    "diff": 28
    },
    {
     "rang": 2,
     "equipe": "Celtic",
-    "points": 44,
-    "matchs": 19,
-    "diff": 28
+    "points": 47,
+    "matchs": 20,
+    "diff": 29
    },
    {
     "rang": 3,
     "equipe": "Hearts",
-    "points": 38,
-    "matchs": 19,
+    "points": 39,
+    "matchs": 20,
     "diff": 23
    },
    {
     "rang": 4,
     "equipe": "Dundee United",
     "points": 29,
-    "matchs": 19,
-    "diff": -3
+    "matchs": 20,
+    "diff": -4
    },
    {
     "rang": 5,
     "equipe": "Falkirk",
     "points": 27,
-    "matchs": 20,
-    "diff": 4
+    "matchs": 21,
+    "diff": 3
    },
    {
     "rang": 6,
     "equipe": "Dundee",
     "points": 23,
-    "matchs": 20,
-    "diff": -12
+    "matchs": 21,
+    "diff": -15
    },
    {
     "rang": 7,
     "equipe": "Motherwell",
-    "points": 21,
-    "matchs": 20,
+    "points": 22,
+    "matchs": 21,
     "diff": -6
    },
    {
     "rang": 8,
     "equipe": "St Johnstone",
-    "points": 21,
-    "matchs": 19,
+    "points": 22,
+    "matchs": 20,
     "diff": -7
    },
    {
     "rang": 9,
     "equipe": "Aberdeen",
-    "points": 21,
-    "matchs": 20,
+    "points": 22,
+    "matchs": 21,
     "diff": -9
    },
    {
     "rang": 10,
-    "equipe": "St Mirren",
+    "equipe": "Hibernian",
     "points": 21,
     "matchs": 20,
-    "diff": -17
+    "diff": -8
    },
    {
     "rang": 11,
-    "equipe": "Hibernian",
-    "points": 18,
-    "matchs": 19,
-    "diff": -9
+    "equipe": "Kilmarnock",
+    "points": 21,
+    "matchs": 21,
+    "diff": -16
    },
    {
     "rang": 12,
-    "equipe": "Kilmarnock",
-    "points": 18,
-    "matchs": 20,
-    "diff": -17
+    "equipe": "St Mirren",
+    "points": 21,
+    "matchs": 21,
+    "diff": -18
    }
   ],
   "G1": [
