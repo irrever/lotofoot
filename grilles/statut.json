@@ -1,26 +1,12 @@
 {
- "verifie_le": "2026-12-31T06:59:09Z",
+ "verifie_le": "2026-12-31T20:02:38Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    163,
     1
    ],
-   "equipes_inconnues": [
-    "Al Ittihad FC",
-    "Al Taawon",
-    "Al Nassr",
-    "Al Hilal",
-    "Neom SC",
-    "Al Ahli SC",
-    "Abha",
-    "Al Fateh",
-    "West. Sydney",
-    "Macarthur FC",
-    "Auckland FC",
-    "Adelaide FC"
-   ],
+   "equipes_inconnues": [],
    "erreur": null,
    "messages": []
   },
