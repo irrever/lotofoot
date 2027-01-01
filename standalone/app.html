@@ -455,7 +455,7 @@ __PWA_HEAD__
     grilles: [], grilleId: null, stockage: true, nouvelle: false, form: null, message: '', texteCopie: '',
     ligue: '', equipe: '', dom: '', ext: '', q: '',
     rech: { dom: { texte: '' }, ext: { texte: '' } },
-    version: DATA.version, derniere: DATA.derniere_date, publieLe: DATA.publie_le || null, miseAJour: '', bilan: DATA.bilan || null, resultats: DATA.resultats || null, classements: DATA.classements || null, selections: DATA.selections || null
+    version: DATA.version, derniere: DATA.derniere_date, publieLe: DATA.publie_le || null, miseAJour: '', bilan: DATA.bilan || null, resultats: DATA.resultats || null, classements: DATA.classements || null, selections: DATA.selections || null, publiees: null
   };
   var app = document.getElementById('app');
 
@@ -1247,6 +1247,53 @@ __PWA_HEAD__
       if (S.form === f) { f.info = 'Impossible de charger la grille : vérifie la connexion.'; render(); }
     });
   }
+  // Grilles publiées ouvertes, tous formats : chargées une fois, à l’ouverture de l’accueil
+  function chargerPubliees() {
+    if (!enLigne() || S.publiees !== null) return;
+    S.publiees = { statut: 'chargement', formats: [] };
+    Promise.all(FORMATS.map(function (n) {
+      return lireGrillesPubliees(n).then(function (d) {
+        return { n: n, ouvertes: (d === null ? [] : (grillesOuvertes(d, n) || [])) };
+      });
+    })).then(function (formats) {
+      S.publiees = { statut: 'ok', formats: formats };
+      render();
+    }).catch(function () {
+      S.publiees = { statut: 'erreur', formats: [] };
+      render();
+    });
+  }
+  // Bloc « Grilles ouvertes » de l’accueil : chaque grille ouverte a son bouton « Ouvrir »
+  function blocPubliees() {
+    if (!enLigne()) return '';
+    chargerPubliees();
+    var p = S.publiees;
+    var corps;
+    if (!p || p.statut === 'chargement') corps = '<p class="hint">Chargement des grilles publiées…</p>';
+    else if (p.statut === 'erreur') corps = '<p class="hint">Impossible de charger les grilles publiées : vérifie la connexion.</p>';
+    else corps = p.formats.map(function (f) {
+      var entete = '<div style="margin-top:12px"><strong>Loto Foot ' + f.n + '</strong></div>';
+      if (!f.ouvertes.length) return '<div>' + entete + '<div class="hint">Aucune grille ouverte pour l’instant.</div></div>';
+      return '<div>' + entete + f.ouvertes.map(function (g) {
+        return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0">' +
+          '<span>n°' + g.numero + ' · clôture ' + esc(dateHeureFr(g.cloture)) + ' · ' + g.matchs.length + ' matchs</span>' +
+          '<button type="button" class="btn petit" data-act="ouvrir-publiee" data-format="' + f.n + '" data-numero="' + g.numero + '">Ouvrir</button></div>';
+      }).join('') + '</div>';
+    }).join('');
+    return zone('info', 0, 'Grilles ouvertes', corps);
+  }
+  // Ouvre dans le formulaire une grille publiée ouverte (même chemin que « Charger la grille publiée »)
+  function ouvrirGrillePubliee(format, numero) {
+    var p = S.publiees;
+    var f = (p && p.formats) ? p.formats.filter(function (x) { return x.n === format; })[0] : null;
+    var x = f ? f.ouvertes.filter(function (g) { return g.numero === numero; })[0] : null;
+    if (!x) { S.message = 'Cette grille n’est plus disponible : recharge la page.'; return; }
+    S.nouvelle = true; S.form = formVide(); S.message = '';
+    changerFormat(format);
+    S.form.choix = f.ouvertes;
+    appliquerGrillePubliee(x);
+    appliquerPreference();
+  }
   function pairesDe(x) {
     return x.matchs.map(function (m) {
       var h = trouverEquipe(m.domicile), a = trouverEquipe(m.exterieur);
@@ -1934,7 +1981,7 @@ __PWA_HEAD__
     var avert = S.stockage ? '' : '<p class="notice">Ce navigateur ne garde pas les grilles entre deux ouvertures. Télécharge une sauvegarde avant de fermer.</p>';
     var nouvelleBtn = '<button type="button" class="btn primary" data-act="nouvelle">+ Nouvelle grille</button>';
     if (!gs.length) {
-      return haut + avert +
+      return haut + avert + blocPubliees() +
         zone('info', 1, 'Mes grilles', '<div class="vide"><p>Aucune grille enregistrée pour l’instant.</p>' +
           '<p class="hint">Crée une grille à partir de ses matchs (Loto Foot 7, 8, 12 ou 15), ou importe un fichier CSV.</p></div>', nouvelleBtn) +
         sauvegardeHtml(2);
@@ -1968,7 +2015,7 @@ __PWA_HEAD__
       '<textarea class="txtin" readonly style="box-sizing:border-box;min-height:240px;line-height:1.5">' + esc(S.texteCopie) + '</textarea>') : '';
     var pronostics = matchs.length ? zone('info', 3, 'Pronostics match par match', '<div class="matchs-liste">' + cartesMatchs(matchs, g.verrouillee) + '</div>', legendeHtml()) : '';
     var methodeCalcul = zone('neutre', 0, 'Méthode de calcul', '<p class="hint">' + esc((g.verrouillee && g.note) ? g.note : NOTE_METHODE) + '</p>');
-    return haut + avert +
+    return haut + avert + blocPubliees() +
       zone('info', 1, 'Mes grilles', '<div class="tuiles">' + gs.map(function (x) { return tuile(x, x.id === g.id); }).join('') + '</div>', nouvelleBtn) +
       fiche + copie + erreurs + pronostics + methodeCalcul + sauvegardeHtml(4) + europeEnregistreesHtml();
   }
@@ -2835,6 +2882,7 @@ __PWA_HEAD__
     }
     else if (action === 'copier') { copierGrille(courante()); }
     else if (action === 'charger-grille') { chargerGrille(); }
+    else if (action === 'ouvrir-publiee') { ouvrirGrillePubliee(Number(el.getAttribute('data-format')), Number(el.getAttribute('data-numero'))); }
     else if (action === 'masquer-grille') { masquerGrille(el.getAttribute('data-cle')); render(); }
     else if (action === 'reafficher-grilles') { reafficherGrilles(); render(); }
     else if (action === 'mettre-a-jour') { mettreAJour(); }
