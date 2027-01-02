@@ -459,6 +459,7 @@ __PWA_HEAD__
   };
   var app = document.getElementById('app');
   var photoEnAttente = null; // photo choisie dans « Importer » : l’application ne la lit pas, elle sert à la partager
+  var photoApercu = ''; // adresse temporaire de l’aperçu affiché sous les boutons
 
   // ---------- Utilitaires
   function esc(v) {
@@ -2077,9 +2078,12 @@ __PWA_HEAD__
       '<div class="field"><span class="label">Mon conseil</span>' + boutonPreference(f) + '</div>' +
       '<div class="field"><label for="triples-n">Nombre de triples</label><select id="triples-n">' + optT + '</select></div>' +
       '</div>';
-    var envoiPhoto = f.photo && photoEnAttente ? '<button type="button" class="btn" data-act="envoyer-photo">Envoyer la photo</button>' : '';
+    var bloc = f.photo && photoEnAttente ? '<div id="photo-zone">' +
+      '<img src="' + photoApercu + '" alt="Photo choisie" style="display:block;max-width:100%;max-height:240px;border-radius:10px;margin:10px 0">' +
+      '<p class="hint" style="margin:0 0 8px">' + esc(f.photoMsg || 'Photo reçue. L’application ne la lit pas : touche « Envoyer la photo » pour la transmettre à la conversation.') + '</p>' +
+      '<button type="button" class="btn primary" data-act="envoyer-photo">Envoyer la photo</button></div>' : '';
     var saisie = '<div class="btns">' + charger + '<label class="btn" for="fichier-csv">Importer un CSV ou une photo</label>' +
-      '<input id="fichier-csv" type="file" accept=".csv,text/csv,image/*" style="display:none">' + envoiPhoto + '</div>' +
+      '<input id="fichier-csv" type="file" accept=".csv,text/csv,image/*" style="display:none"></div>' + bloc +
       choixHtml + '<div class="rows">' + lignes + '</div>' + (picksL ? '<p style="margin:10px 0 0">' + legendeChoixHtml() + '</p>' : '') +
       '<p class="hint">Équipe à domicile, puis équipe à l’extérieur. Les noms proposés viennent des 16 championnats suivis.</p>' +
       (f.info ? '<p class="flash" role="status">' + esc(f.info) + '</p>' : '') + datalist;
@@ -2878,7 +2882,9 @@ __PWA_HEAD__
     else if (action === 'envoyer-photo') {
       if (photoEnAttente && S.form) {
         var modeEnvoi = enregistrerFichier(photoEnAttente.name || 'grille.jpg', photoEnAttente, photoEnAttente.type || 'image/jpeg', 'Photo de grille Loto Foot');
-        S.form.info = modeEnvoi === 'partage' ? 'Photo prête à partager.' : 'Photo téléchargée.';
+        S.form.photoMsg = modeEnvoi === 'partage'
+          ? 'Photo prête : choisis l’application pour l’envoyer.'
+          : (surTelephone() ? 'Photo téléchargée. Si rien ne s’ouvre, fais un appui long sur la photo, puis envoie-la à la conversation.' : 'Photo téléchargée. Envoie-la ensuite à la conversation.');
       }
     }
     else if (action === 'csv') {
@@ -2974,11 +2980,15 @@ __PWA_HEAD__
     else if (el.id === 'fichier-csv' && S.form) {
       var choisi = el.files && el.files[0];
       if (choisi && (/^image\//.test(choisi.type || '') || /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(choisi.name || ''))) {
-        photoEnAttente = choisi; S.form.photo = true;
-        S.form.info = 'Photo reçue. L’application ne lit pas les photos : touche « Envoyer la photo » pour la partager ou la télécharger, puis envoie-la dans la conversation.';
+        if (photoApercu) URL.revokeObjectURL(photoApercu);
+        photoEnAttente = choisi; photoApercu = URL.createObjectURL(choisi);
+        S.form.photo = true; S.form.info = ''; S.form.photoMsg = '';
         render();
+        var blocPhoto = document.getElementById('photo-zone');
+        if (blocPhoto && blocPhoto.scrollIntoView) blocPhoto.scrollIntoView({ block: 'center', behavior: 'smooth' });
       } else if (choisi) {
-        photoEnAttente = null; S.form.photo = false;
+        if (photoApercu) URL.revokeObjectURL(photoApercu);
+        photoEnAttente = null; photoApercu = ''; S.form.photo = false;
         lireFichier(choisi, function (texte) { appliquerCsv(texte); render(); });
       }
     }
