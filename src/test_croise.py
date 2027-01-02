@@ -27,6 +27,16 @@ def donnees_test():
             'modele': MODELE}
 
 
+class Alias(unittest.TestCase):
+    def test_noms_des_grilles_rapproches_des_equipes(self):
+        # Noms écrits autrement dans les grilles (Pronosoft, football-data) : l’alias les rapproche de l’équipe
+        d = {'equipes': [equipe('Dundee United', 'SC0'), equipe('Dundee', 'SC0'), equipe('Leganes', 'SP2')],
+             'modele': MODELE}
+        self.assertEqual(croise.trouver_equipe(d, 'Dundee Utd')['equipe'], 'Dundee United')
+        self.assertEqual(croise.trouver_equipe(d, 'Dundee FC')['equipe'], 'Dundee')
+        self.assertEqual(croise.trouver_equipe(d, 'CD Leganes')['equipe'], 'Leganes')
+
+
 class Modele(unittest.TestCase):
     def test_vingt_quatre_variables_dans_l_ordre_du_modele(self):
         v = {k: float(i) for i, k in enumerate(CHAMPS)}   # valeurs distinctes pour repérer chaque variable

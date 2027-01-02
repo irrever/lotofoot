@@ -9,6 +9,10 @@ ne compare que les prévisions de la version en cours, celle du modèle de la sa
 
 Les absences ne changent pas les probabilités : elles restent des alertes (footactu.py, application).
 
+Les variables du modèle (repos, charge) sont mesurées à la date de référence, comme dans l’application : le lendemain du
+dernier match joué. Chaque ligne l’indique (« variables_au ») ; les lignes plus anciennes, sans ce champ, sont mesurées à
+la date du match.
+
 Usage : python3 journal.py [--jours 14]
 """
 import argparse, csv, datetime as dt, io, json, os, ssl, sys, urllib.request, warnings
@@ -97,9 +101,10 @@ def principal(jours):
             inconnues.append(f"{m['domicile']} – {m['exterieur']} ({m['ligue']})")
             continue
         deja.add(ident)
-        pr = proba(st.features(m['ligue'], m['domicile'], m['exterieur'], m['date']))
+        # Variables mesurées à la date de référence, comme dans l’application (et non à la date du match)
+        pr = proba(st.features(m['ligue'], m['domicile'], m['exterieur'], reference))
         nouvelles.append({'id': ident, 'enregistree_le': maintenant, 'reference_donnees': reference.isoformat(),
-                          'saison': saison_courante, 'modele': MODELE,
+                          'variables_au': reference.isoformat(), 'saison': saison_courante, 'modele': MODELE,
                           'ligue': m['ligue'], 'date': m['date'].isoformat(), 'heure_source': m['heure_source'],
                           'domicile': m['domicile'], 'exterieur': m['exterieur'],
                           'proba': {ETIQ[c]: round(pr[c], 6) for c in ORDRE},
