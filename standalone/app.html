@@ -2080,13 +2080,12 @@ __PWA_HEAD__
       '</div>';
     var bloc = f.photo && photoEnAttente ? '<div id="photo-zone">' +
       '<img src="' + photoApercu + '" alt="Photo choisie" style="display:block;max-width:100%;max-height:240px;border-radius:10px;margin:10px 0">' +
-      '<p class="hint" style="margin:0 0 8px">' + esc(f.photoMsg || 'Photo reçue. L’application ne la lit pas : touche « Envoyer la photo » pour la transmettre à la conversation.') + '</p>' +
-      '<button type="button" class="btn primary" data-act="envoyer-photo">Envoyer la photo</button></div>' : '';
+      '<p class="hint" style="margin:0">Photo chargée. L’application ne la lit pas : joins-la dans la conversation Claude pour que je mette la grille en place.</p></div>' : '';
+    var infoHtml = f.info ? '<p id="info-saisie" class="flash" role="status">' + esc(f.info) + '</p>' : '';
     var saisie = '<div class="btns">' + charger + '<label class="btn" for="fichier-csv">Importer un CSV ou une photo</label>' +
-      '<input id="fichier-csv" type="file" accept=".csv,text/csv,image/*" style="display:none"></div>' + bloc +
+      '<input id="fichier-csv" type="file" accept=".csv,text/csv,image/*" style="display:none"></div>' + infoHtml + bloc +
       choixHtml + '<div class="rows">' + lignes + '</div>' + (picksL ? '<p style="margin:10px 0 0">' + legendeChoixHtml() + '</p>' : '') +
-      '<p class="hint">Équipe à domicile, puis équipe à l’extérieur. Les noms proposés viennent des 16 championnats suivis.</p>' +
-      (f.info ? '<p class="flash" role="status">' + esc(f.info) + '</p>' : '') + datalist;
+      '<p class="hint">Équipe à domicile, puis équipe à l’extérieur. Les noms proposés viennent des 16 championnats suivis.</p>' + datalist;
     return '<div class="page-head"><div><h2 class="page-title">Nouvelle grille</h2>' +
       '<p class="hint">Saisis les matchs ou importe un fichier CSV : le format est reconnu tout seul, et l’aperçu se remplit tout seul.</p></div>' +
       '<button type="button" class="btn ghost" data-act="annuler">Annuler</button></div>' +
@@ -2879,14 +2878,6 @@ __PWA_HEAD__
     else if (action === 'annuler') { S.nouvelle = false; S.form = null; }
     else if (action === 'enregistrer') { enregistrerApercu(el.getAttribute('data-lock') === '1'); }
     else if (action === 'preference') { appliquerPreference(); }
-    else if (action === 'envoyer-photo') {
-      if (photoEnAttente && S.form) {
-        var modeEnvoi = enregistrerFichier(photoEnAttente.name || 'grille.jpg', photoEnAttente, photoEnAttente.type || 'image/jpeg', 'Photo de grille Loto Foot');
-        S.form.photoMsg = modeEnvoi === 'partage'
-          ? 'Photo prête : choisis l’application pour l’envoyer.'
-          : (surTelephone() ? 'Photo téléchargée. Si rien ne s’ouvre, fais un appui long sur la photo, puis envoie-la à la conversation.' : 'Photo téléchargée. Envoie-la ensuite à la conversation.');
-      }
-    }
     else if (action === 'csv') {
       var gc = courante();
       if (gc) {
@@ -2982,14 +2973,14 @@ __PWA_HEAD__
       if (choisi && (/^image\//.test(choisi.type || '') || /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(choisi.name || ''))) {
         if (photoApercu) URL.revokeObjectURL(photoApercu);
         photoEnAttente = choisi; photoApercu = URL.createObjectURL(choisi);
-        S.form.photo = true; S.form.info = ''; S.form.photoMsg = '';
+        S.form.photo = true; S.form.info = '';
         render();
         var blocPhoto = document.getElementById('photo-zone');
         if (blocPhoto && blocPhoto.scrollIntoView) blocPhoto.scrollIntoView({ block: 'center', behavior: 'smooth' });
       } else if (choisi) {
         if (photoApercu) URL.revokeObjectURL(photoApercu);
         photoEnAttente = null; photoApercu = ''; S.form.photo = false;
-        lireFichier(choisi, function (texte) { appliquerCsv(texte); render(); });
+        lireFichier(choisi, function (texte) { appliquerCsv(texte); render(); var infoSaisie = document.getElementById('info-saisie'); if (infoSaisie && infoSaisie.scrollIntoView) infoSaisie.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
       }
     }
     else if (el.id === 'fichier-restaurer') {
