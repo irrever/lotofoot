@@ -5,6 +5,8 @@ celles dont la clôture n'est pas encore passée. Pour chacune : le numéro, l'h
 des matchs. Ni pronostics, ni cotes. Écrit grilles/loto-foot-<format>.json et grilles/statut.json.
 Avant écriture : corrections à la main (data/grilles_corrections.json), puis signalement des doublons
 (deux grilles d'un même format avec la même liste sont signalées, jamais retirées automatiquement).
+Grilles saisies à la main (data/grilles_ajoutees.json, voir scripts/ajouter_grille.py) : ajoutées tant
+qu'elles ne sont pas closes et que le site ne les liste pas.
 
 Bibliothèque standard uniquement. Usage : python3 scripts/grilles.py [dossier de sortie]
 """
@@ -28,6 +30,8 @@ PAUSE = 2  # secondes entre deux requêtes
 PARIS = ZoneInfo('Europe/Paris')
 MOIS = {'janvier': 1, 'février': 2, 'mars': 3, 'avril': 4, 'mai': 5, 'juin': 6, 'juillet': 7, 'août': 8,
         'septembre': 9, 'octobre': 10, 'novembre': 11, 'décembre': 12}
+JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
+NOMS_MOIS = sorted(MOIS, key=MOIS.get)
 
 # Alias des noms (grilles du site -> données de l'application) : le même fichier sert à l'application
 try:
@@ -37,6 +41,7 @@ except FileNotFoundError:
     ALIAS = {}
 CONNUES = {}  # nom normalisé -> nom exact des données, rempli au lancement
 CORRECTIONS = os.path.join(RACINE, 'data', 'grilles_corrections.json')  # listes corrigées à la main
+AJOUTEES = os.path.join(RACINE, 'data', 'grilles_ajoutees.json')  # grilles saisies à la main (photo ou fichier)
 
 
 def cle(nom):
@@ -193,9 +198,105 @@ def signaler_doublons(format_, ouvertes):
     return messages
 
 
-def traiter(format_, ouvertes, corrections, connues):
-    """Corrections à la main, puis signalement des doublons. Renvoie les grilles à écrire et l'entrée de statut."""
+def validite_texte(date):
+    """Texte de clôture comme sur le site : « samedi 2 janvier 2027 à 16 h 55 »."""
+    return '%s %d %s %d à %d h %02d' % (JOURS[date.weekday()], date.day, NOMS_MOIS[date.month - 1],
+                                        date.year, date.hour, date.minute)
+
+
+def charger_ajoutees(chemin=AJOUTEES):
+    """Grilles saisies à la main (photo ou fichier) : voir scripts/ajouter_grille.py."""
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, encoding='utf-8') as f:
+        return json.load(f).get('grilles', [])
+
+
+def ajouter_manuelles(format_, ouvertes, ajoutees, maintenant):
+    """Grilles saisies à la main pour ce format, tant qu'elles ne sont pas closes et que le site ne les liste pas
+    (même numéro, même année de clôture). Renvoie la liste complète, triée par clôture, et les messages."""
+    messages = []
+    listees = {(g['numero'], dt.datetime.fromisoformat(g['cloture']).year) for g in ouvertes}
+    resultat = list(ouvertes)
+    for a in ajoutees:
+        if a['format'] != format_:
+            continue
+        date = dt.datetime.fromisoformat(a['cloture'])
+        if date <= maintenant:
+            continue
+        if (a['numero'], date.year) in listees:
+            messages.append("n°%d : listée par le site, la saisie à la main n'est pas utilisée" % a['numero'])
+            continue
+        resultat.append({
+            'numero': a['numero'],
+            'nom': 'Loto Foot %d · grille N°%d' % (format_, a['numero']),
+            'cloture': date.isoformat(),
+            'validite': validite_texte(date.astimezone(PARIS)),
+            'source': a.get('source', 'saisie à la main'),
+            'matchs': [{'domicile': canonique(m['domicile']), 'exterieur': canonique(m['exterieur']),
+                        'libelle': '%s – %s' % (m['domicile'], m['exterieur'])} for m in a['matchs']],
+            'manuelle': True,
+        })
+    return sorted(resultat, key=lambda g: g['cloture']), messages
+
+
+def lire_matchs_texte(texte):
+    """Une ligne par match : « Domicile – Extérieur » (tiret, point-virgule ou tabulation acceptés).
+    Un préfixe « Pronostic » ou « Prono », recopié du site, est retiré."""
+    matchs = []
+    for ligne in texte.splitlines():
+        ligne = re.sub(r'^\s*(?:Pronostic|Prono)\s+', '', ligne).strip()
+        if not ligne:
+            continue
+        morceaux = re.split(r'\s+[–-]\s+|\s+vs\s+|\s*;\s*|\t', ligne, maxsplit=1)
+        if len(morceaux) != 2 or not morceaux[0].strip() or not morceaux[1].strip():
+            raise ValueError('ligne non reconnue : « %s »' % ligne)
+        matchs.append((morceaux[0].strip(), morceaux[1].strip()))
+    return matchs
+
+
+def enregistrer_grille(format_, numero, cloture, matchs, connues, source='saisie à la main', chemin=AJOUTEES):
+    """Ajoute ou remplace une grille saisie à la main (même format, même numéro, même année de clôture).
+    cloture : « AAAA-MM-JJ HH:MM », heure de Paris. Renvoie (une grille a été remplacée, noms non reconnus)."""
+    if format_ not in FORMATS:
+        raise ValueError('format %s inconnu (7, 8, 12 ou 15)' % format_)
+    if numero < 1:
+        raise ValueError('numéro de grille invalide : %s' % numero)
+    if len(matchs) != format_:
+        raise ValueError('%d matchs lus pour un format de %d' % (len(matchs), format_))
+    if len({(cle(a), cle(b)) for a, b in matchs}) != len(matchs):
+        raise ValueError('un même match apparaît deux fois')
+    date = dt.datetime.strptime(cloture, '%Y-%m-%d %H:%M').replace(tzinfo=PARIS)
+    existantes = charger_ajoutees(chemin)
+    gardees = [g for g in existantes
+               if (g['format'], g['numero'], dt.datetime.fromisoformat(g['cloture']).year) != (format_, numero, date.year)]
+    remplace = len(gardees) != len(existantes)
+    gardees.append({'format': format_, 'numero': numero, 'cloture': date.isoformat(), 'source': source,
+                    'matchs': [{'domicile': a, 'exterieur': b} for a, b in matchs]})
+    gardees.sort(key=lambda g: (g['format'], g['cloture']))
+    ecrire_si_change(chemin, {'grilles': gardees})
+    inconnues = list(dict.fromkeys(nom for a, b in matchs for nom in (a, b) if canonique(nom) not in connues))
+    return remplace, inconnues
+
+
+def retirer_grille(format_, numero, annee, chemin=AJOUTEES):
+    """Retire une grille saisie à la main. Renvoie False si elle n'existait pas."""
+    existantes = charger_ajoutees(chemin)
+    gardees = [g for g in existantes
+               if (g['format'], g['numero'], dt.datetime.fromisoformat(g['cloture']).year) != (format_, numero, annee)]
+    if len(gardees) == len(existantes):
+        return False
+    ecrire_si_change(chemin, {'grilles': gardees})
+    return True
+
+
+def traiter(format_, ouvertes, corrections, connues, ajoutees=(), maintenant=None):
+    """Corrections à la main, grilles saisies à la main, puis signalement des doublons.
+    Renvoie les grilles à écrire et l'entrée de statut."""
     ouvertes, messages = appliquer_corrections(format_, ouvertes, corrections)
+    if ajoutees:
+        ouvertes, ajout = ajouter_manuelles(format_, ouvertes, ajoutees, maintenant or dt.datetime.now(dt.timezone.utc))
+        messages += ajout
     messages += signaler_doublons(format_, ouvertes)
     inconnues = []
     for g in ouvertes:
@@ -212,6 +313,13 @@ def equipes_connues():
         return {t['equipe'] for t in json.load(f)['equipes']}
 
 
+def preparer_equipes():
+    """Noms des équipes de l'application : ils servent à reconnaître les noms des grilles."""
+    connues = equipes_connues()
+    CONNUES.update({cle(t): t for t in connues})
+    return connues
+
+
 def ecrire_si_change(chemin, objet):
     texte = json.dumps(objet, ensure_ascii=False, indent=1) + '\n'
     if os.path.exists(chemin):
@@ -225,14 +333,16 @@ def ecrire_si_change(chemin, objet):
 
 
 def main(sortie):
-    connues = equipes_connues()
-    CONNUES.update({cle(t): t for t in connues})
+    connues = preparer_equipes()
     corrections = charger_corrections()
+    ajoutees = charger_ajoutees()
+    maintenant = dt.datetime.now(dt.timezone.utc)
     statut = {'verifie_le': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'formats': {}}
     echecs = 0
     for format_ in FORMATS:
         try:
-            ouvertes, entree = traiter(format_, grilles_ouvertes(format_), corrections, connues)
+            ouvertes, entree = traiter(format_, grilles_ouvertes(format_), corrections, connues,
+                                       ajoutees=ajoutees, maintenant=maintenant)
             inconnues = entree['equipes_inconnues']
             ecrire_si_change(os.path.join(sortie, 'loto-foot-%d.json' % format_), {'format': format_, 'grilles': ouvertes})
             statut['formats'][str(format_)] = entree

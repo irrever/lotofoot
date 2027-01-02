@@ -1,0 +1,44 @@
+{
+ "grilles": [
+  {
+   "format": 8,
+   "numero": 1,
+   "cloture": "2027-01-02T16:55:00+01:00",
+   "source": "capture d'écran de l'application FDJ, 2 janvier 2027",
+   "matchs": [
+    {
+     "domicile": "Brest",
+     "exterieur": "Marseille"
+    },
+    {
+     "domicile": "Montpellier",
+     "exterieur": "Guingamp"
+    },
+    {
+     "domicile": "Grenoble",
+     "exterieur": "Sochaux"
+    },
+    {
+     "domicile": "Rodez",
+     "exterieur": "Red Star"
+    },
+    {
+     "domicile": "Clermont",
+     "exterieur": "Pau"
+    },
+    {
+     "domicile": "Dunkerque",
+     "exterieur": "Boulogne"
+    },
+    {
+     "domicile": "Dijon",
+     "exterieur": "Nantes"
+    },
+    {
+     "domicile": "Bournemouth",
+     "exterieur": "Aston Villa"
+    }
+   ]
+  }
+ ]
+}
