@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "source": "Pronosoft, Loto Foot, résultats et rapports",
  "grilles": {
   "8-152": {
@@ -5578,7 +5578,7 @@
   },
   "7-162": {
    "libelle": "Loto Foot 7 n162",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "matchs": [
     {
      "domicile": "Everton",
@@ -5704,7 +5704,7 @@
   },
   "8-181": {
    "libelle": "Loto Foot 8 n181",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "matchs": [
     {
      "domicile": "Aston Villa",
@@ -5758,7 +5758,7 @@
   },
   "12-117": {
    "libelle": "Loto Foot 12 n117",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "matchs": [
     {
      "domicile": "Aston Villa",
@@ -5836,7 +5836,7 @@
   },
   "12-116": {
    "libelle": "Loto Foot 12 n116",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "matchs": [
     {
      "domicile": "Everton",
@@ -5914,7 +5914,7 @@
   },
   "7-163": {
    "libelle": "Loto Foot 7 n163",
-   "maj": "2027-01-01",
+   "maj": "2027-01-02",
    "matchs": [
     {
      "domicile": "Al Ittihad FC",
