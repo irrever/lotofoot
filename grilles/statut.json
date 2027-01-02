@@ -1,10 +1,11 @@
 {
- "verifie_le": "2027-01-02T13:00:19Z",
+ "verifie_le": "2027-01-02T18:38:00Z",
  "formats": {
   "7": {
    "ok": true,
    "grilles_ouvertes": [
-    1
+    1,
+    2
    ],
    "equipes_inconnues": [],
    "erreur": null,
@@ -13,13 +14,13 @@
   "8": {
    "ok": true,
    "grilles_ouvertes": [
-    1,
-    2
+    2,
+    3
    ],
    "equipes_inconnues": [
     "Vizela",
     "Leixoes",
-    "CD Leganes"
+    "Ce Europa"
    ],
    "erreur": null,
    "messages": []
@@ -27,15 +28,24 @@
   "12": {
    "ok": true,
    "grilles_ouvertes": [
-    1
+    1,
+    2
    ],
-   "equipes_inconnues": [],
+   "equipes_inconnues": [
+    "Gijon",
+    "Mayence",
+    "Wolverhampton",
+    "Nîmes",
+    "Endoume"
+   ],
    "erreur": null,
    "messages": []
   },
   "15": {
    "ok": true,
-   "grilles_ouvertes": [],
+   "grilles_ouvertes": [
+    2
+   ],
    "equipes_inconnues": [],
    "erreur": null,
    "messages": []

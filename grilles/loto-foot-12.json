@@ -70,6 +70,76 @@
      "libelle": "Le Mans – Lyon"
     }
    ]
+  },
+  {
+   "numero": 2,
+   "nom": "Loto Foot 12 · grille N°2",
+   "cloture": "2027-01-07T18:25:00+01:00",
+   "validite": "jeudi 7 janvier 2027 à 18 h 25",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-12/numero-12-2-2027.html",
+   "matchs": [
+    {
+     "domicile": "Man United",
+     "exterieur": "Newcastle",
+     "libelle": "Man. United – Newcastle"
+    },
+    {
+     "domicile": "Gijon",
+     "exterieur": "Barcelona",
+     "libelle": "Gijon – FC Barcelone"
+    },
+    {
+     "domicile": "Valencia",
+     "exterieur": "Alaves",
+     "libelle": "CF Valence – Alaves"
+    },
+    {
+     "domicile": "Tenerife",
+     "exterieur": "Sevilla",
+     "libelle": "Tenerife – FC Séville"
+    },
+    {
+     "domicile": "Castellon",
+     "exterieur": "Betis",
+     "libelle": "Castellon – Betis Séville"
+    },
+    {
+     "domicile": "Sassuolo",
+     "exterieur": "Udinese",
+     "libelle": "Sassuolo – Udinese"
+    },
+    {
+     "domicile": "Napoli",
+     "exterieur": "Cagliari",
+     "libelle": "Naples – Cagliari"
+    },
+    {
+     "domicile": "Dortmund",
+     "exterieur": "Mayence",
+     "libelle": "Dortmund – Mayence"
+    },
+    {
+     "domicile": "Elche",
+     "exterieur": "Getafe",
+     "libelle": "Elche – Getafe"
+    },
+    {
+     "domicile": "Wolverhampton",
+     "exterieur": "Everton",
+     "libelle": "Wolverhampton – Everton"
+    },
+    {
+     "domicile": "Nîmes",
+     "exterieur": "Montpellier",
+     "libelle": "Nîmes – Montpellier"
+    },
+    {
+     "domicile": "Endoume",
+     "exterieur": "Lyon",
+     "libelle": "Endoume – Lyon"
+    }
+   ]
   }
  ]
 }
