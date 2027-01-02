@@ -12,7 +12,7 @@
     "passeurs_cles": 0
    },
    "Aston Villa": {
-    "absents": 6,
+    "absents": 7,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -68,7 +68,7 @@
     "passeurs_cles": 0
    },
    "Everton": {
-    "absents": 2,
+    "absents": 1,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -166,7 +166,7 @@
   },
   "F1": {
    "Angers": {
-    "absents": 3,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -174,7 +174,7 @@
     "passeurs_cles": 0
    },
    "Auxerre": {
-    "absents": 9,
+    "absents": 8,
     "buteur": false,
     "passeur": true,
     "meme_joueur": false,
@@ -294,7 +294,7 @@
     "passeurs_cles": 1
    },
    "Toulouse": {
-    "absents": 3,
+    "absents": 4,
     "buteur": false,
     "passeur": false,
     "meme_joueur": false,
@@ -320,7 +320,7 @@
   },
   "F1": {
    "blessures_clubs": 18,
-   "blessures_joueurs": 87,
+   "blessures_joueurs": 88,
    "buteurs": 143,
    "passeurs": 138
   }

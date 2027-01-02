@@ -5911,6 +5911,54 @@
      "issue": "2"
     }
    ]
+  },
+  "7-163": {
+   "libelle": "Loto Foot 7 n163",
+   "maj": "2027-01-01",
+   "matchs": [
+    {
+     "domicile": "Al Ittihad FC",
+     "exterieur": "Al Taawon",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Al Nassr",
+     "exterieur": "Al Hilal",
+     "score": "0-1",
+     "issue": "2"
+    },
+    {
+     "domicile": "Neom SC",
+     "exterieur": "Al Ahli SC",
+     "score": "2-2",
+     "issue": "N"
+    },
+    {
+     "domicile": "Abha",
+     "exterieur": "Al Fateh",
+     "score": "2-0",
+     "issue": "1"
+    },
+    {
+     "domicile": "West. Sydney",
+     "exterieur": "Macarthur FC",
+     "score": "3-1",
+     "issue": "1"
+    },
+    {
+     "domicile": "Auckland FC",
+     "exterieur": "Adelaide FC",
+     "score": "1-2",
+     "issue": "2"
+    },
+    {
+     "domicile": "Leeds Utd",
+     "exterieur": "Everton",
+     "score": "3-1",
+     "issue": "1"
+    }
+   ]
   }
  }
 }
