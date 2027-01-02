@@ -1,4 +1,105 @@
 {
  "format": 8,
- "grilles": []
+ "grilles": [
+  {
+   "numero": 1,
+   "nom": "Loto Foot 8 · grille N°1",
+   "cloture": "2027-01-02T16:55:00+01:00",
+   "validite": "samedi 2 janvier 2027 à 16 h 55",
+   "source": "capture d'écran de l'application FDJ, 2 janvier 2027",
+   "matchs": [
+    {
+     "domicile": "Brest",
+     "exterieur": "Marseille",
+     "libelle": "Brest – Marseille"
+    },
+    {
+     "domicile": "Montpellier",
+     "exterieur": "Guingamp",
+     "libelle": "Montpellier – Guingamp"
+    },
+    {
+     "domicile": "Grenoble",
+     "exterieur": "Sochaux",
+     "libelle": "Grenoble – Sochaux"
+    },
+    {
+     "domicile": "Rodez",
+     "exterieur": "Red Star",
+     "libelle": "Rodez – Red Star"
+    },
+    {
+     "domicile": "Clermont",
+     "exterieur": "Pau FC",
+     "libelle": "Clermont – Pau"
+    },
+    {
+     "domicile": "Dunkerque",
+     "exterieur": "Boulogne",
+     "libelle": "Dunkerque – Boulogne"
+    },
+    {
+     "domicile": "Dijon",
+     "exterieur": "Nantes",
+     "libelle": "Dijon – Nantes"
+    },
+    {
+     "domicile": "Bournemouth",
+     "exterieur": "Aston Villa",
+     "libelle": "Bournemouth – Aston Villa"
+    }
+   ],
+   "manuelle": true
+  },
+  {
+   "numero": 2,
+   "nom": "Loto Foot 8 · grille N°2",
+   "cloture": "2027-01-04T18:55:00+01:00",
+   "validite": "lundi 4 janvier 2027 à 18 h 55",
+   "source": "ruedesjoueurs.com",
+   "url": "https://www.ruedesjoueurs.com/paris-sportifs/lotofoot-8/numero-8-2-2027.html",
+   "matchs": [
+    {
+     "domicile": "Annecy",
+     "exterieur": "St Etienne",
+     "libelle": "Annecy FC – St Etienne"
+    },
+    {
+     "domicile": "Metz",
+     "exterieur": "Nancy",
+     "libelle": "Metz – Nancy"
+    },
+    {
+     "domicile": "Reims",
+     "exterieur": "Laval",
+     "libelle": "Reims – Laval"
+    },
+    {
+     "domicile": "Estoril",
+     "exterieur": "Maritimo",
+     "libelle": "Estoril Praia – Cs Maritimo"
+    },
+    {
+     "domicile": "Vizela",
+     "exterieur": "Leixoes",
+     "libelle": "Vizela – Leixoes"
+    },
+    {
+     "domicile": "CD Leganes",
+     "exterieur": "Celta B",
+     "libelle": "CD Leganes – Celta Fortuna"
+    },
+    {
+     "domicile": "Eldense",
+     "exterieur": "Ceuta",
+     "libelle": "Club Eldense – Ceuta"
+    },
+    {
+     "domicile": "Betis",
+     "exterieur": "Alaves",
+     "libelle": "Betis Séville – Alaves"
+    }
+   ]
+  }
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "verifie_le": "2027-01-02T06:53:40Z",
+ "verifie_le": "2027-01-02T13:00:19Z",
  "formats": {
   "7": {
    "ok": true,
@@ -12,8 +12,15 @@
   },
   "8": {
    "ok": true,
-   "grilles_ouvertes": [],
-   "equipes_inconnues": [],
+   "grilles_ouvertes": [
+    1,
+    2
+   ],
+   "equipes_inconnues": [
+    "Vizela",
+    "Leixoes",
+    "CD Leganes"
+   ],
    "erreur": null,
    "messages": []
   },
